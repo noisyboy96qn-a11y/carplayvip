@@ -27,11 +27,6 @@
                         <ImageView android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/phone_ic_messenger" android:importantForAccessibility="no" android:layout_marginEnd="12.0dp" />
                         <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/phone_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/phone_message_fanpage" android:importantForAccessibility="no" />
                     </LinearLayout>
-                    <TextView android:layout_marginTop="14.0dp" android:text="@string/phone_support_description" style="@style/PhoneLead" />
-                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/phone_donate_coffee" android:background="@drawable/phone_primary_button" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="64.0dp" android:layout_marginTop="10.0dp" android:contentDescription="@string/phone_donate_coffee" android:paddingHorizontal="12.0dp">
-                        <TextView android:textSize="28.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="☕" android:importantForAccessibility="no" android:layout_marginEnd="11.0dp" />
-                        <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/phone_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/phone_donate_coffee" android:importantForAccessibility="no" />
-                    </LinearLayout>
                 </LinearLayout>
                 <TextView android:text="@string/phone_guide_title" style="@style/PhoneSectionTitle" />
                 <TextView android:text="@string/phone_guide" style="@style/PhoneBodyCard" />
@@ -94,10 +89,10 @@
                     <ImageView android:layout_width="56.0dp" android:layout_height="56.0dp" android:src="@mipmap/ic_launcher" android:contentDescription="@string/phone_app_icon_description" />
                     <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp">
                         <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/phone_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/phone_app_name" />
-                        <TextView android:id="@id/phone_version" android:visibility="gone" style="@style/PhonePermissionStatus" />
-                        <TextView android:id="@id/phone_build_number" android:visibility="gone" style="@style/PhonePermissionStatus" />
+                        
+                        
                     </LinearLayout>
-                    <ImageView android:id="@id/author_qr_thumb" android:focusable="false" android:clickable="false" android:layout_width="96.0dp" android:layout_height="96.0dp" android:src="@drawable/author_donate_qr" android:scaleType="centerCrop" android:contentDescription="@null" android:importantForAccessibility="no" android:layout_marginStart="8.0dp" />
+                    
                 </LinearLayout>
             </LinearLayout>
             <ScrollView android:id="@id/phone_settings_scroll" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
@@ -166,12 +161,7 @@
                         <TextView android:id="@id/phone_update_status" android:text="@string/phone_update_not_checked" style="@style/PhonePermissionStatus" />
                         <Button android:gravity="center" android:id="@id/phone_check_update" android:layout_width="match_parent" android:text="@string/phone_update_check_status" style="@style/PhoneActionButton" />
                     </LinearLayout>
-                    <TextView android:visibility="gone" android:text="@string/phone_account_title" style="@style/PhoneSectionTitle" />
-                    <LinearLayout android:visibility="gone" style="@style/PhoneSettingsCard">
-                        <TextView android:text="@string/phone_logout" style="@style/PhonePermissionTitle" />
-                        <TextView android:layout_marginTop="4.0dp" android:text="@string/phone_logout_description" style="@style/PhoneLead" />
-                        <Button android:gravity="center" android:id="@id/phone_logout" android:layout_width="match_parent" android:text="@string/phone_logout" style="@style/PhoneLogoutButton" />
-                    </LinearLayout>
+                    
                 </LinearLayout>
             </ScrollView>
         </LinearLayout>
