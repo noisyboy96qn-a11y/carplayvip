@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/media_button_settings_root" android:background="@color/phone_background" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="64.0dp" android:paddingStart="8.0dp" android:paddingEnd="20.0dp">
+        <ImageButton android:id="@id/media_button_settings_back" android:background="?selectableItemBackgroundBorderless" android:padding="12.0dp" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_back" android:contentDescription="@string/media_button_settings_back" app:tint="@color/phone_text" />
+        <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="@color/phone_text" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/media_button_settings_title" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
+    </LinearLayout>
+    <ScrollView android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:paddingBottom="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
+            <TextView android:layout_marginBottom="12.0dp" android:text="@string/media_button_settings_description" style="@style/PhoneLead" />
+            <LinearLayout android:orientation="vertical" android:id="@id/media_button_settings_list" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <TextView android:layout_marginTop="6.0dp" android:text="@string/media_button_settings_footer" style="@style/PhoneBodyCard" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

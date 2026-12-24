@@ -1,0 +1,27 @@
+package com.google.android.gms.common.wrappers;
+
+import android.content.Context;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-basement@@18.1.0 */
+/* JADX INFO: loaded from: classes.dex */
+public class Wrappers {
+    private static Wrappers zza = new Wrappers();
+    private PackageManagerWrapper zzb = null;
+
+    public static PackageManagerWrapper packageManager(Context context) {
+        return zza.zza(context);
+    }
+
+    public final synchronized PackageManagerWrapper zza(Context context) {
+        PackageManagerWrapper packageManagerWrapper;
+        packageManagerWrapper = this.zzb;
+        if (packageManagerWrapper == null) {
+            if (context.getApplicationContext() != null) {
+                context = context.getApplicationContext();
+            }
+            packageManagerWrapper = new PackageManagerWrapper(context);
+            this.zzb = packageManagerWrapper;
+        }
+        return packageManagerWrapper;
+    }
+}

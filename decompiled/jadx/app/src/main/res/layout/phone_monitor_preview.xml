@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="bottom|center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="148dp">
+    <FrameLayout
+        android:background="@drawable/phone_monitor_frame"
+        android:padding="4dp"
+        android:layout_width="222dp"
+        android:layout_height="124dp">
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/phone_wave_purple"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/phone_device_subtitle"/>
+    </FrameLayout>
+    <View
+        android:background="@drawable/phone_monitor_stand"
+        android:layout_width="10dp"
+        android:layout_height="16dp"/>
+    <View
+        android:background="@drawable/phone_monitor_stand"
+        android:layout_width="80dp"
+        android:layout_height="5dp"/>
+</LinearLayout>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <layer-list>
+            <item>
+                <shape>
+                    <gradient
+                        android:startColor="#ff9466f8"
+                        android:endColor="#ff5e3cb5"
+                        android:angle="0"/>
+                    <corners android:radius="10dp"/>
+                    <stroke
+                        android:width="2dp"
+                        android:color="#ffd7c4ff"/>
+                </shape>
+            </item>
+            <item
+                android:left="5dp"
+                android:top="5dp"
+                android:right="5dp"
+                android:bottom="5dp">
+                <shape>
+                    <corners android:radius="6dp"/>
+                    <stroke
+                        android:width="1dp"
+                        android:color="#bbffffff"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape>
+                    <gradient
+                        android:startColor="#ff2b2a3b"
+                        android:endColor="#ff1e2030"
+                        android:angle="0"/>
+                    <corners android:radius="10dp"/>
+                    <stroke
+                        android:width="1dp"
+                        android:color="#ff73658e"/>
+                </shape>
+            </item>
+            <item
+                android:left="5dp"
+                android:top="5dp"
+                android:right="5dp"
+                android:bottom="5dp">
+                <shape>
+                    <corners android:radius="6dp"/>
+                    <stroke
+                        android:width="1dp"
+                        android:color="#8064d2ff"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>
