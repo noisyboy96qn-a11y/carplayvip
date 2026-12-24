@@ -49,30 +49,28 @@ jobs:
         run: |
           set -euo pipefail
 
-          JADX_URL="$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest \
-            | jq -r '[.assets[] | select(.name | test("^jadx-[0-9.]+\\.zip$"))][0].browser_download_url // empty')"
-          APKTOOL_URL="$(curl -fsSL https://api.github.com/repos/iBotPeaches/Apktool/releases/latest \
-            | jq -r '[.assets[] | select(.name | test("^apktool_[0-9.]+\\.jar$"))][0].browser_download_url // empty')"
-
-          if [[ -z "$JADX_URL" ]]; then
-            echo "Could not find the JADX release ZIP asset." >&2
-            exit 1
-          fi
-          if [[ -z "$APKTOOL_URL" ]]; then
-            echo "Could not find the APKTool JAR release asset." >&2
-            exit 1
-          fi
-
+          JADX_VERSION="1.5.7"
+          APKTOOL_VERSION="3.0.3"
           mkdir -p "$RUNNER_TEMP/android-decompiler/jadx"
-          curl -fL "$JADX_URL" -o "$RUNNER_TEMP/jadx.zip"
-          curl -fL "$APKTOOL_URL" -o "$RUNNER_TEMP/apktool.jar"
-          unzip -q "$RUNNER_TEMP/jadx.zip" -d "$RUNNER_TEMP/android-decompiler/jadx"
 
+          JADX_URL="https://github.com/skylot/jadx/releases/download/v${JADX_VERSION}/jadx-${JADX_VERSION}.zip"
+          APKTOOL_URL="https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
+
+          curl --fail --location --retry 5 --retry-all-errors --retry-delay 2 \
+            "$JADX_URL" -o "$RUNNER_TEMP/jadx.zip"
+          curl --fail --location --retry 5 --retry-all-errors --retry-delay 2 \
+            "$APKTOOL_URL" -o "$RUNNER_TEMP/apktool.jar"
+
+          echo "1755e4242ade71a077438723689f404079592ec7764a3a0572f98fef94ebcbf3  $RUNNER_TEMP/jadx.zip" | sha256sum --check -
+          echo "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423  $RUNNER_TEMP/apktool.jar" | sha256sum --check -
+
+          unzip -q "$RUNNER_TEMP/jadx.zip" -d "$RUNNER_TEMP/android-decompiler/jadx"
           JADX_BIN="$(find "$RUNNER_TEMP/android-decompiler/jadx" -type f -path '*/bin/jadx' -print -quit)"
           if [[ -z "$JADX_BIN" ]]; then
             echo "JADX executable was not found after extraction." >&2
             exit 1
           fi
+
           chmod +x "$JADX_BIN"
           echo "JADX_BIN=$JADX_BIN" >> "$GITHUB_ENV"
           echo "APKTOOL_JAR=$RUNNER_TEMP/apktool.jar" >> "$GITHUB_ENV"
@@ -94,7 +92,7 @@ jobs:
 
           echo "Running JADX..."
           set +e
-          "$JADX_BIN" --show-bad-code -d decompiled/jadx "$APK_PATH" 2>&1 | tee decompiled/jadx.log
+          "$JADX_BIN" --show-bad-code --export-gradle --export-gradle-type android-app -d decompiled/jadx "$APK_PATH" 2>&1 | tee decompiled/jadx.log
           JADX_STATUS=${PIPESTATUS[0]}
 
           echo "Running APKTool..."
