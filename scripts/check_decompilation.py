@@ -43,14 +43,31 @@ def main() -> int:
     jadx_log = read_text(root / "jadx.log")
     jadx_lines = [line.strip() for line in jadx_log.splitlines() if line.strip()]
     failed_methods = []
+    error_details = []
+    error_categories = {}
     for line in jadx_lines:
-        match = re.search(r"ERROR\s+-\s+Method:\s*(.+)$", line)
-        if match:
-            failed_methods.append(match.group(1).strip())
+        summary_item = re.search(r"ERROR\s+-\s+Method:\s*(.+)$", line)
+        if summary_item:
+            failed_methods.append(summary_item.group(1).strip())
+
+        category = None
+        detail_item = None
+        pass_item = re.search(r"ERROR\s+-\s+(NullPointerException|JadxOverflowException|JadxRuntimeException) in pass:.*? in method:\s*(.*?), file:", line)
+        codegen_item = re.search(r"ERROR\s+-\s+Method code generation error in method:\s*(.*?), file:", line)
+        if pass_item:
+            category = pass_item.group(1)
+            detail_item = pass_item.group(2).strip()
+        elif codegen_item:
+            category = "Method code generation error"
+            detail_item = codegen_item.group(1).strip()
+        if category:
+            error_categories[category] = error_categories.get(category, 0) + 1
+            error_details.append((category, detail_item))
 
     failed_methods = list(dict.fromkeys(failed_methods))
+    error_details = list(dict.fromkeys(error_details))
     summary_match = re.search(r"finished with errors,\s*count:\s*(\d+)", jadx_log, re.I)
-    jadx_error_count = int(summary_match.group(1)) if summary_match else len(failed_methods)
+    jadx_error_count = int(summary_match.group(1)) if summary_match else sum(error_categories.values())
 
     java_root = root / "jadx" / "app" / "src" / "main" / "java"
     java_count = sum(1 for _ in java_root.rglob("*.java")) if java_root.exists() else 0
@@ -68,7 +85,7 @@ def main() -> int:
             manifest_valid = manifest.tag == "manifest"
             package_name = manifest.attrib.get("package", "unknown")
             android_ns = "{http://schemas.android.com/apk/res/android}"
-            uses_sdk = manifest.find("uses-sdk")
+            uses_sdk = next((item for item in manifest if item.tag.rsplit("}", 1)[-1] == "uses-sdk"), None)
             if uses_sdk is not None:
                 min_sdk = uses_sdk.attrib.get(android_ns + "minSdkVersion", "unknown")
                 target_sdk = uses_sdk.attrib.get(android_ns + "targetSdkVersion", "unknown")
@@ -84,18 +101,29 @@ def main() -> int:
 
     errors_output.parent.mkdir(parents=True, exist_ok=True)
     error_lines = [
-        "# JADX methods with reconstruction errors",
+        "# JADX reconstruction diagnostics",
         "",
-        f"- Methods listed by JADX: **{len(failed_methods)}**",
         f"- JADX final error count: **{jadx_error_count}**",
+        f"- Methods listed in JADX's final summary: **{len(failed_methods)}**",
+        f"- Detailed method error records: **{len(error_details)} unique entries**",
         "",
-        "These are methods JADX could not fully reconstruct as Java. The decoded Smali tree is retained for manual recovery.",
+        "## Error records by type",
         "",
     ]
+    if error_categories:
+        error_lines.extend(f"- {category}: **{count}**" for category, count in sorted(error_categories.items()))
+    else:
+        error_lines.append("- No detailed error records were parsed.")
+    error_lines.extend(["", "## Methods from JADX's final summary", ""])
     if failed_methods:
         error_lines.extend(f"{index}. '{method}'" for index, method in enumerate(failed_methods, 1))
     else:
         error_lines.append("No failed methods were listed in the JADX log.")
+    error_lines.extend(["", "## Methods with detailed pass errors", ""])
+    if error_details:
+        error_lines.extend(f"- **{category}** — '{method}'" for category, method in error_details)
+    else:
+        error_lines.append("No pass-level method errors were parsed.")
     errors_output.write_text("\n".join(error_lines) + "\n", encoding="utf-8")
 
     apktool_log_excerpt = read_text(Path(args.apktool_build_log)) if args.apktool_build_log else ""
@@ -107,7 +135,8 @@ def main() -> int:
         "## Decompilation integrity",
         "",
         f"- JADX final error count: **{jadx_error_count}**",
-        f"- Methods listed by JADX: **{len(failed_methods)}** (see jadx-errors.md)",
+        f"- Error records by type: **{', '.join(f'{key}={value}' for key, value in sorted(error_categories.items())) or 'not available'}**",
+        f"- Methods listed in JADX's final summary: **{len(failed_methods)}** (see jadx-errors.md)",
         f"- Decompiled Java files: **{java_count}**",
         f"- Decoded Smali files: **{smali_count}**",
         f"- APKTool decoded output: **{'PASS' if (root / 'apktool' / 'apktool.yml').exists() and smali_count > 0 else 'FAIL'}**",
