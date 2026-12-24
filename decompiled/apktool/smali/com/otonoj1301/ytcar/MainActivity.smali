@@ -47,20 +47,6 @@
 
 .field private currentPage:I
 
-.field private donationSaveAfterPermission:Ljava/lang/Runnable;
-
-.field private donationSaveInProgress:Z
-
-.field private final donationStoragePermission:Landroidx/activity/result/ActivityResultLauncher;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Landroidx/activity/result/ActivityResultLauncher<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
-
 .field private faviconLoader:Lcom/otonoj1301/ytcar/ui/BookmarkFaviconLoader;
 
 .field private final firstQrImagePicker:Landroidx/activity/result/ActivityResultLauncher;
@@ -72,8 +58,6 @@
         }
     .end annotation
 .end field
-
-.field private pendingDonationImage:Landroid/graphics/Bitmap;
 
 .field private permissionGranted:Ljava/lang/Runnable;
 
@@ -109,13 +93,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$-NCdBqjCtx0AXYNxcsQaZDKyh0E(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$onCreate$8(Landroid/view/View;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$-pivHo-iAj-BYRZ775Nqq2i9jAE(Lcom/otonoj1301/ytcar/MainActivity;Lcom/google/android/play/core/appupdate/AppUpdateInfo;)V
     .locals 0
@@ -125,13 +102,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$4LtIYhzOLRBT99bFwdE4M2eJdLk(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$showDonateQr$0(Landroid/view/View;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$5EHe_GYee-NKPb7ySjJKx8OEsuY(Lcom/otonoj1301/ytcar/MainActivity;Lcom/otonoj1301/ytcar/ui/BookmarkStore$Bookmark;Landroid/view/View;)V
     .locals 0
@@ -167,13 +137,6 @@
     return-object p0
 .end method
 
-.method public static synthetic $r8$lambda$9QWZgeWdBHe1qXqIfb-WEiAKJBQ(Lcom/otonoj1301/ytcar/MainActivity;Landroid/graphics/Bitmap;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1, p2}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$saveDonationToGallery$0(Landroid/graphics/Bitmap;Landroid/view/View;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$9jyQ-95yBm6CFGPkdatNi1bQl4U(Lcom/otonoj1301/ytcar/MainActivity;Landroid/net/Uri;)V
     .locals 0
@@ -247,13 +210,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$MfPvVj9TRsvePThyJlKDWOTKEbk(Lcom/otonoj1301/ytcar/MainActivity;Landroid/graphics/Bitmap;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1, p2}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$showDonateQr$5(Landroid/graphics/Bitmap;Landroid/view/View;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$R-Fh4xwne2Uxr88ZUAkY5RHOk_I(Lcom/otonoj1301/ytcar/MainActivity;Landroidx/appcompat/app/AlertDialog;Landroid/content/DialogInterface;)V
     .locals 0
@@ -279,13 +235,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$XTNj7U5h7vF7XXtYb_eYTunre1k(Lcom/otonoj1301/ytcar/MainActivity;Landroid/content/DialogInterface;I)V
-    .locals 0
-
-    invoke-direct {p0, p1, p2}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$confirmLogout$0(Landroid/content/DialogInterface;I)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$ZG_rfR-k6tlROAHaTWdhp3aE0Ac(Lcom/otonoj1301/ytcar/MainActivity;Lcom/google/android/play/core/install/InstallState;)V
     .locals 0
@@ -311,13 +260,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$ckX69sGeV_WdRNA8kBdIPdsm8c8(Lcom/otonoj1301/ytcar/MainActivity;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/widget/ImageView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/view/View;Landroid/view/View;Landroid/widget/ScrollView;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct/range {p0 .. p10}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$showDonateQr$6(Landroid/widget/EditText;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/widget/ImageView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/view/View;Landroid/view/View;Landroid/widget/ScrollView;Landroid/view/View;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$dBZbnaOf1WPUF0KZytHaKnwSAxk(Lcom/otonoj1301/ytcar/MainActivity;)V
     .locals 0
@@ -335,21 +277,7 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$fljg7P7bk-S4R5I6ve--uk3Roes(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
 
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$onCreate$11(Landroid/view/View;)V
-
-    return-void
-.end method
-
-.method public static synthetic $r8$lambda$hSv1yJWITw-MNFbOI9EWk8v2108(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$showDonateQr$4(Landroid/view/View;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$hlAeapQ3DZOgGMksSTWK7GuObfA(Lcom/otonoj1301/ytcar/MainActivity;Landroid/widget/LinearLayout;Lcom/otonoj1301/ytcar/ui/BookmarkStore$Bookmark;Landroid/view/View;Landroid/view/DragEvent;)Z
     .locals 0
@@ -465,13 +393,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$rr7t2_nq6n94EmS416olzGCqpGA(Lcom/otonoj1301/ytcar/MainActivity;Ljava/lang/Boolean;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$new$2(Ljava/lang/Boolean;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$s_2y-kUOFO1zswYEClfZOfz2sLc(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
     .locals 0
@@ -481,13 +402,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$spwRK8NJnCY2d5t7udGo_HU-3Qw(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;Z)V
-    .locals 0
-
-    invoke-direct {p0, p1, p2}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$saveDonationToGallery$1(Landroid/view/View;Z)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$vQjyNsykwn6fVUpgvmNTT97PMbM(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
     .locals 0
@@ -529,13 +443,6 @@
     return-object p0
 .end method
 
-.method static bridge synthetic -$$Nest$fputpendingDonationImage(Lcom/otonoj1301/ytcar/MainActivity;Landroid/graphics/Bitmap;)V
-    .locals 0
-
-    iput-object p1, p0, Lcom/otonoj1301/ytcar/MainActivity;->pendingDonationImage:Landroid/graphics/Bitmap;
-
-    return-void
-.end method
 
 .method static bridge synthetic -$$Nest$mshowHome(Lcom/otonoj1301/ytcar/MainActivity;)V
     .locals 0
@@ -572,21 +479,7 @@
     .line 107
     iput v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->currentPage:I
 
-    .line 134
-    new-instance v0, Landroidx/activity/result/contract/ActivityResultContracts$RequestPermission;
-
-    invoke-direct {v0}, Landroidx/activity/result/contract/ActivityResultContracts$RequestPermission;-><init>()V
-
-    new-instance v1, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda68;
-
-    invoke-direct {v1, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda68;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p0, v0, v1}, Lcom/otonoj1301/ytcar/MainActivity;->registerForActivityResult(Landroidx/activity/result/contract/ActivityResultContract;Landroidx/activity/result/ActivityResultCallback;)Landroidx/activity/result/ActivityResultLauncher;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->donationStoragePermission:Landroidx/activity/result/ActivityResultLauncher;
-
+    
     .line 142
     new-instance v0, Landroidx/activity/result/contract/ActivityResultContracts$PickVisualMedia;
 
@@ -924,97 +817,7 @@
     return-void
 .end method
 
-.method private confirmLogout()V
-    .locals 3
 
-    .line 744
-    new-instance v0, Landroidx/appcompat/app/AlertDialog$Builder;
-
-    invoke-direct {v0, p0}, Landroidx/appcompat/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    sget v1, Lcom/otonoj1301/ytcar/R$string;->phone_logout_confirm_title:I
-
-    .line 745
-    invoke-virtual {v0, v1}, Landroidx/appcompat/app/AlertDialog$Builder;->setTitle(I)Landroidx/appcompat/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    sget v1, Lcom/otonoj1301/ytcar/R$string;->phone_logout_confirm_message:I
-
-    .line 746
-    invoke-virtual {v0, v1}, Landroidx/appcompat/app/AlertDialog$Builder;->setMessage(I)Landroidx/appcompat/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    sget v1, Lcom/otonoj1301/ytcar/R$string;->phone_logout_cancel:I
-
-    const/4 v2, 0x0
-
-    .line 747
-    invoke-virtual {v0, v1, v2}, Landroidx/appcompat/app/AlertDialog$Builder;->setNegativeButton(ILandroid/content/DialogInterface$OnClickListener;)Landroidx/appcompat/app/AlertDialog$Builder;
-
-    move-result-object v0
-
-    sget v1, Lcom/otonoj1301/ytcar/R$string;->phone_logout:I
-
-    new-instance v2, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda5;
-
-    invoke-direct {v2, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda5;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    .line 748
-    invoke-virtual {v0, v1, v2}, Landroidx/appcompat/app/AlertDialog$Builder;->setPositiveButton(ILandroid/content/DialogInterface$OnClickListener;)Landroidx/appcompat/app/AlertDialog$Builder;
-
-    move-result-object p0
-
-    .line 749
-    invoke-virtual {p0}, Landroidx/appcompat/app/AlertDialog$Builder;->show()Landroidx/appcompat/app/AlertDialog;
-
-    return-void
-.end method
-
-.method private copyDonationInfo(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 1
-
-    .line 939
-    const-string v0, "clipboard"
-
-    invoke-virtual {p0, v0}, Lcom/otonoj1301/ytcar/MainActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/content/ClipboardManager;
-
-    .line 940
-    invoke-static {p1, p2}, Landroid/content/ClipData;->newPlainText(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/content/ClipData;
-
-    move-result-object p2
-
-    .line 939
-    invoke-virtual {v0, p2}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
-
-    .line 941
-    new-instance p2, Ljava/lang/StringBuilder;
-
-    const-string v0, "\u0110\u00e3 sao ch\u00e9p "
-
-    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    const/4 p2, 0x0
-
-    invoke-static {p0, p1, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
-
-    return-void
-.end method
 
 .method private dp(I)I
     .locals 0
@@ -1439,14 +1242,6 @@
     return-void
 .end method
 
-.method private synthetic lambda$confirmLogout$0(Landroid/content/DialogInterface;I)V
-    .locals 0
-
-    .line 748
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->logout()V
-
-    return-void
-.end method
 
 .method static synthetic lambda$keepBookmarkInputVisible$0(Landroid/widget/ScrollView;)V
     .locals 1
@@ -1478,52 +1273,6 @@
     return p0
 .end method
 
-.method private synthetic lambda$new$2(Ljava/lang/Boolean;)V
-    .locals 2
-
-    .line 136
-    iget-object v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->donationSaveAfterPermission:Ljava/lang/Runnable;
-
-    const/4 v1, 0x0
-
-    .line 137
-    iput-object v1, p0, Lcom/otonoj1301/ytcar/MainActivity;->donationSaveAfterPermission:Ljava/lang/Runnable;
-
-    .line 138
-    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    if-eqz v0, :cond_0
-
-    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
-
-    return-void
-
-    .line 139
-    :cond_0
-    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result p1
-
-    if-nez p1, :cond_1
-
-    const-string p1, "C\u1ea7n quy\u1ec1n l\u01b0u tr\u1eef \u0111\u1ec3 l\u01b0u \u1ea3nh v\u00e0o th\u01b0 vi\u1ec7n tr\u00ean Android 9."
-
-    const/4 v0, 0x1
-
-    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p0
-
-    .line 140
-    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
-
-    :cond_1
-    return-void
-.end method
 
 .method private synthetic lambda$new$3(Landroid/net/Uri;)V
     .locals 2
@@ -1726,14 +1475,6 @@
     return-void
 .end method
 
-.method private synthetic lambda$onCreate$11(Landroid/view/View;)V
-    .locals 0
-
-    .line 209
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->showDonateQr()V
-
-    return-void
-.end method
 
 .method private synthetic lambda$onCreate$12(Landroid/view/View;)V
     .locals 0
@@ -1927,14 +1668,6 @@
     return-void
 .end method
 
-.method private synthetic lambda$onCreate$8(Landroid/view/View;)V
-    .locals 0
-
-    .line 205
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->confirmLogout()V
-
-    return-void
-.end method
 
 .method private synthetic lambda$onCreate$9(Landroid/view/View;)V
     .locals 0
@@ -2160,470 +1893,17 @@
     return-void
 .end method
 
-.method private synthetic lambda$saveDonationToGallery$0(Landroid/graphics/Bitmap;Landroid/view/View;)V
-    .locals 1
 
-    .line 951
-    :try_start_0
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->getContentResolver()Landroid/content/ContentResolver;
 
-    move-result-object v0
 
-    invoke-static {v0, p1}, Lcom/otonoj1301/ytcar/ui/DonationImageStore;->save(Landroid/content/ContentResolver;Landroid/graphics/Bitmap;)Landroid/net/Uri;
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    const/4 p1, 0x1
 
-    goto :goto_0
 
-    :catch_0
-    const/4 p1, 0x0
 
-    .line 957
-    :goto_0
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda35;
 
-    invoke-direct {v0, p0, p2, p1}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda35;-><init>(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;Z)V
 
-    invoke-virtual {p0, v0}, Lcom/otonoj1301/ytcar/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    return-void
-.end method
 
-.method private synthetic lambda$saveDonationToGallery$1(Landroid/view/View;Z)V
-    .locals 1
-
-    const/4 v0, 0x0
-
-    .line 958
-    iput-boolean v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->donationSaveInProgress:Z
-
-    .line 959
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->isDestroyed()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    return-void
-
-    :cond_0
-    const/4 v0, 0x1
-
-    .line 960
-    invoke-virtual {p1, v0}, Landroid/view/View;->setEnabled(Z)V
-
-    if-eqz p2, :cond_1
-
-    .line 961
-    const-string p1, "\u0110\u00e3 l\u01b0u \u1ea3nh QR v\u00e0o th\u01b0 vi\u1ec7n \u1ea3nh \u00b7 YTCar"
-
-    goto :goto_0
-
-    .line 962
-    :cond_1
-    const-string p1, "Kh\u00f4ng l\u01b0u \u0111\u01b0\u1ee3c \u1ea3nh QR. H\u00e3y ki\u1ec3m tra dung l\u01b0\u1ee3ng v\u00e0 th\u1eed l\u1ea1i."
-
-    .line 961
-    :goto_0
-    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p0
-
-    .line 962
-    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
-
-    return-void
-.end method
-
-.method private synthetic lambda$showDonateQr$0(Landroid/view/View;)V
-    .locals 1
-
-    .line 840
-    const-string p1, "s\u1ed1 t\u00e0i kho\u1ea3n"
-
-    const-string v0, "3822333999"
-
-    invoke-direct {p0, p1, v0}, Lcom/otonoj1301/ytcar/MainActivity;->copyDonationInfo(Ljava/lang/String;Ljava/lang/String;)V
-
-    return-void
-.end method
-
-.method static synthetic lambda$showDonateQr$1(Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 0
-
-    .line 841
-    const-string p1, "20000"
-
-    invoke-virtual {p0, p1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
-
-    return-void
-.end method
-
-.method static synthetic lambda$showDonateQr$2(Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 0
-
-    .line 842
-    const-string p1, "50000"
-
-    invoke-virtual {p0, p1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
-
-    return-void
-.end method
-
-.method static synthetic lambda$showDonateQr$3(Landroid/widget/EditText;Landroid/view/View;)V
-    .locals 0
-
-    .line 843
-    const-string p1, "100000"
-
-    invoke-virtual {p0, p1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
-
-    return-void
-.end method
-
-.method private synthetic lambda$showDonateQr$4(Landroid/view/View;)V
-    .locals 3
-
-    .line 845
-    iget-object v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->pendingDonationImage:Landroid/graphics/Bitmap;
-
-    if-eqz v0, :cond_2
-
-    .line 846
-    iget-boolean v1, p0, Lcom/otonoj1301/ytcar/MainActivity;->donationSaveInProgress:Z
-
-    if-eqz v1, :cond_0
-
-    goto :goto_0
-
-    .line 847
-    :cond_0
-    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v2, 0x1d
-
-    if-ge v1, v2, :cond_1
-
-    .line 848
-    const-string v1, "android.permission.WRITE_EXTERNAL_STORAGE"
-
-    invoke-static {p0, v1}, Landroidx/core/content/ContextCompat;->checkSelfPermission(Landroid/content/Context;Ljava/lang/String;)I
-
-    move-result v2
-
-    if-eqz v2, :cond_1
-
-    .line 850
-    new-instance v2, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda54;
-
-    invoke-direct {v2, p0, v0, p1}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda54;-><init>(Lcom/otonoj1301/ytcar/MainActivity;Landroid/graphics/Bitmap;Landroid/view/View;)V
-
-    iput-object v2, p0, Lcom/otonoj1301/ytcar/MainActivity;->donationSaveAfterPermission:Ljava/lang/Runnable;
-
-    .line 851
-    iget-object p0, p0, Lcom/otonoj1301/ytcar/MainActivity;->donationStoragePermission:Landroidx/activity/result/ActivityResultLauncher;
-
-    invoke-virtual {p0, v1}, Landroidx/activity/result/ActivityResultLauncher;->launch(Ljava/lang/Object;)V
-
-    return-void
-
-    .line 853
-    :cond_1
-    invoke-direct {p0, v0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->saveDonationToGallery(Landroid/graphics/Bitmap;Landroid/view/View;)V
-
-    :cond_2
-    :goto_0
-    return-void
-.end method
-
-.method private synthetic lambda$showDonateQr$5(Landroid/graphics/Bitmap;Landroid/view/View;)V
-    .locals 0
-
-    .line 850
-    invoke-direct {p0, p1, p2}, Lcom/otonoj1301/ytcar/MainActivity;->saveDonationToGallery(Landroid/graphics/Bitmap;Landroid/view/View;)V
-
-    return-void
-.end method
-
-.method private synthetic lambda$showDonateQr$6(Landroid/widget/EditText;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/widget/ImageView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/view/View;Landroid/view/View;Landroid/widget/ScrollView;Landroid/view/View;)V
-    .locals 9
-
-    move-object/from16 v0, p7
-
-    .line 882
-    :try_start_0
-    invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1}, Lcom/otonoj1301/ytcar/ui/DonationQr;->parseAmount(Ljava/lang/String;)J
-
-    move-result-wide v3
-    :try_end_0
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_2
-
-    .line 889
-    :try_start_1
-    invoke-virtual {p2}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    .line 890
-    invoke-virtual {p3}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
-
-    move-result-object p2
-
-    invoke-virtual {p2}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object p2
-
-    .line 889
-    invoke-static {p1, p2}, Lcom/otonoj1301/ytcar/ui/DonationQr;->transferNote(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v5
-    :try_end_1
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_1 .. :try_end_1} :catch_1
-
-    .line 897
-    :try_start_2
-    invoke-static {v3, v4, v5}, Lcom/otonoj1301/ytcar/ui/DonationQr;->payload(JLjava/lang/String;)Ljava/lang/String;
-
-    move-result-object p1
-
-    const/16 p2, 0x2d0
-
-    invoke-static {p1, p2}, Lcom/otonoj1301/ytcar/ui/DonationQr;->bitmap(Ljava/lang/String;I)Landroid/graphics/Bitmap;
-
-    move-result-object v2
-
-    .line 898
-    invoke-virtual {p4, v2}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
-
-    .line 899
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p1
-
-    sget p2, Lcom/otonoj1301/ytcar/R$drawable;->donation_logo_techcombank:I
-
-    invoke-static {p1, p2}, Landroid/graphics/BitmapFactory;->decodeResource(Landroid/content/res/Resources;I)Landroid/graphics/Bitmap;
-
-    move-result-object v6
-
-    .line 901
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p1
-
-    sget p2, Lcom/otonoj1301/ytcar/R$drawable;->donation_logo_vietqr:I
-
-    invoke-static {p1, p2}, Landroid/graphics/BitmapFactory;->decodeResource(Landroid/content/res/Resources;I)Landroid/graphics/Bitmap;
-
-    move-result-object v7
-
-    .line 903
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p1
-
-    sget p2, Lcom/otonoj1301/ytcar/R$drawable;->donation_logo_napas247:I
-
-    invoke-static {p1, p2}, Landroid/graphics/BitmapFactory;->decodeResource(Landroid/content/res/Resources;I)Landroid/graphics/Bitmap;
-
-    move-result-object v8
-
-    .line 905
-    invoke-static/range {v2 .. v8}, Lcom/otonoj1301/ytcar/ui/DonationQr;->imageForSaving(Landroid/graphics/Bitmap;JLjava/lang/String;Landroid/graphics/Bitmap;Landroid/graphics/Bitmap;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/otonoj1301/ytcar/MainActivity;->pendingDonationImage:Landroid/graphics/Bitmap;
-    :try_end_2
-    .catch Lcom/google/zxing/WriterException; {:try_start_2 .. :try_end_2} :catch_0
-
-    .line 911
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    new-instance p2, Ljava/util/Locale;
-
-    const-string p3, "vi"
-
-    const-string p4, "VN"
-
-    invoke-direct {p2, p3, p4}, Ljava/util/Locale;-><init>(Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-static {p2}, Ljava/text/NumberFormat;->getNumberInstance(Ljava/util/Locale;)Ljava/text/NumberFormat;
-
-    move-result-object p2
-
-    invoke-virtual {p2, v3, v4}, Ljava/text/NumberFormat;->format(J)Ljava/lang/String;
-
-    move-result-object p2
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string p2, " \u0111"
-
-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {p5, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 912
-    invoke-virtual {p6, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    const/4 p1, 0x0
-
-    .line 913
-    invoke-virtual {v0, p1}, Landroid/view/View;->setVisibility(I)V
-
-    .line 914
-    const-string p2, "input_method"
-
-    invoke-virtual {p0, p2}, Lcom/otonoj1301/ytcar/MainActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Landroid/view/inputmethod/InputMethodManager;
-
-    .line 915
-    invoke-virtual/range {p8 .. p8}, Landroid/view/View;->getWindowToken()Landroid/os/IBinder;
-
-    move-result-object p2
-
-    invoke-virtual {p0, p2, p1}, Landroid/view/inputmethod/InputMethodManager;->hideSoftInputFromWindow(Landroid/os/IBinder;I)Z
-
-    .line 916
-    invoke-virtual/range {p8 .. p8}, Landroid/view/View;->clearFocus()V
-
-    .line 917
-    new-instance p0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda58;
-
-    move-object/from16 p1, p9
-
-    invoke-direct {p0, p1, v0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda58;-><init>(Landroid/widget/ScrollView;Landroid/view/View;)V
-
-    invoke-virtual {v0, p0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
-
-    return-void
-
-    .line 908
-    :catch_0
-    const-string p1, "Kh\u00f4ng t\u1ea1o \u0111\u01b0\u1ee3c m\u00e3 QR. H\u00e3y th\u1eed l\u1ea1i."
-
-    const/4 p2, 0x1
-
-    invoke-static {p0, p1, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
-
-    return-void
-
-    .line 892
-    :catch_1
-    const-string p0, "T\u00ean v\u00e0 l\u1eddi nh\u1eafn qu\u00e1 d\u00e0i; r\u00fat ng\u1eafn c\u00f2n t\u1ed1i \u0111a 50 k\u00fd t\u1ef1"
-
-    invoke-virtual {p3, p0}, Landroid/widget/EditText;->setError(Ljava/lang/CharSequence;)V
-
-    .line 893
-    invoke-virtual {p3}, Landroid/widget/EditText;->requestFocus()Z
-
-    return-void
-
-    .line 884
-    :catch_2
-    const-string p0, "Nh\u1eadp s\u1ed1 ti\u1ec1n h\u1ee3p l\u1ec7 l\u1edbn h\u01a1n 0"
-
-    invoke-virtual {p1, p0}, Landroid/widget/EditText;->setError(Ljava/lang/CharSequence;)V
-
-    .line 885
-    invoke-virtual {p1}, Landroid/widget/EditText;->requestFocus()Z
-
-    return-void
-.end method
-
-.method static synthetic lambda$showDonateQr$7(Landroid/widget/ScrollView;Landroid/view/View;)V
-    .locals 1
-
-    const/4 v0, 0x0
-
-    .line 917
-    invoke-virtual {p1}, Landroid/view/View;->getTop()I
-
-    move-result p1
-
-    invoke-virtual {p0, v0, p1}, Landroid/widget/ScrollView;->smoothScrollTo(II)V
-
-    return-void
-.end method
-
-.method static synthetic lambda$showDonateQr$8(Landroidx/appcompat/app/AlertDialog;Landroid/view/View;)V
-    .locals 0
-
-    .line 922
-    invoke-virtual {p0}, Landroidx/appcompat/app/AlertDialog;->dismiss()V
-
-    return-void
-.end method
-
-.method static synthetic lambda$showDonateQr$9(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Landroidx/core/view/WindowInsetsCompat;
-    .locals 5
-
-    .line 928
-    invoke-static {}, Landroidx/core/view/WindowInsetsCompat$Type;->systemBars()I
-
-    move-result v0
-
-    invoke-virtual {p1, v0}, Landroidx/core/view/WindowInsetsCompat;->getInsets(I)Landroidx/core/graphics/Insets;
-
-    move-result-object v0
-
-    .line 929
-    invoke-static {}, Landroidx/core/view/WindowInsetsCompat$Type;->ime()I
-
-    move-result v1
-
-    invoke-virtual {p1, v1}, Landroidx/core/view/WindowInsetsCompat;->getInsets(I)Landroidx/core/graphics/Insets;
-
-    move-result-object v1
-
-    iget v1, v1, Landroidx/core/graphics/Insets;->bottom:I
-
-    .line 930
-    iget v2, v0, Landroidx/core/graphics/Insets;->left:I
-
-    iget v3, v0, Landroidx/core/graphics/Insets;->top:I
-
-    iget v4, v0, Landroidx/core/graphics/Insets;->right:I
-
-    iget v0, v0, Landroidx/core/graphics/Insets;->bottom:I
-
-    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
-
-    move-result v0
-
-    invoke-virtual {p0, v2, v3, v4, v0}, Landroid/view/View;->setPadding(IIII)V
-
-    return-object p1
-.end method
 
 .method private synthetic lambda$showEditBookmark$0(Landroid/widget/EditText;Lcom/otonoj1301/ytcar/ui/BookmarkStore$Bookmark;Landroid/widget/EditText;Landroidx/appcompat/app/AlertDialog;Landroid/view/View;)V
     .locals 1
@@ -4464,43 +3744,6 @@
     return-void
 .end method
 
-.method private saveDonationToGallery(Landroid/graphics/Bitmap;Landroid/view/View;)V
-    .locals 2
-
-    .line 945
-    iget-boolean v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->donationSaveInProgress:Z
-
-    if-eqz v0, :cond_0
-
-    return-void
-
-    :cond_0
-    const/4 v0, 0x1
-
-    .line 946
-    iput-boolean v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->donationSaveInProgress:Z
-
-    const/4 v0, 0x0
-
-    .line 947
-    invoke-virtual {p2, v0}, Landroid/view/View;->setEnabled(Z)V
-
-    .line 948
-    new-instance v0, Ljava/lang/Thread;
-
-    new-instance v1, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda6;
-
-    invoke-direct {v1, p0, p1, p2}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda6;-><init>(Lcom/otonoj1301/ytcar/MainActivity;Landroid/graphics/Bitmap;Landroid/view/View;)V
-
-    const-string p0, "donation-image-save"
-
-    invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
-
-    .line 964
-    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
-
-    return-void
-.end method
 
 .method private selectTab(IIIZ)V
     .locals 0
@@ -4745,437 +3988,7 @@
     return-void
 .end method
 
-.method private setVersionInfo()V
-    .locals 5
 
-    .line 334
-    :try_start_0
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->getPackageManager()Landroid/content/pm/PackageManager;
-
-    move-result-object v0
-
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->getPackageName()Ljava/lang/String;
-
-    move-result-object v1
-
-    const/4 v2, 0x0
-
-    invoke-virtual {v0, v1, v2}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
-
-    move-result-object v0
-
-    .line 335
-    sget v1, Lcom/otonoj1301/ytcar/R$id;->phone_version:I
-
-    invoke-virtual {p0, v1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/widget/TextView;
-
-    sget v2, Lcom/otonoj1301/ytcar/R$string;->phone_version_format:I
-
-    iget-object v3, v0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
-
-    filled-new-array {v3}, [Ljava/lang/Object;
-
-    move-result-object v3
-
-    .line 336
-    invoke-virtual {p0, v2, v3}, Lcom/otonoj1301/ytcar/MainActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v2
-
-    .line 335
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 337
-    sget v1, Lcom/otonoj1301/ytcar/R$id;->phone_build_number:I
-
-    invoke-virtual {p0, v1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/widget/TextView;
-
-    sget v2, Lcom/otonoj1301/ytcar/R$string;->phone_build_format:I
-
-    .line 338
-    invoke-virtual {v0}, Landroid/content/pm/PackageInfo;->getLongVersionCode()J
-
-    move-result-wide v3
-
-    invoke-static {v3, v4}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-
-    move-result-object v0
-
-    filled-new-array {v0}, [Ljava/lang/Object;
-
-    move-result-object v0
-
-    invoke-virtual {p0, v2, v0}, Lcom/otonoj1301/ytcar/MainActivity;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 337
-    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    :try_end_0
-    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
-
-    return-void
-
-    .line 340
-    :catch_0
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->phone_version:I
-
-    invoke-virtual {p0, v0}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p0
-
-    check-cast p0, Landroid/widget/TextView;
-
-    sget v0, Lcom/otonoj1301/ytcar/R$string;->app_name:I
-
-    invoke-virtual {p0, v0}, Landroid/widget/TextView;->setText(I)V
-
-    return-void
-.end method
-
-.method private showDonateQr()V
-    .locals 14
-
-    const/4 v0, 0x0
-
-    .line 788
-    iput-object v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->pendingDonationImage:Landroid/graphics/Bitmap;
-
-    .line 789
-    new-instance v1, Landroid/view/ContextThemeWrapper;
-
-    sget v2, Lcom/otonoj1301/ytcar/R$style;->Theme_YTCar_Donate:I
-
-    invoke-direct {v1, p0, v2}, Landroid/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
-
-    .line 791
-    invoke-static {v1}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
-
-    move-result-object v1
-
-    sget v2, Lcom/otonoj1301/ytcar/R$layout;->dialog_donation:I
-
-    invoke-virtual {v1, v2, v0}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)Landroid/view/View;
-
-    move-result-object v6
-
-    .line 792
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->donation_scroll:I
-
-    invoke-virtual {v6, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    move-object v13, v0
-
-    check-cast v13, Landroid/widget/ScrollView;
-
-    .line 793
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->donation_amount:I
-
-    invoke-virtual {v6, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    move-object v5, v0
-
-    check-cast v5, Landroid/widget/EditText;
-
-    .line 794
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$5;
-
-    invoke-direct {v0, p0, v5}, Lcom/otonoj1301/ytcar/MainActivity$5;-><init>(Lcom/otonoj1301/ytcar/MainActivity;Landroid/widget/EditText;)V
-
-    invoke-virtual {v5, v0}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
-
-    .line 829
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->donation_name:I
-
-    invoke-virtual {v6, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/widget/EditText;
-
-    .line 830
-    sget v1, Lcom/otonoj1301/ytcar/R$id;->donation_message:I
-
-    invoke-virtual {v6, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v1
-
-    move-object v7, v1
-
-    check-cast v7, Landroid/widget/EditText;
-
-    .line 831
-    sget v1, Lcom/otonoj1301/ytcar/R$id;->donation_result:I
-
-    invoke-virtual {v6, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v11
-
-    .line 832
-    sget v1, Lcom/otonoj1301/ytcar/R$id;->donation_qr:I
-
-    invoke-virtual {v6, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/widget/ImageView;
-
-    .line 833
-    sget v2, Lcom/otonoj1301/ytcar/R$id;->donation_summary:I
-
-    invoke-virtual {v6, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v2
-
-    check-cast v2, Landroid/widget/TextView;
-
-    .line 834
-    sget v3, Lcom/otonoj1301/ytcar/R$id;->donation_note_summary:I
-
-    invoke-virtual {v6, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v3
-
-    move-object v12, v3
-
-    check-cast v12, Landroid/widget/TextView;
-
-    .line 835
-    sget v3, Lcom/otonoj1301/ytcar/R$id;->donation_20k:I
-
-    invoke-virtual {v6, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v3
-
-    move-object v9, v3
-
-    check-cast v9, Landroid/widget/Button;
-
-    .line 836
-    sget v3, Lcom/otonoj1301/ytcar/R$id;->donation_50k:I
-
-    invoke-virtual {v6, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v3
-
-    move-object v10, v3
-
-    check-cast v10, Landroid/widget/Button;
-
-    .line 837
-    sget v3, Lcom/otonoj1301/ytcar/R$id;->donation_100k:I
-
-    invoke-virtual {v6, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v3
-
-    check-cast v3, Landroid/widget/Button;
-
-    const/4 v4, 0x1
-
-    .line 838
-    invoke-virtual {v9, v4}, Landroid/widget/Button;->setSelected(Z)V
-
-    .line 839
-    sget v4, Lcom/otonoj1301/ytcar/R$id;->donation_copy_account:I
-
-    invoke-virtual {v6, v4}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v4
-
-    new-instance v8, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda37;
-
-    invoke-direct {v8, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda37;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {v4, v8}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 841
-    sget v4, Lcom/otonoj1301/ytcar/R$id;->donation_20k:I
-
-    invoke-virtual {v6, v4}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v4
-
-    new-instance v8, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda38;
-
-    invoke-direct {v8, v5}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda38;-><init>(Landroid/widget/EditText;)V
-
-    invoke-virtual {v4, v8}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 842
-    sget v4, Lcom/otonoj1301/ytcar/R$id;->donation_50k:I
-
-    invoke-virtual {v6, v4}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v4
-
-    new-instance v8, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda39;
-
-    invoke-direct {v8, v5}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda39;-><init>(Landroid/widget/EditText;)V
-
-    invoke-virtual {v4, v8}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 843
-    sget v4, Lcom/otonoj1301/ytcar/R$id;->donation_100k:I
-
-    invoke-virtual {v6, v4}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v4
-
-    new-instance v8, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda40;
-
-    invoke-direct {v8, v5}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda40;-><init>(Landroid/widget/EditText;)V
-
-    invoke-virtual {v4, v8}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 844
-    sget v4, Lcom/otonoj1301/ytcar/R$id;->donation_save:I
-
-    invoke-virtual {v6, v4}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v4
-
-    new-instance v8, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda41;
-
-    invoke-direct {v8, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda41;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {v4, v8}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    move-object v8, v5
-
-    move-object v5, v11
-
-    move-object v11, v3
-
-    .line 856
-    new-instance v3, Lcom/otonoj1301/ytcar/MainActivity$6;
-
-    move-object v4, p0
-
-    invoke-direct/range {v3 .. v11}, Lcom/otonoj1301/ytcar/MainActivity$6;-><init>(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;Landroid/view/View;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/widget/Button;Landroid/widget/Button;Landroid/widget/Button;)V
-
-    .line 875
-    invoke-virtual {v8, v3}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
-
-    .line 876
-    invoke-virtual {v0, v3}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
-
-    .line 877
-    invoke-virtual {v7, v3}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
-
-    .line 878
-    sget p0, Lcom/otonoj1301/ytcar/R$id;->donation_generate:I
-
-    invoke-virtual {v6, p0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object p0
-
-    new-instance v3, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda42;
-
-    move-object v9, v2
-
-    move-object v11, v5
-
-    move-object v5, v8
-
-    move-object v10, v12
-
-    move-object v8, v1
-
-    move-object v12, v6
-
-    move-object v6, v0
-
-    invoke-direct/range {v3 .. v13}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda42;-><init>(Lcom/otonoj1301/ytcar/MainActivity;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/widget/EditText;Landroid/widget/ImageView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/view/View;Landroid/view/View;Landroid/widget/ScrollView;)V
-
-    move-object v6, v12
-
-    invoke-virtual {p0, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 919
-    new-instance p0, Landroidx/appcompat/app/AlertDialog$Builder;
-
-    sget v0, Lcom/otonoj1301/ytcar/R$style;->Theme_YTCar_Donate:I
-
-    invoke-direct {p0, v4, v0}, Landroidx/appcompat/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
-
-    .line 920
-    invoke-virtual {p0, v6}, Landroidx/appcompat/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroidx/appcompat/app/AlertDialog$Builder;
-
-    move-result-object p0
-
-    .line 921
-    invoke-virtual {p0}, Landroidx/appcompat/app/AlertDialog$Builder;->create()Landroidx/appcompat/app/AlertDialog;
-
-    move-result-object p0
-
-    .line 922
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->donation_close:I
-
-    invoke-virtual {v6, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    new-instance v1, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda43;
-
-    invoke-direct {v1, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda43;-><init>(Landroidx/appcompat/app/AlertDialog;)V
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 923
-    invoke-virtual {p0}, Landroidx/appcompat/app/AlertDialog;->show()V
-
-    .line 924
-    invoke-virtual {p0}, Landroidx/appcompat/app/AlertDialog;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    const/4 v1, -0x1
-
-    invoke-virtual {v0, v1, v1}, Landroid/view/Window;->setLayout(II)V
-
-    .line 926
-    invoke-virtual {p0}, Landroidx/appcompat/app/AlertDialog;->getWindow()Landroid/view/Window;
-
-    move-result-object v0
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Landroidx/core/view/WindowCompat;->setDecorFitsSystemWindows(Landroid/view/Window;Z)V
-
-    .line 927
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda45;
-
-    invoke-direct {v0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda45;-><init>()V
-
-    invoke-static {v6, v0}, Landroidx/core/view/ViewCompat;->setOnApplyWindowInsetsListener(Landroid/view/View;Landroidx/core/view/OnApplyWindowInsetsListener;)V
-
-    .line 933
-    invoke-static {v6}, Landroidx/core/view/ViewCompat;->requestApplyInsets(Landroid/view/View;)V
-
-    .line 934
-    invoke-virtual {p0}, Landroidx/appcompat/app/AlertDialog;->getWindow()Landroid/view/Window;
-
-    move-result-object p0
-
-    const/16 v0, 0x13
-
-    invoke-virtual {p0, v0}, Landroid/view/Window;->setSoftInputMode(I)V
-
-    return-void
-.end method
 
 .method private showEditBookmark(Lcom/otonoj1301/ytcar/ui/BookmarkStore$Bookmark;)V
     .locals 12
@@ -6905,19 +5718,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 205
-    sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_logout:I
-
-    invoke-virtual {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda31;
-
-    invoke-direct {v0, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda31;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
+    
     .line 206
     invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->setUpdateButtonLabel()V
 
@@ -6947,19 +5748,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 209
-    sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_donate_coffee:I
-
-    invoke-virtual {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda10;
-
-    invoke-direct {v0, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda10;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
+    
     .line 210
     sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_open_screen:I
 
@@ -7143,7 +5932,6 @@
     invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->updateGreeting()V
 
     .line 279
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->setVersionInfo()V
 
     .line 280
     invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->getIntent()Landroid/content/Intent;
