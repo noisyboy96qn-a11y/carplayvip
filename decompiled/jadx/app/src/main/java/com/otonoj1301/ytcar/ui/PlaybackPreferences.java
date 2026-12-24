@@ -29,17 +29,11 @@ public final class PlaybackPreferences {
     }
 
     public static String firstQrImage(Context context) {
-        return store(context).getString(FIRST_QR_IMAGE, null);
+        return null;
     }
 
     public static void setFirstQrImage(Context context, String str) {
-        SharedPreferences.Editor editorEdit = store(context).edit();
-        if (str == null || VoiceCommand$$ExternalSyntheticRecord0.m(str)) {
-            editorEdit.remove(FIRST_QR_IMAGE);
-        } else {
-            editorEdit.putString(FIRST_QR_IMAGE, str);
-        }
-        editorEdit.apply();
+        store(context).edit().remove(FIRST_QR_IMAGE).apply();
     }
 
     public static int videoQualityIndex(Context context) {
