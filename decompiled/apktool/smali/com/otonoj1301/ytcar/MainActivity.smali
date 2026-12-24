@@ -27,9 +27,7 @@
 
 
 # instance fields
-.field private activationCheckInProgress:Z
 
-.field private activationClient:Lcom/otonoj1301/ytcar/account/ActivationClient;
 
 .field private appUpdateManager:Lcom/google/android/play/core/appupdate/AppUpdateManager;
 
@@ -102,13 +100,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$7wyrfW8r2ljjj1dzbQAhGBtoSvQ(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$onCreate$1(Landroid/view/View;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$8KisJ4rvLoiECOxrr8Umn8hoiOU(Lcom/otonoj1301/ytcar/MainActivity;Landroid/content/DialogInterface;I)V
     .locals 0
@@ -186,13 +177,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$MVdkI_Jm3v9xN4Ry_6PCATU4btA(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$onCreate$9(Landroid/view/View;)V
-
-    return-void
-.end method
 
 
 .method public static synthetic $r8$lambda$R-Fh4xwne2Uxr88ZUAkY5RHOk_I(Lcom/otonoj1301/ytcar/MainActivity;Landroidx/appcompat/app/AlertDialog;Landroid/content/DialogInterface;)V
@@ -298,13 +282,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$jw_VFlC69y7VECpzPyx6ALsvSD0(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$onCreate$10(Landroid/view/View;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$kQhOsNmN6S1IrS1HfgyRgwswcMw(Lcom/otonoj1301/ytcar/MainActivity;Landroidx/activity/result/ActivityResult;)V
     .locals 0
@@ -331,13 +308,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$r3vEFHlxvpSZxIuNjYJ537uoebg(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$onCreate$12(Landroid/view/View;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$rCD3URM9X78LCCwr5f8PpLp9Q-I(Lcom/otonoj1301/ytcar/MainActivity;)V
     .locals 0
@@ -382,13 +352,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$xFd9UEWM_-JPoQItRajKGn0sEKo(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$onCreate$13(Landroid/view/View;)V
-
-    return-void
-.end method
 
 .method static bridge synthetic -$$Nest$fgetcurrentPage(Lcom/otonoj1301/ytcar/MainActivity;)I
     .locals 0
@@ -726,19 +689,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(I)V
 
-    if-eqz p1, :cond_0
-
-    .line 969
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->phone_check_update:I
-
-    invoke-virtual {p0, v0}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setEnabled(Z)V
-
+    .line 970
     .line 970
     :cond_0
     iget-object v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->appUpdateManager:Lcom/google/android/play/core/appupdate/AppUpdateManager;
@@ -1132,16 +1083,6 @@
 .method private synthetic lambda$checkForUpdate$0(ZLcom/google/android/play/core/appupdate/AppUpdateInfo;)V
     .locals 2
 
-    .line 972
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->phone_check_update:I
-
-    invoke-virtual {p0, v0}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    const/4 v1, 0x1
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setEnabled(Z)V
 
     .line 973
     invoke-direct {p0, p2, p1}, Lcom/otonoj1301/ytcar/MainActivity;->handleUpdateInfo(Lcom/google/android/play/core/appupdate/AppUpdateInfo;Z)V
@@ -1152,16 +1093,6 @@
 .method private synthetic lambda$checkForUpdate$1(ZLjava/lang/Exception;)V
     .locals 2
 
-    .line 976
-    sget p2, Lcom/otonoj1301/ytcar/R$id;->phone_check_update:I
-
-    invoke-virtual {p0, p2}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p2
-
-    const/4 v0, 0x1
-
-    invoke-virtual {p2, v0}, Landroid/view/View;->setEnabled(Z)V
 
     .line 977
     sget p2, Lcom/otonoj1301/ytcar/R$id;->phone_update_status:I
@@ -1364,44 +1295,10 @@
     return-object p2
 .end method
 
-.method private synthetic lambda$onCreate$1(Landroid/view/View;)V
-    .locals 0
-
-    .line 192
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->showHome()V
-
-    return-void
-.end method
-
-.method private synthetic lambda$onCreate$10(Landroid/view/View;)V
-    .locals 0
-
-    .line 208
-    const-string p1, "https://m.me/1299837359887475"
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->openExternal(Ljava/lang/String;)V
-
-    return-void
-.end method
 
 
-.method private synthetic lambda$onCreate$12(Landroid/view/View;)V
-    .locals 0
 
-    .line 210
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->showScreen()V
 
-    return-void
-.end method
-
-.method private synthetic lambda$onCreate$13(Landroid/view/View;)V
-    .locals 0
-
-    .line 211
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->showSettings()V
-
-    return-void
-.end method
 
 .method private synthetic lambda$onCreate$14(Landroid/view/View;)V
     .locals 0
@@ -1533,16 +1430,6 @@
 
 
 
-.method private synthetic lambda$onCreate$9(Landroid/view/View;)V
-    .locals 0
-
-    .line 207
-    const-string p1, "https://www.tiktok.com/@ytcar888"
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->openExternal(Ljava/lang/String;)V
-
-    return-void
-.end method
 
 .method private synthetic lambda$onResume$0(Lcom/google/android/play/core/appupdate/AppUpdateInfo;)V
     .locals 2
@@ -1975,31 +1862,19 @@
     .line 622
     iget v1, p0, Lcom/otonoj1301/ytcar/MainActivity;->currentPage:I
 
-    const/4 v2, 0x1
-
-    if-eq v1, v2, :cond_1
-
     const/4 v3, 0x2
 
-    if-eq v1, v3, :cond_0
+    if-ne v1, v3, :cond_page_screen
 
-    .line 625
-    sget v1, Lcom/otonoj1301/ytcar/R$id;->phone_home_tab:I
-
-    goto :goto_0
-
-    .line 624
-    :cond_0
     sget v1, Lcom/otonoj1301/ytcar/R$id;->phone_settings_tab:I
 
     goto :goto_0
 
-    .line 623
-    :cond_1
+    :cond_page_screen
     sget v1, Lcom/otonoj1301/ytcar/R$id;->phone_screen_tab:I
 
-    .line 622
     :goto_0
+
     invoke-virtual {p0, v1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
@@ -2118,162 +1993,6 @@
     return-void
 .end method
 
-.method private synthetic lambda$verifyCurrentActivation$0(Lcom/otonoj1301/ytcar/account/AccountStore;Lcom/otonoj1301/ytcar/account/AccountStore$Session;Lcom/otonoj1301/ytcar/account/ActivationClient$Result;)V
-    .locals 2
-
-    const/4 v0, 0x0
-
-    .line 1295
-    iput-boolean v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->activationCheckInProgress:Z
-
-    .line 1296
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->isFinishing()Z
-
-    move-result v0
-
-    if-nez v0, :cond_6
-
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->isDestroyed()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    goto :goto_1
-
-    .line 1297
-    :cond_0
-    invoke-virtual {p3}, Lcom/otonoj1301/ytcar/account/ActivationClient$Result;->status()Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    move-result-object v0
-
-    sget-object v1, Lcom/otonoj1301/ytcar/account/ActivationClient$Status;->AUTHORIZED:Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    if-ne v0, v1, :cond_1
-
-    .line 1298
-    invoke-virtual {p2}, Lcom/otonoj1301/ytcar/account/AccountStore$Session;->email()Ljava/lang/String;
-
-    move-result-object p2
-
-    invoke-static {p0}, Lcom/otonoj1301/ytcar/account/DeviceIdentity;->get(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 1299
-    invoke-virtual {p3}, Lcom/otonoj1301/ytcar/account/ActivationClient$Result;->remainingActivations()I
-
-    move-result p3
-
-    .line 1298
-    invoke-virtual {p1, p2, p0, p3}, Lcom/otonoj1301/ytcar/account/AccountStore;->saveActivation(Ljava/lang/String;Ljava/lang/String;I)Z
-
-    return-void
-
-    .line 1302
-    :cond_1
-    invoke-virtual {p3}, Lcom/otonoj1301/ytcar/account/ActivationClient$Result;->status()Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    move-result-object p2
-
-    sget-object v0, Lcom/otonoj1301/ytcar/account/ActivationClient$Status;->ACCOUNT_NOT_FOUND:Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    if-eq p2, v0, :cond_2
-
-    .line 1303
-    invoke-virtual {p3}, Lcom/otonoj1301/ytcar/account/ActivationClient$Result;->status()Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    move-result-object p2
-
-    sget-object v0, Lcom/otonoj1301/ytcar/account/ActivationClient$Status;->REJECTED:Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    if-eq p2, v0, :cond_2
-
-    .line 1304
-    invoke-virtual {p3}, Lcom/otonoj1301/ytcar/account/ActivationClient$Result;->status()Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    move-result-object p2
-
-    sget-object v0, Lcom/otonoj1301/ytcar/account/ActivationClient$Status;->LIMIT_REACHED:Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    if-ne p2, v0, :cond_3
-
-    :cond_2
-    invoke-virtual {p1}, Lcom/otonoj1301/ytcar/account/AccountStore;->invalidate()V
-
-    .line 1305
-    :cond_3
-    sget-object p1, Lcom/otonoj1301/ytcar/MainActivity$7;->$SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status:[I
-
-    invoke-virtual {p3}, Lcom/otonoj1301/ytcar/account/ActivationClient$Result;->status()Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    move-result-object p2
-
-    invoke-virtual {p2}, Lcom/otonoj1301/ytcar/account/ActivationClient$Status;->ordinal()I
-
-    move-result p2
-
-    aget p1, p1, p2
-
-    const/4 p2, 0x1
-
-    if-eq p1, p2, :cond_5
-
-    const/4 p3, 0x2
-
-    if-eq p1, p3, :cond_4
-
-    const/4 p3, 0x3
-
-    if-eq p1, p3, :cond_4
-
-    .line 1308
-    sget p1, Lcom/otonoj1301/ytcar/R$string;->account_network_error:I
-
-    goto :goto_0
-
-    .line 1307
-    :cond_4
-    sget p1, Lcom/otonoj1301/ytcar/R$string;->account_not_found:I
-
-    goto :goto_0
-
-    .line 1306
-    :cond_5
-    sget p1, Lcom/otonoj1301/ytcar/R$string;->account_activation_limit_reached:I
-
-    .line 1310
-    :goto_0
-    invoke-static {p0, p1, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;II)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 1311
-    new-instance p1, Landroid/content/Intent;
-
-    const-class p2, Lcom/otonoj1301/ytcar/AccountActivity;
-
-    invoke-direct {p1, p0, p2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    const p2, 0x10008000
-
-    .line 1312
-    invoke-virtual {p1, p2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    move-result-object p1
-
-    .line 1313
-    invoke-virtual {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->startActivity(Landroid/content/Intent;)V
-
-    .line 1314
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->finish()V
-
-    :cond_6
-    :goto_1
-    return-void
-.end method
 
 .method private leaveScreen()V
     .locals 2
@@ -2308,21 +2027,6 @@
     return-void
 .end method
 
-.method private logout()V
-    .locals 1
-
-    .line 772
-    new-instance v0, Lcom/otonoj1301/ytcar/account/AccountStore;
-
-    invoke-direct {v0, p0}, Lcom/otonoj1301/ytcar/account/AccountStore;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v0}, Lcom/otonoj1301/ytcar/account/AccountStore;->signOut()V
-
-    .line 774
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->showHome()V
-
-    return-void
-.end method
 
 .method private onBookmarkDrag(Landroid/view/View;Ljava/lang/String;Landroid/view/DragEvent;)Z
     .locals 5
@@ -2691,13 +2395,6 @@
     return-void
 .end method
 
-.method private redirectForAccessIfNeeded()Z
-    .locals 0
-
-    const/4 p0, 0x0
-
-    return p0
-.end method
 
 
 .method private renderBookmarks()V
@@ -3883,52 +3580,24 @@
     return-void
 .end method
 
-.method private showHome()V
-    .locals 1
-
-    .line 373
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->leaveScreen()V
-
-    const/4 v0, 0x0
-
-    .line 374
-    iput v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->currentPage:I
-
-    .line 375
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->phone_home_panel:I
-
-    invoke-direct {p0, v0}, Lcom/otonoj1301/ytcar/MainActivity;->showOnly(I)V
-
-    .line 376
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->updateTabs()V
-
-    return-void
-.end method
 
 .method private showOnly(I)V
     .locals 10
 
     .line 561
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->phone_home_panel:I
+    sget v0, Lcom/otonoj1301/ytcar/R$id;->phone_screen_panel:I
 
     invoke-virtual {p0, v0}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
 
-    sget v1, Lcom/otonoj1301/ytcar/R$id;->phone_screen_panel:I
+    sget v1, Lcom/otonoj1301/ytcar/R$id;->phone_settings_panel:I
 
     invoke-virtual {p0, v1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
 
-    sget v2, Lcom/otonoj1301/ytcar/R$id;->phone_settings_panel:I
-
-    .line 562
-    invoke-virtual {p0, v2}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v2
-
-    filled-new-array {v0, v1, v2}, [Landroid/view/View;
+    filled-new-array {v0, v1}, [Landroid/view/View;
 
     move-result-object v0
 
@@ -3941,7 +3610,7 @@
     move v4, v2
 
     :goto_0
-    const/4 v5, 0x3
+    const/4 v5, 0x2
 
     if-ge v4, v5, :cond_2
 
@@ -4956,30 +4625,10 @@
 .method private updateTabs()V
     .locals 7
 
-    .line 585
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->phone_home_tab:I
-
-    sget v1, Lcom/otonoj1301/ytcar/R$id;->phone_home_tab_icon:I
-
-    sget v2, Lcom/otonoj1301/ytcar/R$id;->phone_home_tab_label:I
-
-    iget v3, p0, Lcom/otonoj1301/ytcar/MainActivity;->currentPage:I
-
+    .line 587
     const/4 v4, 0x1
 
     const/4 v5, 0x0
-
-    if-nez v3, :cond_0
-
-    move v3, v4
-
-    goto :goto_0
-
-    :cond_0
-    move v3, v5
-
-    :goto_0
-    invoke-direct {p0, v0, v1, v2, v3}, Lcom/otonoj1301/ytcar/MainActivity;->selectTab(IIIZ)V
 
     .line 587
     sget v0, Lcom/otonoj1301/ytcar/R$id;->phone_screen_tab:I
@@ -5044,7 +4693,7 @@
     if-eq v1, v6, :cond_3
 
     .line 595
-    sget v1, Lcom/otonoj1301/ytcar/R$string;->phone_home:I
+    sget v1, Lcom/otonoj1301/ytcar/R$string;->phone_screen:I
 
     goto :goto_3
 
@@ -5085,33 +4734,10 @@
     :goto_4
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 598
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->phone_notifications_shortcut:I
-
-    invoke-virtual {p0, v0}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    iget p0, p0, Lcom/otonoj1301/ytcar/MainActivity;->currentPage:I
-
-    if-nez p0, :cond_6
-
-    goto :goto_5
-
-    :cond_6
-    move v5, v2
-
-    :goto_5
-    invoke-virtual {v0, v5}, Landroid/view/View;->setVisibility(I)V
-
+    return-void
     return-void
 .end method
 
-.method private verifyCurrentActivation()V
-    .locals 0
-
-    return-void
-.end method
 
 
 # virtual methods
@@ -5187,15 +4813,7 @@
     .line 168
     invoke-super {p0, p1}, Landroidx/appcompat/app/AppCompatActivity;->onCreate(Landroid/os/Bundle;)V
 
-    .line 169
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->redirectForAccessIfNeeded()Z
-
-    move-result p1
-
-    if-eqz p1, :cond_0
-
-    return-void
-
+    .line 170
     .line 170
     :cond_0
     sget p1, Lcom/otonoj1301/ytcar/R$layout;->phone_home:I
@@ -5241,18 +4859,6 @@
 
     invoke-static {p1, v0}, Landroidx/core/view/ViewCompat;->setOnApplyWindowInsetsListener(Landroid/view/View;Landroidx/core/view/OnApplyWindowInsetsListener;)V
 
-    .line 192
-    sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_home_tab:I
-
-    invoke-virtual {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda20;
-
-    invoke-direct {v0, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda20;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 193
     sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_screen_tab:I
@@ -5323,58 +4929,10 @@
     
     .line 206
 
-    .line 207
-    sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_tiktok_channel:I
 
-    invoke-virtual {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda32;
-
-    invoke-direct {v0, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda32;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 208
-    sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_messenger_support:I
-
-    invoke-virtual {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda9;
-
-    invoke-direct {v0, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda9;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     
-    .line 210
-    sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_open_screen:I
 
-    invoke-virtual {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda12;
-
-    invoke-direct {v0, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda12;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 211
-    sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_notifications_shortcut:I
-
-    invoke-virtual {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda13;
-
-    invoke-direct {v0, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda13;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 212
     sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_launch_player:I
@@ -5544,13 +5102,7 @@
 .method protected onDestroy()V
     .locals 2
 
-    .line 1326
-    iget-object v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->activationClient:Lcom/otonoj1301/ytcar/account/ActivationClient;
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {v0}, Lcom/otonoj1301/ytcar/account/ActivationClient;->close()V
-
+    .line 1327
     .line 1327
     :cond_0
     iget-object v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->appUpdateManager:Lcom/google/android/play/core/appupdate/AppUpdateManager;
@@ -5843,18 +5395,8 @@
     .line 1258
     invoke-super {p0}, Landroidx/appcompat/app/AppCompatActivity;->onResume()V
 
-    .line 1259
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->redirectForAccessIfNeeded()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    goto :goto_1
-
-    :cond_0
+    .line 1260
     const/4 v0, 0x1
-
     .line 1260
     iput-boolean v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->resumed:Z
 
@@ -5962,17 +5504,6 @@
     return-void
 .end method
 
-.method protected onStart()V
-    .locals 0
-
-    .line 1283
-    invoke-super {p0}, Landroidx/appcompat/app/AppCompatActivity;->onStart()V
-
-    .line 1284
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->verifyCurrentActivation()V
-
-    return-void
-.end method
 
 .method public requestVoicePermission(Ljava/lang/Runnable;)V
     .locals 2

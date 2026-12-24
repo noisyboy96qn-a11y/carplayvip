@@ -336,7 +336,6 @@
 
 .field public static phone_input_background:I = 0x7f080118
 
-.field public static phone_logout_button:I = 0x7f080119
 
 .field public static phone_monitor_frame:I = 0x7f08011a
 
@@ -386,11 +385,8 @@
 
 .field public static vtvgo_favicon:I = 0x7f08013d
 
-.field public static waze_display_option_background:I = 0x7f08013e
 
-.field public static waze_preview_screen:I = 0x7f08013f
 
-.field public static waze_speed_limit_unknown:I = 0x7f080140
 
 .field public static youtube_car_logo:I = 0x7f080141
 

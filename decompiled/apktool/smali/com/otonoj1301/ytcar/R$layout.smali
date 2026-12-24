@@ -14,7 +14,6 @@
 
 
 # static fields
-.field public static account:I = 0x7f0d001c
 
 .field public static car_bookmark_item:I = 0x7f0d001d
 

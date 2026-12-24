@@ -24,7 +24,6 @@
         <meta-data android:name="com.google.android.gms.car.application.theme" android:resource="@style/Theme.YTCar"/>
         <meta-data android:name="com.google.android.gms.car.notification.SmallIcon" android:resource="@drawable/ic_play"/>
         <provider android:authorities="com.ltdat.ytcar.artwork" android:exported="true" android:name="com.otonoj1301.ytcar.media.ArtworkProvider"/>
-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.otonoj1301.ytcar.AccountActivity" android:screenOrientation="portrait" android:theme="@style/Theme.YTCar.Phone" android:windowSoftInputMode="adjustResize"/>
         <activity android:exported="false" android:name="com.otonoj1301.ytcar.GestureSettingsActivity" android:screenOrientation="portrait" android:theme="@style/Theme.YTCar.Phone"/>
         <activity android:exported="false" android:name="com.otonoj1301.ytcar.MediaButtonSettingsActivity" android:screenOrientation="portrait" android:theme="@style/Theme.YTCar.Phone"/>
         <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:launchMode="singleTop" android:name="com.otonoj1301.ytcar.MainActivity" android:screenOrientation="unspecified" android:theme="@style/Theme.YTCar.Phone" android:windowSoftInputMode="adjustResize">

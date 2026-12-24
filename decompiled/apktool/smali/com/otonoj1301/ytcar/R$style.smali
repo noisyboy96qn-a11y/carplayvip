@@ -14,7 +14,6 @@
 
 
 # static fields
-.field public static AccountFieldLabel:I = 0x7f100000
 
 .field public static ControlButton:I = 0x7f1000b7
 
@@ -38,7 +37,6 @@
 
 .field public static PhoneLead:I = 0x7f1000c1
 
-.field public static PhoneLogoutButton:I = 0x7f1000c2
 
 .field public static PhoneNavIcon:I = 0x7f1000c3
 
@@ -78,7 +76,6 @@
 
 .field public static Theme_YTCar_Phone:I = 0x7f100144
 
-.field public static WazeDisplayOption:I = 0x7f10014f
 
 
 # direct methods

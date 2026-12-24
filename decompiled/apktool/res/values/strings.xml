@@ -27,23 +27,6 @@
     <string name="abc_shareactionprovider_share_with">Share with</string>
     <string name="abc_shareactionprovider_share_with_application">Share with %s</string>
     <string name="abc_toolbar_collapse_description">Collapse</string>
-    <string name="account_access_denied_car">Thiết bị chưa được xác thực. Vui lòng mở YTCar trên điện thoại để kiểm tra.</string>
-    <string name="account_activation_limit_reached">Tài khoản đã hết số lượng thiết bị được kích hoạt. Vui lòng mua thêm lượt kích hoạt.</string>
-    <string name="account_checking">Đang xác thực…</string>
-    <string name="account_email_hint">example@gmail.com</string>
-    <string name="account_email_invalid">Nhập địa chỉ email hợp lệ.</string>
-    <string name="account_email_label">Email</string>
-    <string name="account_login_action">Kích hoạt</string>
-    <string name="account_login_subtitle">Nhập Email đăng ký tải ứng dụng</string>
-    <string name="account_login_title">Kích hoạt thiết bị</string>
-    <string name="account_messenger_support">Liên hệ Messenger để được hỗ trợ</string>
-    <string name="account_messenger_unavailable">Không tìm thấy ứng dụng có thể mở trang hỗ trợ Messenger.</string>
-    <string name="account_network_error">Không thể kết nối máy chủ xác thực. Hãy kiểm tra Internet và thử lại.</string>
-    <string name="account_not_found">Email này chưa được cấp quyền sử dụng. Vui lòng kiểm tra lại.</string>
-    <string name="account_server_not_configured">Ứng dụng chưa được cấu hình địa chỉ máy chủ xác thực.</string>
-    <string name="account_unavailable">Không thể xử lý tài khoản lúc này. Hãy thử lại.</string>
-    <string name="account_version_format">Phiên bản %1$s</string>
-    <string name="activation_api_base_url" />
     <string name="androidx_startup">androidx.startup</string>
     <string name="app_name">YouTube Car</string>
     <string name="back">Quay lại</string>
@@ -77,8 +60,6 @@
     <string name="delete_bookmark">Xóa trang đã lưu</string>
     <string name="exit_fullscreen">Thoát full view</string>
     <string name="fast_forward">Tua 10 giây</string>
-    <string name="first_qr_image_display">Ảnh QR đã cài đặt</string>
-    <string name="first_qr_image_empty">Chưa chọn ảnh</string>
     <string name="full_view">Bật full view video</string>
     <string name="gesture_action_back">Quay lại</string>
     <string name="gesture_action_bookmark_next">Bookmark tiếp theo</string>
@@ -180,11 +161,8 @@ Người dùng chịu trách nhiệm tuân thủ pháp luật và quy định an
 4. Dùng thanh bên trái để mở dịch vụ, bookmark, giọng nói và chế độ toàn màn hình."</string>
     <string name="phone_guide_title">Hướng dẫn sử dụng</string>
     <string name="phone_hero_eyebrow">YTCar • TRÊN ĐIỆN THOẠI</string>
-    <string name="phone_home">Trang chủ</string>
-    <string name="phone_home_description">YTCar đưa YouTube, VTVgo, TV360 và các trang đã lưu vào một giao diện tối ưu cho màn hình xe và DHU.</string>
     <string name="phone_launch_player">Mở giao diện xem thử</string>
     <string name="phone_message_fanpage">Nhắn tin fanpage để nhận hỗ trợ</string>
-    <string name="phone_open_screen">Mở màn hình xem thử</string>
     <string name="phone_permissions_all_granted">Đủ quyền</string>
     <string name="phone_permissions_description">Chạm để mở cài đặt điện thoại. Nếu hiện Thông tin ứng dụng, chọn Quyền.</string>
     <string name="phone_permissions_missing_count">Còn thiếu %1$d quyền</string>

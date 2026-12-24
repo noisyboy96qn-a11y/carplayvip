@@ -14,23 +14,14 @@
 
 
 # static fields
-.field public static account_content:I = 0x7f0a0027
 
-.field public static account_email:I = 0x7f0a0028
 
-.field public static account_error:I = 0x7f0a0029
 
-.field public static account_messenger_support:I = 0x7f0a002a
 
-.field public static account_root:I = 0x7f0a002b
 
-.field public static account_submit:I = 0x7f0a002c
 
-.field public static account_subtitle:I = 0x7f0a002d
 
-.field public static account_title:I = 0x7f0a002e
 
-.field public static account_version:I = 0x7f0a002f
 
 .field public static back:I = 0x7f0a0048
 
@@ -58,7 +49,6 @@
 
 .field public static close_bookmarks:I = 0x7f0a005d
 
-.field public static close_first_qr_image:I = 0x7f0a005e
 
 .field public static close_input:I = 0x7f0a005f
 
@@ -100,17 +90,11 @@
 
 .field public static error_message:I = 0x7f0a007f
 
-.field public static first_qr_image:I = 0x7f0a0083
 
-.field public static first_qr_image_choose:I = 0x7f0a0084
 
-.field public static first_qr_image_panel:I = 0x7f0a0085
 
-.field public static first_qr_image_placeholder:I = 0x7f0a0086
 
-.field public static first_qr_image_preview:I = 0x7f0a0087
 
-.field public static first_qr_image_remove:I = 0x7f0a0088
 
 .field public static full_view:I = 0x7f0a008b
 
@@ -152,9 +136,7 @@
 
 .field public static phone_bookmark_title:I = 0x7f0a00c0
 
-.field public static phone_build_number:I = 0x7f0a00c1
 
-.field public static phone_check_update:I = 0x7f0a00c2
 
 .field public static phone_donate_coffee:I = 0x7f0a00c3
 
@@ -162,23 +144,17 @@
 
 .field public static phone_header_subtitle:I = 0x7f0a00c5
 
-.field public static phone_home_panel:I = 0x7f0a00c6
 
-.field public static phone_home_tab:I = 0x7f0a00c7
 
-.field public static phone_home_tab_icon:I = 0x7f0a00c8
 
-.field public static phone_home_tab_label:I = 0x7f0a00c9
 
 .field public static phone_internet_status:I = 0x7f0a00ca
 
 .field public static phone_launch_player:I = 0x7f0a00cb
 
-.field public static phone_logout:I = 0x7f0a00cc
 
 .field public static phone_media_status:I = 0x7f0a00cd
 
-.field public static phone_messenger_support:I = 0x7f0a00ce
 
 .field public static phone_microphone_status:I = 0x7f0a00cf
 
@@ -186,9 +162,7 @@
 
 .field public static phone_notification_status:I = 0x7f0a00d1
 
-.field public static phone_notifications_shortcut:I = 0x7f0a00d2
 
-.field public static phone_open_screen:I = 0x7f0a00d3
 
 .field public static phone_page_title:I = 0x7f0a00d4
 
@@ -238,13 +212,11 @@
 
 .field public static phone_tabs:I = 0x7f0a00eb
 
-.field public static phone_tiktok_channel:I = 0x7f0a00ec
 
 .field public static phone_top_bar:I = 0x7f0a00ed
 
 .field public static phone_update_status:I = 0x7f0a00ee
 
-.field public static phone_version:I = 0x7f0a00ef
 
 .field public static phone_wake_status:I = 0x7f0a00f0
 
@@ -288,25 +260,15 @@
 
 .field public static vtvgo:I = 0x7f0a014c
 
-.field public static waze_connect:I = 0x7f0a014d
 
-.field public static waze_connection_status:I = 0x7f0a014e
 
-.field public static waze_display_preview:I = 0x7f0a014f
 
-.field public static waze_display_type:I = 0x7f0a0150
 
-.field public static waze_display_type_1:I = 0x7f0a0151
 
-.field public static waze_display_type_2:I = 0x7f0a0152
 
-.field public static waze_display_type_3:I = 0x7f0a0153
 
-.field public static waze_display_type_4:I = 0x7f0a0154
 
-.field public static waze_size:I = 0x7f0a0155
 
-.field public static waze_size_label:I = 0x7f0a0156
 
 .field public static web_input_container:I = 0x7f0a0157
 

@@ -74,9 +74,6 @@ import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
 import com.google.android.play.core.appupdate.AppUpdateOptions;
 import com.google.android.play.core.install.InstallState;
 import com.google.android.play.core.install.InstallStateUpdatedListener;
-import com.otonoj1301.ytcar.account.AccountStore;
-import com.otonoj1301.ytcar.account.ActivationClient;
-import com.otonoj1301.ytcar.account.DeviceIdentity;
 import com.otonoj1301.ytcar.core.NavigationRules;
 import com.otonoj1301.ytcar.core.TermsAcceptance;
 import com.otonoj1301.ytcar.mod.MediaButtonHelper;
@@ -101,8 +98,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     private static final int PAGE_SCREEN = 1;
     private static final int PAGE_SETTINGS = 2;
     private static final int VOICE_PERMISSION_REQUEST = 21;
-    private boolean activationCheckInProgress;
-    private ActivationClient activationClient;
     private AppUpdateManager appUpdateManager;
     private boolean automaticUpdateChecked;
     private boolean bookmarkKeyboardVisible;
@@ -129,9 +124,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
         }
     };
 
-    private boolean redirectForAccessIfNeeded() {
-        return false;
-    }
 
     private void requestInitialPermissions() {
         SharedPreferences sharedPreferences = getSharedPreferences("ytcar_mod_init", 0);
@@ -152,8 +144,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
         requestPermissions((String[]) arrayList.toArray(new String[0]), 901);
     }
 
-    private void verifyCurrentActivation() {
-    }
 
     @Override // com.otonoj1301.ytcar.ui.UiHost
     public Context context() {
@@ -191,9 +181,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        if (redirectForAccessIfNeeded()) {
-            return;
-        }
         setContentView(R.layout.phone_home);
         this.bookmarks = new BookmarkStore(this);
         this.faviconLoader = new BookmarkFaviconLoader(this);
@@ -362,9 +349,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onCreate$7(View view) {
-        checkForUpdate(true);
-    }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: Access modifiers changed from: private */
@@ -772,9 +756,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     /* JADX INFO: Access modifiers changed from: private */
     private void checkForUpdate(final boolean z) {
         ((TextView) findViewById(R.id.phone_update_status)).setText(R.string.update_checking);
-        if (z) {
-            findViewById(R.id.phone_check_update).setEnabled(false);
-        }
         this.appUpdateManager.getAppUpdateInfo().addOnSuccessListener(new OnSuccessListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda59
             @Override // com.google.android.gms.tasks.OnSuccessListener
             public final void onSuccess(Object obj) {
@@ -790,13 +771,11 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$checkForUpdate$0(boolean z, AppUpdateInfo appUpdateInfo) {
-        findViewById(R.id.phone_check_update).setEnabled(true);
         handleUpdateInfo(appUpdateInfo, z);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$checkForUpdate$1(boolean z, Exception exc) {
-        findViewById(R.id.phone_check_update).setEnabled(true);
         ((TextView) findViewById(R.id.phone_update_status)).setText(R.string.update_unavailable);
         if (z) {
             Toast.makeText(this, R.string.update_unavailable, 1).show();
@@ -1207,9 +1186,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
     protected void onResume() {
         super.onResume();
-        if (redirectForAccessIfNeeded()) {
-            return;
-        }
         this.resumed = true;
         if (!this.automaticUpdateChecked) {
             this.automaticUpdateChecked = true;
@@ -1241,58 +1217,9 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     }
 
     @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
-    protected void onStart() {
-        super.onStart();
-        verifyCurrentActivation();
-    }
 
-    private /* synthetic */ void lambda$verifyCurrentActivation$0(AccountStore accountStore, AccountStore.Session session, ActivationClient.Result result) {
-        int i;
-        this.activationCheckInProgress = false;
-        if (isFinishing() || isDestroyed()) {
-            return;
-        }
-        if (result.status() == ActivationClient.Status.AUTHORIZED) {
-            accountStore.saveActivation(session.email(), DeviceIdentity.get(this), result.remainingActivations());
-            return;
-        }
-        if (result.status() == ActivationClient.Status.ACCOUNT_NOT_FOUND || result.status() == ActivationClient.Status.REJECTED || result.status() == ActivationClient.Status.LIMIT_REACHED) {
-            accountStore.invalidate();
-        }
-        int i2 = AnonymousClass7.$SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status[result.status().ordinal()];
-        if (i2 == 1) {
-            i = R.string.account_activation_limit_reached;
-        } else if (i2 == 2 || i2 == 3) {
-            i = R.string.account_not_found;
-        } else {
-            i = R.string.account_network_error;
-        }
-        Toast.makeText(this, i, 1).show();
-        startActivity(new Intent(this, (Class<?>) AccountActivity.class).addFlags(268468224));
-        finish();
-    }
 
     /* JADX INFO: renamed from: com.otonoj1301.ytcar.MainActivity$7, reason: invalid class name */
-    static /* synthetic */ class AnonymousClass7 {
-        static final /* synthetic */ int[] $SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status;
-
-        static {
-            int[] iArr = new int[ActivationClient.Status.values().length];
-            $SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status = iArr;
-            try {
-                iArr[ActivationClient.Status.LIMIT_REACHED.ordinal()] = 1;
-            } catch (NoSuchFieldError unused) {
-            }
-            try {
-                $SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status[ActivationClient.Status.ACCOUNT_NOT_FOUND.ordinal()] = 2;
-            } catch (NoSuchFieldError unused2) {
-            }
-            try {
-                $SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status[ActivationClient.Status.REJECTED.ordinal()] = 3;
-            } catch (NoSuchFieldError unused3) {
-            }
-        }
-    }
 
     @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
     protected void onPause() {
@@ -1305,10 +1232,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
 
     @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
     protected void onDestroy() {
-        ActivationClient activationClient = this.activationClient;
-        if (activationClient != null) {
-            activationClient.close();
-        }
         AppUpdateManager appUpdateManager = this.appUpdateManager;
         if (appUpdateManager != null) {
             appUpdateManager.unregisterListener(this.updateStateListener);

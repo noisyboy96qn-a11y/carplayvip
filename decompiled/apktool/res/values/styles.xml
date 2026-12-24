@@ -1,14 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AccountFieldLabel" parent="@style/Widget.AppCompat.TextView">
-        <item name="android:textSize">12.0sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/phone_text</item>
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">13.0dp</item>
-        <item name="android:layout_marginBottom">7.0dp</item>
-    </style>
     <style name="AlertDialog.AppCompat" parent="@style/Base.AlertDialog.AppCompat" />
     <style name="AlertDialog.AppCompat.Light" parent="@style/Base.AlertDialog.AppCompat.Light" />
     <style name="Animation.AppCompat.Dialog" parent="@style/Base.Animation.AppCompat.Dialog" />
@@ -1052,12 +1043,6 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:lineSpacingExtra">3.0dp</item>
-    </style>
-    <style name="PhoneLogoutButton" parent="@style/PhoneActionButton">
-        <item name="android:textSize">16.0sp</item>
-        <item name="android:textColor">@android:color/white</item>
-        <item name="android:background">@drawable/phone_logout_button</item>
-        <item name="android:layout_height">52.0dp</item>
     </style>
     <style name="PhoneNavIcon">
         <item name="android:layout_width">21.0dp</item>

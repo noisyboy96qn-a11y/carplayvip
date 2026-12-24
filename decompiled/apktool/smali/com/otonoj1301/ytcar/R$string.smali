@@ -14,39 +14,22 @@
 
 
 # static fields
-.field public static account_access_denied_car:I = 0x7f0f001b
 
-.field public static account_activation_limit_reached:I = 0x7f0f001c
 
-.field public static account_checking:I = 0x7f0f001d
 
-.field public static account_email_hint:I = 0x7f0f001e
 
-.field public static account_email_invalid:I = 0x7f0f001f
 
-.field public static account_email_label:I = 0x7f0f0020
 
-.field public static account_login_action:I = 0x7f0f0021
 
-.field public static account_login_subtitle:I = 0x7f0f0022
 
-.field public static account_login_title:I = 0x7f0f0023
 
-.field public static account_messenger_support:I = 0x7f0f0024
 
-.field public static account_messenger_unavailable:I = 0x7f0f0025
 
-.field public static account_network_error:I = 0x7f0f0026
 
-.field public static account_not_found:I = 0x7f0f0027
 
-.field public static account_server_not_configured:I = 0x7f0f0028
 
-.field public static account_unavailable:I = 0x7f0f0029
 
-.field public static account_version_format:I = 0x7f0f002a
 
-.field public static activation_api_base_url:I = 0x7f0f002b
 
 .field public static app_name:I = 0x7f0f002d
 
@@ -96,21 +79,13 @@
 
 .field public static fast_forward:I = 0x7f0f004c
 
-.field public static first_qr_image_add_symbol:I = 0x7f0f004d
 
-.field public static first_qr_image_choose:I = 0x7f0f004e
 
-.field public static first_qr_image_configured:I = 0x7f0f004f
 
-.field public static first_qr_image_description:I = 0x7f0f0050
 
-.field public static first_qr_image_display:I = 0x7f0f0051
 
-.field public static first_qr_image_empty:I = 0x7f0f0052
 
-.field public static first_qr_image_remove:I = 0x7f0f0053
 
-.field public static first_qr_image_title:I = 0x7f0f0054
 
 .field public static full_view:I = 0x7f0f0055
 
@@ -230,7 +205,6 @@
 
 .field public static permission_wake:I = 0x7f0f008f
 
-.field public static phone_account_title:I = 0x7f0f0090
 
 .field public static phone_app_icon_description:I = 0x7f0f0091
 
@@ -244,7 +218,6 @@
 
 .field public static phone_bookmarks_empty:I = 0x7f0f0096
 
-.field public static phone_build_format:I = 0x7f0f0097
 
 .field public static phone_car_screen:I = 0x7f0f0098
 
@@ -302,25 +275,17 @@
 
 .field public static phone_hero_eyebrow:I = 0x7f0f00b3
 
-.field public static phone_home:I = 0x7f0f00b4
 
-.field public static phone_home_description:I = 0x7f0f00b5
 
 .field public static phone_launch_player:I = 0x7f0f00b6
 
-.field public static phone_logout:I = 0x7f0f00b7
 
-.field public static phone_logout_cancel:I = 0x7f0f00b8
 
-.field public static phone_logout_confirm_message:I = 0x7f0f00b9
 
-.field public static phone_logout_confirm_title:I = 0x7f0f00ba
 
-.field public static phone_logout_description:I = 0x7f0f00bb
 
 .field public static phone_message_fanpage:I = 0x7f0f00bc
 
-.field public static phone_open_screen:I = 0x7f0f00bd
 
 .field public static phone_permissions_all_granted:I = 0x7f0f00be
 
@@ -370,17 +335,12 @@
 
 .field public static phone_update_available:I = 0x7f0f00d5
 
-.field public static phone_update_check_status:I = 0x7f0f00d6
 
-.field public static phone_update_description:I = 0x7f0f00d7
 
-.field public static phone_update_not_checked:I = 0x7f0f00d8
 
 .field public static phone_update_ready:I = 0x7f0f00d9
 
-.field public static phone_update_title:I = 0x7f0f00da
 
-.field public static phone_version_format:I = 0x7f0f00db
 
 .field public static phone_voice_settings:I = 0x7f0f00dc
 
@@ -442,7 +402,6 @@
 
 .field public static update_canceled:I = 0x7f0f00fb
 
-.field public static update_check:I = 0x7f0f00fc
 
 .field public static update_checking:I = 0x7f0f00fd
 
@@ -482,47 +441,26 @@
 
 .field public static vtvgo:I = 0x7f0f010f
 
-.field public static waze_access_denied:I = 0x7f0f0110
 
-.field public static waze_choose_host:I = 0x7f0f0111
 
-.field public static waze_connect:I = 0x7f0f0112
 
-.field public static waze_connected:I = 0x7f0f0113
 
-.field public static waze_disconnect:I = 0x7f0f0114
 
-.field public static waze_disconnected:I = 0x7f0f0115
 
-.field public static waze_display_preview:I = 0x7f0f0116
 
-.field public static waze_display_type:I = 0x7f0f0117
 
-.field public static waze_display_type_1:I = 0x7f0f0118
 
-.field public static waze_display_type_2:I = 0x7f0f0119
 
-.field public static waze_display_type_3:I = 0x7f0f011a
 
-.field public static waze_display_type_4:I = 0x7f0f011b
 
-.field public static waze_not_connected:I = 0x7f0f011c
 
-.field public static waze_not_installed:I = 0x7f0f011d
 
-.field public static waze_overlay_description:I = 0x7f0f011e
 
-.field public static waze_overlay_size:I = 0x7f0f011f
 
-.field public static waze_overlay_size_value:I = 0x7f0f0120
 
-.field public static waze_overlay_title:I = 0x7f0f0121
 
-.field public static waze_size_large:I = 0x7f0f0122
 
-.field public static waze_size_medium:I = 0x7f0f0123
 
-.field public static waze_size_small:I = 0x7f0f0124
 
 .field public static youtube:I = 0x7f0f0125
 

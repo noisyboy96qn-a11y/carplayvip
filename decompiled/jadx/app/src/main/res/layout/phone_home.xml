@@ -3,27 +3,15 @@
   xmlns:android="http://schemas.android.com/apk/res/android">
     <LinearLayout android:gravity="center_vertical" android:id="@id/phone_top_bar" android:layout_width="match_parent" android:layout_height="76.0dp" android:paddingStart="22.0dp" android:paddingEnd="18.0dp">
         <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
-            <TextView android:textSize="25.0sp" android:textStyle="bold" android:textColor="@color/phone_text" android:id="@id/phone_page_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/phone_home" />
+            <TextView android:textSize="25.0sp" android:textStyle="bold" android:textColor="@color/phone_text" android:id="@id/phone_page_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/phone_screen" />
             <TextView android:id="@id/phone_header_subtitle" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
-            <ImageButton android:id="@id/phone_notifications_shortcut" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" />
             
         </LinearLayout>
         
     </LinearLayout>
     <FrameLayout android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
-        <ScrollView android:id="@id/phone_home_panel" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
-                <View android:id="@id/phone_tiktok_channel" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
-                <View android:id="@id/phone_messenger_support" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
-                <View android:id="@id/phone_open_screen" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
-                <View android:id="@id/phone_launch_player" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
-                <TextView android:id="@id/phone_update_status" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
-                <View android:id="@id/phone_check_update" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
-            </FrameLayout>
-        </ScrollView>
-
-        
-        <FrameLayout android:id="@id/phone_screen_panel" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <TextView android:id="@id/phone_update_status" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
+        <FrameLayout android:id="@id/phone_screen_panel"        <FrameLayout android:id="@id/phone_screen_panel" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
             <ScrollView android:id="@id/phone_screen_heading" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
                 <LinearLayout android:orientation="vertical" android:paddingBottom="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
                     
@@ -139,13 +127,7 @@
     <FrameLayout android:id="@id/phone_tabs" android:background="@drawable/phone_liquid_dock" android:padding="5.0dp" android:layout_width="match_parent" android:layout_height="68.0dp" android:layout_marginBottom="8.0dp" android:layout_marginStart="14.0dp" android:layout_marginEnd="14.0dp">
         <View android:id="@id/phone_tab_indicator" android:background="@drawable/phone_nav_indicator" android:layout_width="0.0dp" android:layout_height="match_parent" />
         <LinearLayout android:orientation="horizontal" android:id="@id/phone_tab_items" android:layout_width="match_parent" android:layout_height="match_parent">
-            <LinearLayout android:id="@id/phone_home_tab" android:visibility="gone" android:layout_width="0.0dp" android:layout_weight="1.0" android:contentDescription="@string/phone_home" style="@style/PhoneNavItem">
-                <ImageView android:id="@id/phone_home_tab_icon" android:src="@drawable/phone_ic_home" android:contentDescription="@null" style="@style/PhoneNavIcon" />
-                <TextView android:id="@id/phone_home_tab_label" android:text="@string/phone_home" style="@style/PhoneNavLabel" />
-            </LinearLayout>
-
-            
-            <LinearLayout android:id="@id/phone_screen_tab" android:layout_width="0.0dp" android:layout_weight="1.0" android:contentDescription="@string/phone_screen" style="@style/PhoneNavItem">
+            <LinearLayout android:id="@id/phone_screen_tab"            <LinearLayout android:id="@id/phone_screen_tab" android:layout_width="0.0dp" android:layout_weight="1.0" android:contentDescription="@string/phone_screen" style="@style/PhoneNavItem">
                 <ImageView android:id="@id/phone_screen_tab_icon" android:src="@drawable/phone_ic_screen" android:contentDescription="@null" style="@style/PhoneNavIcon" />
                 <TextView android:id="@id/phone_screen_tab_label" android:text="@string/phone_screen" style="@style/PhoneNavLabel" />
             </LinearLayout>

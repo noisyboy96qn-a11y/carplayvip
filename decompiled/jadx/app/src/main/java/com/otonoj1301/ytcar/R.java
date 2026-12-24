@@ -34,7 +34,6 @@ public final class R {
         public static int surface = 0x7f060262;
         public static int text = 0x7f060269;
         public static int warning = 0x7f06026c;
-        public static int waze_display_option_text = 0x7f06026d;
 
         private color() {
         }
@@ -202,7 +201,6 @@ public final class R {
         public static int phone_ic_tiktok = 0x7f080116;
         public static int phone_ic_tv360 = 0x7f080117;
         public static int phone_input_background = 0x7f080118;
-        public static int phone_logout_button = 0x7f080119;
         public static int phone_monitor_frame = 0x7f08011a;
         public static int phone_monitor_stand = 0x7f08011b;
         public static int phone_nav_indicator = 0x7f08011c;
@@ -227,9 +225,6 @@ public final class R {
         public static int voice_status_background = 0x7f08013b;
         public static int voice_waveform = 0x7f08013c;
         public static int vtvgo_favicon = 0x7f08013d;
-        public static int waze_display_option_background = 0x7f08013e;
-        public static int waze_preview_screen = 0x7f08013f;
-        public static int waze_speed_limit_unknown = 0x7f080140;
         public static int youtube_car_logo = 0x7f080141;
 
         private drawable() {
@@ -244,15 +239,6 @@ public final class R {
     }
 
     public static final class id {
-        public static int account_content = 0x7f0a0027;
-        public static int account_email = 0x7f0a0028;
-        public static int account_error = 0x7f0a0029;
-        public static int account_messenger_support = 0x7f0a002a;
-        public static int account_root = 0x7f0a002b;
-        public static int account_submit = 0x7f0a002c;
-        public static int account_subtitle = 0x7f0a002d;
-        public static int account_title = 0x7f0a002e;
-        public static int account_version = 0x7f0a002f;
         public static int back = 0x7f0a0048;
         public static int bookmark_list = 0x7f0a004b;
         public static int bookmark_panel = 0x7f0a004c;
@@ -266,7 +252,6 @@ public final class R {
         public static int car_bookmark_open = 0x7f0a0057;
         public static int car_bookmark_title = 0x7f0a0058;
         public static int close_bookmarks = 0x7f0a005d;
-        public static int close_first_qr_image = 0x7f0a005e;
         public static int close_input = 0x7f0a005f;
         public static int content = 0x7f0a0062;
         public static int donation_100k = 0x7f0a006a;
@@ -287,12 +272,6 @@ public final class R {
         public static int donation_scroll = 0x7f0a0079;
         public static int donation_summary = 0x7f0a007a;
         public static int error_message = 0x7f0a007f;
-        public static int first_qr_image = 0x7f0a0083;
-        public static int first_qr_image_choose = 0x7f0a0084;
-        public static int first_qr_image_panel = 0x7f0a0085;
-        public static int first_qr_image_placeholder = 0x7f0a0086;
-        public static int first_qr_image_preview = 0x7f0a0087;
-        public static int first_qr_image_remove = 0x7f0a0088;
         public static int full_view = 0x7f0a008b;
         public static int full_view_playback = 0x7f0a008c;
         public static int full_view_touch = 0x7f0a008d;
@@ -313,25 +292,15 @@ public final class R {
         public static int phone_bookmark_list = 0x7f0a00be;
         public static int phone_bookmark_restore = 0x7f0a00bf;
         public static int phone_bookmark_title = 0x7f0a00c0;
-        public static int phone_build_number = 0x7f0a00c1;
-        public static int phone_check_update = 0x7f0a00c2;
         public static int phone_donate_coffee = 0x7f0a00c3;
         public static int phone_follow_card = 0x7f0a00c4;
         public static int phone_header_subtitle = 0x7f0a00c5;
-        public static int phone_home_panel = 0x7f0a00c6;
-        public static int phone_home_tab = 0x7f0a00c7;
-        public static int phone_home_tab_icon = 0x7f0a00c8;
-        public static int phone_home_tab_label = 0x7f0a00c9;
         public static int phone_internet_status = 0x7f0a00ca;
         public static int phone_launch_player = 0x7f0a00cb;
-        public static int phone_logout = 0x7f0a00cc;
         public static int phone_media_status = 0x7f0a00cd;
-        public static int phone_messenger_support = 0x7f0a00ce;
         public static int phone_microphone_status = 0x7f0a00cf;
         public static int phone_network_status = 0x7f0a00d0;
         public static int phone_notification_status = 0x7f0a00d1;
-        public static int phone_notifications_shortcut = 0x7f0a00d2;
-        public static int phone_open_screen = 0x7f0a00d3;
         public static int phone_page_title = 0x7f0a00d4;
         public static int phone_permissions_summary = 0x7f0a00d5;
         public static int phone_player_container = 0x7f0a00d6;
@@ -356,10 +325,8 @@ public final class R {
         public static int phone_tab_indicator = 0x7f0a00e9;
         public static int phone_tab_items = 0x7f0a00ea;
         public static int phone_tabs = 0x7f0a00eb;
-        public static int phone_tiktok_channel = 0x7f0a00ec;
         public static int phone_top_bar = 0x7f0a00ed;
         public static int phone_update_status = 0x7f0a00ee;
-        public static int phone_version = 0x7f0a00ef;
         public static int phone_wake_status = 0x7f0a00f0;
         public static int playback_controls = 0x7f0a00f1;
         public static int root = 0x7f0a00fa;
@@ -381,16 +348,6 @@ public final class R {
         public static int voice_listening_label = 0x7f0a014a;
         public static int voice_waveform = 0x7f0a014b;
         public static int vtvgo = 0x7f0a014c;
-        public static int waze_connect = 0x7f0a014d;
-        public static int waze_connection_status = 0x7f0a014e;
-        public static int waze_display_preview = 0x7f0a014f;
-        public static int waze_display_type = 0x7f0a0150;
-        public static int waze_display_type_1 = 0x7f0a0151;
-        public static int waze_display_type_2 = 0x7f0a0152;
-        public static int waze_display_type_3 = 0x7f0a0153;
-        public static int waze_display_type_4 = 0x7f0a0154;
-        public static int waze_size = 0x7f0a0155;
-        public static int waze_size_label = 0x7f0a0156;
         public static int web_input_container = 0x7f0a0157;
         public static int web_input_row = 0x7f0a0158;
         public static int youtube = 0x7f0a015b;
@@ -400,7 +357,6 @@ public final class R {
     }
 
     public static final class layout {
-        public static int account = 0x7f0d001c;
         public static int car_bookmark_item = 0x7f0d001d;
         public static int dialog_donation = 0x7f0d0028;
         public static int dialog_donation_title = 0x7f0d0029;
@@ -423,23 +379,6 @@ public final class R {
     }
 
     public static final class string {
-        public static int account_access_denied_car = 0x7f0f001b;
-        public static int account_activation_limit_reached = 0x7f0f001c;
-        public static int account_checking = 0x7f0f001d;
-        public static int account_email_hint = 0x7f0f001e;
-        public static int account_email_invalid = 0x7f0f001f;
-        public static int account_email_label = 0x7f0f0020;
-        public static int account_login_action = 0x7f0f0021;
-        public static int account_login_subtitle = 0x7f0f0022;
-        public static int account_login_title = 0x7f0f0023;
-        public static int account_messenger_support = 0x7f0f0024;
-        public static int account_messenger_unavailable = 0x7f0f0025;
-        public static int account_network_error = 0x7f0f0026;
-        public static int account_not_found = 0x7f0f0027;
-        public static int account_server_not_configured = 0x7f0f0028;
-        public static int account_unavailable = 0x7f0f0029;
-        public static int account_version_format = 0x7f0f002a;
-        public static int activation_api_base_url = 0x7f0f002b;
         public static int app_name = 0x7f0f002d;
         public static int back = 0x7f0f002e;
         public static int bookmark_add = 0x7f0f002f;
@@ -464,14 +403,6 @@ public final class R {
         public static int delete_bookmark = 0x7f0f004a;
         public static int exit_fullscreen = 0x7f0f004b;
         public static int fast_forward = 0x7f0f004c;
-        public static int first_qr_image_add_symbol = 0x7f0f004d;
-        public static int first_qr_image_choose = 0x7f0f004e;
-        public static int first_qr_image_configured = 0x7f0f004f;
-        public static int first_qr_image_description = 0x7f0f0050;
-        public static int first_qr_image_display = 0x7f0f0051;
-        public static int first_qr_image_empty = 0x7f0f0052;
-        public static int first_qr_image_remove = 0x7f0f0053;
-        public static int first_qr_image_title = 0x7f0f0054;
         public static int full_view = 0x7f0f0055;
         public static int gesture_action_back = 0x7f0f0056;
         public static int gesture_action_bookmark_next = 0x7f0f0057;
@@ -531,14 +462,12 @@ public final class R {
         public static int permission_open_system_settings = 0x7f0f008d;
         public static int permission_system_title = 0x7f0f008e;
         public static int permission_wake = 0x7f0f008f;
-        public static int phone_account_title = 0x7f0f0090;
         public static int phone_app_icon_description = 0x7f0f0091;
         public static int phone_app_name = 0x7f0f0092;
         public static int phone_bookmark_description = 0x7f0f0093;
         public static int phone_bookmark_hint = 0x7f0f0094;
         public static int phone_bookmark_settings = 0x7f0f0095;
         public static int phone_bookmarks_empty = 0x7f0f0096;
-        public static int phone_build_format = 0x7f0f0097;
         public static int phone_car_screen = 0x7f0f0098;
         public static int phone_device_subtitle = 0x7f0f0099;
         public static int phone_device_title = 0x7f0f009a;
@@ -567,16 +496,8 @@ public final class R {
         public static int phone_guide = 0x7f0f00b1;
         public static int phone_guide_title = 0x7f0f00b2;
         public static int phone_hero_eyebrow = 0x7f0f00b3;
-        public static int phone_home = 0x7f0f00b4;
-        public static int phone_home_description = 0x7f0f00b5;
         public static int phone_launch_player = 0x7f0f00b6;
-        public static int phone_logout = 0x7f0f00b7;
-        public static int phone_logout_cancel = 0x7f0f00b8;
-        public static int phone_logout_confirm_message = 0x7f0f00b9;
-        public static int phone_logout_confirm_title = 0x7f0f00ba;
-        public static int phone_logout_description = 0x7f0f00bb;
         public static int phone_message_fanpage = 0x7f0f00bc;
-        public static int phone_open_screen = 0x7f0f00bd;
         public static int phone_permissions_all_granted = 0x7f0f00be;
         public static int phone_permissions_description = 0x7f0f00bf;
         public static int phone_permissions_missing_count = 0x7f0f00c0;
@@ -601,12 +522,7 @@ public final class R {
         public static int phone_support_description = 0x7f0f00d3;
         public static int phone_system_description = 0x7f0f00d4;
         public static int phone_update_available = 0x7f0f00d5;
-        public static int phone_update_check_status = 0x7f0f00d6;
-        public static int phone_update_description = 0x7f0f00d7;
-        public static int phone_update_not_checked = 0x7f0f00d8;
         public static int phone_update_ready = 0x7f0f00d9;
-        public static int phone_update_title = 0x7f0f00da;
-        public static int phone_version_format = 0x7f0f00db;
         public static int phone_voice_settings = 0x7f0f00dc;
         public static int phone_welcome = 0x7f0f00dd;
         public static int play = 0x7f0f00de;
@@ -637,7 +553,6 @@ public final class R {
         public static int tv360 = 0x7f0f00f9;
         public static int tv360_vtv1 = 0x7f0f00fa;
         public static int update_canceled = 0x7f0f00fb;
-        public static int update_check = 0x7f0f00fc;
         public static int update_checking = 0x7f0f00fd;
         public static int update_later = 0x7f0f00fe;
         public static int update_none = 0x7f0f00ff;
@@ -657,27 +572,6 @@ public final class R {
         public static int voice_tap_search = 0x7f0f010d;
         public static int voice_tap_stop = 0x7f0f010e;
         public static int vtvgo = 0x7f0f010f;
-        public static int waze_access_denied = 0x7f0f0110;
-        public static int waze_choose_host = 0x7f0f0111;
-        public static int waze_connect = 0x7f0f0112;
-        public static int waze_connected = 0x7f0f0113;
-        public static int waze_disconnect = 0x7f0f0114;
-        public static int waze_disconnected = 0x7f0f0115;
-        public static int waze_display_preview = 0x7f0f0116;
-        public static int waze_display_type = 0x7f0f0117;
-        public static int waze_display_type_1 = 0x7f0f0118;
-        public static int waze_display_type_2 = 0x7f0f0119;
-        public static int waze_display_type_3 = 0x7f0f011a;
-        public static int waze_display_type_4 = 0x7f0f011b;
-        public static int waze_not_connected = 0x7f0f011c;
-        public static int waze_not_installed = 0x7f0f011d;
-        public static int waze_overlay_description = 0x7f0f011e;
-        public static int waze_overlay_size = 0x7f0f011f;
-        public static int waze_overlay_size_value = 0x7f0f0120;
-        public static int waze_overlay_title = 0x7f0f0121;
-        public static int waze_size_large = 0x7f0f0122;
-        public static int waze_size_medium = 0x7f0f0123;
-        public static int waze_size_small = 0x7f0f0124;
         public static int youtube = 0x7f0f0125;
 
         private string() {
@@ -685,7 +579,6 @@ public final class R {
     }
 
     public static final class style {
-        public static int AccountFieldLabel = 0x7f100000;
         public static int ControlButton = 0x7f1000b7;
         public static int DonationBanknote = 0x7f1000b8;
         public static int DonationGreenInput = 0x7f1000b9;
@@ -697,7 +590,6 @@ public final class R {
         public static int PhoneEyebrow = 0x7f1000bf;
         public static int PhoneField = 0x7f1000c0;
         public static int PhoneLead = 0x7f1000c1;
-        public static int PhoneLogoutButton = 0x7f1000c2;
         public static int PhoneNavIcon = 0x7f1000c3;
         public static int PhoneNavItem = 0x7f1000c4;
         public static int PhoneNavLabel = 0x7f1000c5;
@@ -717,7 +609,6 @@ public final class R {
         public static int Theme_YTCar = 0x7f100142;
         public static int Theme_YTCar_Donate = 0x7f100143;
         public static int Theme_YTCar_Phone = 0x7f100144;
-        public static int WazeDisplayOption = 0x7f10014f;
 
         private style() {
         }

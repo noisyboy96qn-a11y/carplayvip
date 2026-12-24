@@ -978,7 +978,6 @@
     <public type="color" name="tooltip_background_dark" id="0x7f06026a" />
     <public type="color" name="tooltip_background_light" id="0x7f06026b" />
     <public type="color" name="warning" id="0x7f06026c" />
-    <public type="color" name="waze_display_option_text" id="0x7f06026d" />
     <public type="dimen" name="abc_action_bar_content_inset_material" id="0x7f070000" />
     <public type="dimen" name="abc_action_bar_content_inset_with_nav" id="0x7f070001" />
     <public type="dimen" name="abc_action_bar_default_height_material" id="0x7f070002" />
@@ -1445,7 +1444,6 @@
     <public type="drawable" name="phone_ic_tiktok" id="0x7f080116" />
     <public type="drawable" name="phone_ic_tv360" id="0x7f080117" />
     <public type="drawable" name="phone_input_background" id="0x7f080118" />
-    <public type="drawable" name="phone_logout_button" id="0x7f080119" />
     <public type="drawable" name="phone_monitor_frame" id="0x7f08011a" />
     <public type="drawable" name="phone_monitor_stand" id="0x7f08011b" />
     <public type="drawable" name="phone_nav_indicator" id="0x7f08011c" />
@@ -1482,9 +1480,6 @@
     <public type="drawable" name="voice_status_background" id="0x7f08013b" />
     <public type="drawable" name="voice_waveform" id="0x7f08013c" />
     <public type="drawable" name="vtvgo_favicon" id="0x7f08013d" />
-    <public type="drawable" name="waze_display_option_background" id="0x7f08013e" />
-    <public type="drawable" name="waze_preview_screen" id="0x7f08013f" />
-    <public type="drawable" name="waze_speed_limit_unknown" id="0x7f080140" />
     <public type="drawable" name="youtube_car_logo" id="0x7f080141" />
     <public type="drawable" name="author_donate_qr" id="0x7f080142" />
     <public type="drawable" name="ic_launcher_bg_red" id="0x7f080143" />
@@ -1532,15 +1527,6 @@
     <public type="id" name="accessibility_custom_action_7" id="0x7f0a0024" />
     <public type="id" name="accessibility_custom_action_8" id="0x7f0a0025" />
     <public type="id" name="accessibility_custom_action_9" id="0x7f0a0026" />
-    <public type="id" name="account_content" id="0x7f0a0027" />
-    <public type="id" name="account_email" id="0x7f0a0028" />
-    <public type="id" name="account_error" id="0x7f0a0029" />
-    <public type="id" name="account_messenger_support" id="0x7f0a002a" />
-    <public type="id" name="account_root" id="0x7f0a002b" />
-    <public type="id" name="account_submit" id="0x7f0a002c" />
-    <public type="id" name="account_subtitle" id="0x7f0a002d" />
-    <public type="id" name="account_title" id="0x7f0a002e" />
-    <public type="id" name="account_version" id="0x7f0a002f" />
     <public type="id" name="action0" id="0x7f0a0030" />
     <public type="id" name="action_bar" id="0x7f0a0031" />
     <public type="id" name="action_bar_activity_content" id="0x7f0a0032" />
@@ -1587,7 +1573,6 @@
     <public type="id" name="checked" id="0x7f0a005b" />
     <public type="id" name="chronometer" id="0x7f0a005c" />
     <public type="id" name="close_bookmarks" id="0x7f0a005d" />
-    <public type="id" name="close_first_qr_image" id="0x7f0a005e" />
     <public type="id" name="close_input" id="0x7f0a005f" />
     <public type="id" name="collapseActionView" id="0x7f0a0060" />
     <public type="id" name="container" id="0x7f0a0061" />
@@ -1624,12 +1609,6 @@
     <public type="id" name="expand_activities_button" id="0x7f0a0080" />
     <public type="id" name="expanded_menu" id="0x7f0a0081" />
     <public type="id" name="filler" id="0x7f0a0082" />
-    <public type="id" name="first_qr_image" id="0x7f0a0083" />
-    <public type="id" name="first_qr_image_choose" id="0x7f0a0084" />
-    <public type="id" name="first_qr_image_panel" id="0x7f0a0085" />
-    <public type="id" name="first_qr_image_placeholder" id="0x7f0a0086" />
-    <public type="id" name="first_qr_image_preview" id="0x7f0a0087" />
-    <public type="id" name="first_qr_image_remove" id="0x7f0a0088" />
     <public type="id" name="forever" id="0x7f0a0089" />
     <public type="id" name="fragment_container_view_tag" id="0x7f0a008a" />
     <public type="id" name="full_view" id="0x7f0a008b" />
@@ -1686,25 +1665,15 @@
     <public type="id" name="phone_bookmark_list" id="0x7f0a00be" />
     <public type="id" name="phone_bookmark_restore" id="0x7f0a00bf" />
     <public type="id" name="phone_bookmark_title" id="0x7f0a00c0" />
-    <public type="id" name="phone_build_number" id="0x7f0a00c1" />
-    <public type="id" name="phone_check_update" id="0x7f0a00c2" />
     <public type="id" name="phone_donate_coffee" id="0x7f0a00c3" />
     <public type="id" name="phone_follow_card" id="0x7f0a00c4" />
     <public type="id" name="phone_header_subtitle" id="0x7f0a00c5" />
-    <public type="id" name="phone_home_panel" id="0x7f0a00c6" />
-    <public type="id" name="phone_home_tab" id="0x7f0a00c7" />
-    <public type="id" name="phone_home_tab_icon" id="0x7f0a00c8" />
-    <public type="id" name="phone_home_tab_label" id="0x7f0a00c9" />
     <public type="id" name="phone_internet_status" id="0x7f0a00ca" />
     <public type="id" name="phone_launch_player" id="0x7f0a00cb" />
-    <public type="id" name="phone_logout" id="0x7f0a00cc" />
     <public type="id" name="phone_media_status" id="0x7f0a00cd" />
-    <public type="id" name="phone_messenger_support" id="0x7f0a00ce" />
     <public type="id" name="phone_microphone_status" id="0x7f0a00cf" />
     <public type="id" name="phone_network_status" id="0x7f0a00d0" />
     <public type="id" name="phone_notification_status" id="0x7f0a00d1" />
-    <public type="id" name="phone_notifications_shortcut" id="0x7f0a00d2" />
-    <public type="id" name="phone_open_screen" id="0x7f0a00d3" />
     <public type="id" name="phone_page_title" id="0x7f0a00d4" />
     <public type="id" name="phone_permissions_summary" id="0x7f0a00d5" />
     <public type="id" name="phone_player_container" id="0x7f0a00d6" />
@@ -1729,10 +1698,8 @@
     <public type="id" name="phone_tab_indicator" id="0x7f0a00e9" />
     <public type="id" name="phone_tab_items" id="0x7f0a00ea" />
     <public type="id" name="phone_tabs" id="0x7f0a00eb" />
-    <public type="id" name="phone_tiktok_channel" id="0x7f0a00ec" />
     <public type="id" name="phone_top_bar" id="0x7f0a00ed" />
     <public type="id" name="phone_update_status" id="0x7f0a00ee" />
-    <public type="id" name="phone_version" id="0x7f0a00ef" />
     <public type="id" name="phone_wake_status" id="0x7f0a00f0" />
     <public type="id" name="playback_controls" id="0x7f0a00f1" />
     <public type="id" name="progress_circular" id="0x7f0a00f2" />
@@ -1826,16 +1793,6 @@
     <public type="id" name="voice_listening_label" id="0x7f0a014a" />
     <public type="id" name="voice_waveform" id="0x7f0a014b" />
     <public type="id" name="vtvgo" id="0x7f0a014c" />
-    <public type="id" name="waze_connect" id="0x7f0a014d" />
-    <public type="id" name="waze_connection_status" id="0x7f0a014e" />
-    <public type="id" name="waze_display_preview" id="0x7f0a014f" />
-    <public type="id" name="waze_display_type" id="0x7f0a0150" />
-    <public type="id" name="waze_display_type_1" id="0x7f0a0151" />
-    <public type="id" name="waze_display_type_2" id="0x7f0a0152" />
-    <public type="id" name="waze_display_type_3" id="0x7f0a0153" />
-    <public type="id" name="waze_display_type_4" id="0x7f0a0154" />
-    <public type="id" name="waze_size" id="0x7f0a0155" />
-    <public type="id" name="waze_size_label" id="0x7f0a0156" />
     <public type="id" name="web_input_container" id="0x7f0a0157" />
     <public type="id" name="web_input_row" id="0x7f0a0158" />
     <public type="id" name="withText" id="0x7f0a0159" />
@@ -1891,7 +1848,6 @@
     <public type="layout" name="abc_search_view" id="0x7f0d0019" />
     <public type="layout" name="abc_select_dialog_material" id="0x7f0d001a" />
     <public type="layout" name="abc_tooltip" id="0x7f0d001b" />
-    <public type="layout" name="account" id="0x7f0d001c" />
     <public type="layout" name="car_bookmark_item" id="0x7f0d001d" />
     <public type="layout" name="car_list_item_1" id="0x7f0d001e" />
     <public type="layout" name="car_list_item_1_card" id="0x7f0d001f" />
@@ -1961,23 +1917,6 @@
     <public type="string" name="abc_shareactionprovider_share_with" id="0x7f0f0018" />
     <public type="string" name="abc_shareactionprovider_share_with_application" id="0x7f0f0019" />
     <public type="string" name="abc_toolbar_collapse_description" id="0x7f0f001a" />
-    <public type="string" name="account_access_denied_car" id="0x7f0f001b" />
-    <public type="string" name="account_activation_limit_reached" id="0x7f0f001c" />
-    <public type="string" name="account_checking" id="0x7f0f001d" />
-    <public type="string" name="account_email_hint" id="0x7f0f001e" />
-    <public type="string" name="account_email_invalid" id="0x7f0f001f" />
-    <public type="string" name="account_email_label" id="0x7f0f0020" />
-    <public type="string" name="account_login_action" id="0x7f0f0021" />
-    <public type="string" name="account_login_subtitle" id="0x7f0f0022" />
-    <public type="string" name="account_login_title" id="0x7f0f0023" />
-    <public type="string" name="account_messenger_support" id="0x7f0f0024" />
-    <public type="string" name="account_messenger_unavailable" id="0x7f0f0025" />
-    <public type="string" name="account_network_error" id="0x7f0f0026" />
-    <public type="string" name="account_not_found" id="0x7f0f0027" />
-    <public type="string" name="account_server_not_configured" id="0x7f0f0028" />
-    <public type="string" name="account_unavailable" id="0x7f0f0029" />
-    <public type="string" name="account_version_format" id="0x7f0f002a" />
-    <public type="string" name="activation_api_base_url" id="0x7f0f002b" />
     <public type="string" name="androidx_startup" id="0x7f0f002c" />
     <public type="string" name="app_name" id="0x7f0f002d" />
     <public type="string" name="back" id="0x7f0f002e" />
@@ -2011,14 +1950,6 @@
     <public type="string" name="delete_bookmark" id="0x7f0f004a" />
     <public type="string" name="exit_fullscreen" id="0x7f0f004b" />
     <public type="string" name="fast_forward" id="0x7f0f004c" />
-    <public type="string" name="first_qr_image_add_symbol" id="0x7f0f004d" />
-    <public type="string" name="first_qr_image_choose" id="0x7f0f004e" />
-    <public type="string" name="first_qr_image_configured" id="0x7f0f004f" />
-    <public type="string" name="first_qr_image_description" id="0x7f0f0050" />
-    <public type="string" name="first_qr_image_display" id="0x7f0f0051" />
-    <public type="string" name="first_qr_image_empty" id="0x7f0f0052" />
-    <public type="string" name="first_qr_image_remove" id="0x7f0f0053" />
-    <public type="string" name="first_qr_image_title" id="0x7f0f0054" />
     <public type="string" name="full_view" id="0x7f0f0055" />
     <public type="string" name="gesture_action_back" id="0x7f0f0056" />
     <public type="string" name="gesture_action_bookmark_next" id="0x7f0f0057" />
@@ -2078,14 +2009,12 @@
     <public type="string" name="permission_open_system_settings" id="0x7f0f008d" />
     <public type="string" name="permission_system_title" id="0x7f0f008e" />
     <public type="string" name="permission_wake" id="0x7f0f008f" />
-    <public type="string" name="phone_account_title" id="0x7f0f0090" />
     <public type="string" name="phone_app_icon_description" id="0x7f0f0091" />
     <public type="string" name="phone_app_name" id="0x7f0f0092" />
     <public type="string" name="phone_bookmark_description" id="0x7f0f0093" />
     <public type="string" name="phone_bookmark_hint" id="0x7f0f0094" />
     <public type="string" name="phone_bookmark_settings" id="0x7f0f0095" />
     <public type="string" name="phone_bookmarks_empty" id="0x7f0f0096" />
-    <public type="string" name="phone_build_format" id="0x7f0f0097" />
     <public type="string" name="phone_car_screen" id="0x7f0f0098" />
     <public type="string" name="phone_device_subtitle" id="0x7f0f0099" />
     <public type="string" name="phone_device_title" id="0x7f0f009a" />
@@ -2114,16 +2043,8 @@
     <public type="string" name="phone_guide" id="0x7f0f00b1" />
     <public type="string" name="phone_guide_title" id="0x7f0f00b2" />
     <public type="string" name="phone_hero_eyebrow" id="0x7f0f00b3" />
-    <public type="string" name="phone_home" id="0x7f0f00b4" />
-    <public type="string" name="phone_home_description" id="0x7f0f00b5" />
     <public type="string" name="phone_launch_player" id="0x7f0f00b6" />
-    <public type="string" name="phone_logout" id="0x7f0f00b7" />
-    <public type="string" name="phone_logout_cancel" id="0x7f0f00b8" />
-    <public type="string" name="phone_logout_confirm_message" id="0x7f0f00b9" />
-    <public type="string" name="phone_logout_confirm_title" id="0x7f0f00ba" />
-    <public type="string" name="phone_logout_description" id="0x7f0f00bb" />
     <public type="string" name="phone_message_fanpage" id="0x7f0f00bc" />
-    <public type="string" name="phone_open_screen" id="0x7f0f00bd" />
     <public type="string" name="phone_permissions_all_granted" id="0x7f0f00be" />
     <public type="string" name="phone_permissions_description" id="0x7f0f00bf" />
     <public type="string" name="phone_permissions_missing_count" id="0x7f0f00c0" />
@@ -2148,12 +2069,7 @@
     <public type="string" name="phone_support_description" id="0x7f0f00d3" />
     <public type="string" name="phone_system_description" id="0x7f0f00d4" />
     <public type="string" name="phone_update_available" id="0x7f0f00d5" />
-    <public type="string" name="phone_update_check_status" id="0x7f0f00d6" />
-    <public type="string" name="phone_update_description" id="0x7f0f00d7" />
-    <public type="string" name="phone_update_not_checked" id="0x7f0f00d8" />
     <public type="string" name="phone_update_ready" id="0x7f0f00d9" />
-    <public type="string" name="phone_update_title" id="0x7f0f00da" />
-    <public type="string" name="phone_version_format" id="0x7f0f00db" />
     <public type="string" name="phone_voice_settings" id="0x7f0f00dc" />
     <public type="string" name="phone_welcome" id="0x7f0f00dd" />
     <public type="string" name="play" id="0x7f0f00de" />
@@ -2186,7 +2102,6 @@
     <public type="string" name="tv360" id="0x7f0f00f9" />
     <public type="string" name="tv360_vtv1" id="0x7f0f00fa" />
     <public type="string" name="update_canceled" id="0x7f0f00fb" />
-    <public type="string" name="update_check" id="0x7f0f00fc" />
     <public type="string" name="update_checking" id="0x7f0f00fd" />
     <public type="string" name="update_later" id="0x7f0f00fe" />
     <public type="string" name="update_none" id="0x7f0f00ff" />
@@ -2206,34 +2121,12 @@
     <public type="string" name="voice_tap_search" id="0x7f0f010d" />
     <public type="string" name="voice_tap_stop" id="0x7f0f010e" />
     <public type="string" name="vtvgo" id="0x7f0f010f" />
-    <public type="string" name="waze_access_denied" id="0x7f0f0110" />
-    <public type="string" name="waze_choose_host" id="0x7f0f0111" />
-    <public type="string" name="waze_connect" id="0x7f0f0112" />
-    <public type="string" name="waze_connected" id="0x7f0f0113" />
-    <public type="string" name="waze_disconnect" id="0x7f0f0114" />
-    <public type="string" name="waze_disconnected" id="0x7f0f0115" />
-    <public type="string" name="waze_display_preview" id="0x7f0f0116" />
-    <public type="string" name="waze_display_type" id="0x7f0f0117" />
-    <public type="string" name="waze_display_type_1" id="0x7f0f0118" />
-    <public type="string" name="waze_display_type_2" id="0x7f0f0119" />
-    <public type="string" name="waze_display_type_3" id="0x7f0f011a" />
-    <public type="string" name="waze_display_type_4" id="0x7f0f011b" />
-    <public type="string" name="waze_not_connected" id="0x7f0f011c" />
-    <public type="string" name="waze_not_installed" id="0x7f0f011d" />
-    <public type="string" name="waze_overlay_description" id="0x7f0f011e" />
-    <public type="string" name="waze_overlay_size" id="0x7f0f011f" />
-    <public type="string" name="waze_overlay_size_value" id="0x7f0f0120" />
-    <public type="string" name="waze_overlay_title" id="0x7f0f0121" />
-    <public type="string" name="waze_size_large" id="0x7f0f0122" />
-    <public type="string" name="waze_size_medium" id="0x7f0f0123" />
-    <public type="string" name="waze_size_small" id="0x7f0f0124" />
     <public type="string" name="youtube" id="0x7f0f0125" />
     <public type="string" name="media_button_settings_back" id="0x7f0f0126" />
     <public type="string" name="media_button_settings_description" id="0x7f0f0127" />
     <public type="string" name="media_button_settings_footer" id="0x7f0f0128" />
     <public type="string" name="media_button_settings_open_description" id="0x7f0f0129" />
     <public type="string" name="media_button_settings_title" id="0x7f0f012a" />
-    <public type="style" name="AccountFieldLabel" id="0x7f100000" />
     <public type="style" name="AlertDialog.AppCompat" id="0x7f100001" />
     <public type="style" name="AlertDialog.AppCompat.Light" id="0x7f100002" />
     <public type="style" name="Animation.AppCompat.Dialog" id="0x7f100003" />
@@ -2427,7 +2320,6 @@
     <public type="style" name="PhoneEyebrow" id="0x7f1000bf" />
     <public type="style" name="PhoneField" id="0x7f1000c0" />
     <public type="style" name="PhoneLead" id="0x7f1000c1" />
-    <public type="style" name="PhoneLogoutButton" id="0x7f1000c2" />
     <public type="style" name="PhoneNavIcon" id="0x7f1000c3" />
     <public type="style" name="PhoneNavItem" id="0x7f1000c4" />
     <public type="style" name="PhoneNavLabel" id="0x7f1000c5" />
@@ -2568,7 +2460,6 @@
     <public type="style" name="ThemeOverlay.AppCompat.Dialog.Alert" id="0x7f10014c" />
     <public type="style" name="ThemeOverlay.AppCompat.Light" id="0x7f10014d" />
     <public type="style" name="Toast" id="0x7f10014e" />
-    <public type="style" name="WazeDisplayOption" id="0x7f10014f" />
     <public type="style" name="Widget.AppCompat.ActionBar" id="0x7f100150" />
     <public type="style" name="Widget.AppCompat.ActionBar.Solid" id="0x7f100151" />
     <public type="style" name="Widget.AppCompat.ActionBar.TabBar" id="0x7f100152" />

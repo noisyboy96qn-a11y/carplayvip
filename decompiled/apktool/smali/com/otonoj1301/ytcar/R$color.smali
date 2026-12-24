@@ -60,7 +60,6 @@
 
 .field public static warning:I = 0x7f06026c
 
-.field public static waze_display_option_text:I = 0x7f06026d
 
 
 # direct methods

@@ -13,17 +13,12 @@ import androidx.core.content.ContextCompat;
 import com.google.android.apps.auto.sdk.CarActivity;
 import com.otonoj1301.ytcar.MainActivity;
 import com.otonoj1301.ytcar.R;
-import com.otonoj1301.ytcar.account.AccountStore;
-import com.otonoj1301.ytcar.account.ActivationClient;
-import com.otonoj1301.ytcar.account.DeviceIdentity;
 import com.otonoj1301.ytcar.core.TermsAcceptance;
 import com.otonoj1301.ytcar.ui.PlayerScreen;
 import com.otonoj1301.ytcar.ui.UiHost;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class YTCarActivity extends CarActivity implements UiHost {
-    private ActivationClient activations;
-    private boolean destroyed;
     private boolean receiverRegistered;
     private PlayerScreen screen;
     private Runnable voicePermissionGranted;
@@ -55,7 +50,6 @@ public final class YTCarActivity extends CarActivity implements UiHost {
     public void onCreate(Bundle bundle) {
         setTheme(R.style.Theme_YTCar);
         super.onCreate(bundle);
-        new AccountStore(this);
         if (!TermsAcceptance.accepted(this)) {
             Toast.makeText(this, R.string.phone_required, 1).show();
             super.onBackPressed();
@@ -64,50 +58,8 @@ public final class YTCarActivity extends CarActivity implements UiHost {
         }
     }
 
-    private /* synthetic */ void lambda$onCreate$0(AccountStore accountStore, AccountStore.Session session, ActivationClient.Result result) {
-        int i;
-        if (this.destroyed) {
-            return;
-        }
-        if (result.status() != ActivationClient.Status.AUTHORIZED) {
-            accountStore.invalidate();
-            int i2 = AnonymousClass2.$SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status[result.status().ordinal()];
-            if (i2 == 1) {
-                i = R.string.account_activation_limit_reached;
-            } else if (i2 == 2 || i2 == 3) {
-                i = R.string.account_not_found;
-            } else {
-                i = R.string.account_network_error;
-            }
-            Toast.makeText(this, i, 1).show();
-            super.onBackPressed();
-            return;
-        }
-        accountStore.saveActivation(session.email(), DeviceIdentity.get(this), result.remainingActivations());
-        startCarUi();
-    }
 
     /* JADX INFO: renamed from: com.otonoj1301.ytcar.car.YTCarActivity$2, reason: invalid class name */
-    static /* synthetic */ class AnonymousClass2 {
-        static final /* synthetic */ int[] $SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status;
-
-        static {
-            int[] iArr = new int[ActivationClient.Status.values().length];
-            $SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status = iArr;
-            try {
-                iArr[ActivationClient.Status.LIMIT_REACHED.ordinal()] = 1;
-            } catch (NoSuchFieldError unused) {
-            }
-            try {
-                $SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status[ActivationClient.Status.ACCOUNT_NOT_FOUND.ordinal()] = 2;
-            } catch (NoSuchFieldError unused2) {
-            }
-            try {
-                $SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status[ActivationClient.Status.REJECTED.ordinal()] = 3;
-            } catch (NoSuchFieldError unused3) {
-            }
-        }
-    }
 
     private void startCarUi() {
         setIgnoreConfigChanges(-1);
@@ -141,11 +93,6 @@ public final class YTCarActivity extends CarActivity implements UiHost {
 
     @Override // com.google.android.gms.car.e, com.google.android.gms.car.c, com.google.android.gms.car.CarActivityHost.HostedCarActivity
     public void onDestroy() {
-        this.destroyed = true;
-        ActivationClient activationClient = this.activations;
-        if (activationClient != null) {
-            activationClient.close();
-        }
         CarViewRouter.unregister(this);
         if (this.receiverRegistered) {
             unregisterReceiver(this.voicePermissionReceiver);
@@ -157,10 +104,6 @@ public final class YTCarActivity extends CarActivity implements UiHost {
         super.onDestroy();
     }
 
-    private void blockExpiredAccess() {
-        Toast.makeText(this, R.string.account_access_denied_car, 1).show();
-        super.onBackPressed();
-    }
 
     @Override // com.google.android.apps.auto.sdk.CarActivity, com.google.android.gms.car.e, com.google.android.gms.car.c
     public void onBackPressed() {

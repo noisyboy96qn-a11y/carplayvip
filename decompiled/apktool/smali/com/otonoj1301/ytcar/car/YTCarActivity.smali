@@ -7,9 +7,7 @@
 
 
 # instance fields
-.field private activations:Lcom/otonoj1301/ytcar/account/ActivationClient;
 
-.field private destroyed:Z
 
 .field private receiverRegistered:Z
 
@@ -53,125 +51,7 @@
     return-void
 .end method
 
-.method private blockExpiredAccess()V
-    .locals 2
 
-    .line 109
-    sget v0, Lcom/otonoj1301/ytcar/R$string;->account_access_denied_car:I
-
-    const/4 v1, 0x1
-
-    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;II)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-
-    .line 110
-    invoke-super {p0}, Lcom/google/android/apps/auto/sdk/CarActivity;->onBackPressed()V
-
-    return-void
-.end method
-
-.method private synthetic lambda$onCreate$0(Lcom/otonoj1301/ytcar/account/AccountStore;Lcom/otonoj1301/ytcar/account/AccountStore$Session;Lcom/otonoj1301/ytcar/account/ActivationClient$Result;)V
-    .locals 2
-
-    .line 59
-    iget-boolean v0, p0, Lcom/otonoj1301/ytcar/car/YTCarActivity;->destroyed:Z
-
-    if-eqz v0, :cond_0
-
-    return-void
-
-    .line 60
-    :cond_0
-    invoke-virtual {p3}, Lcom/otonoj1301/ytcar/account/ActivationClient$Result;->status()Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    move-result-object v0
-
-    sget-object v1, Lcom/otonoj1301/ytcar/account/ActivationClient$Status;->AUTHORIZED:Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    if-eq v0, v1, :cond_3
-
-    .line 61
-    invoke-virtual {p1}, Lcom/otonoj1301/ytcar/account/AccountStore;->invalidate()V
-
-    .line 62
-    sget-object p1, Lcom/otonoj1301/ytcar/car/YTCarActivity$2;->$SwitchMap$com$otonoj1301$ytcar$account$ActivationClient$Status:[I
-
-    invoke-virtual {p3}, Lcom/otonoj1301/ytcar/account/ActivationClient$Result;->status()Lcom/otonoj1301/ytcar/account/ActivationClient$Status;
-
-    move-result-object p2
-
-    invoke-virtual {p2}, Lcom/otonoj1301/ytcar/account/ActivationClient$Status;->ordinal()I
-
-    move-result p2
-
-    aget p1, p1, p2
-
-    const/4 p2, 0x1
-
-    if-eq p1, p2, :cond_2
-
-    const/4 p3, 0x2
-
-    if-eq p1, p3, :cond_1
-
-    const/4 p3, 0x3
-
-    if-eq p1, p3, :cond_1
-
-    .line 65
-    sget p1, Lcom/otonoj1301/ytcar/R$string;->account_network_error:I
-
-    goto :goto_0
-
-    .line 64
-    :cond_1
-    sget p1, Lcom/otonoj1301/ytcar/R$string;->account_not_found:I
-
-    goto :goto_0
-
-    .line 63
-    :cond_2
-    sget p1, Lcom/otonoj1301/ytcar/R$string;->account_activation_limit_reached:I
-
-    .line 67
-    :goto_0
-    invoke-static {p0, p1, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;II)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 68
-    invoke-super {p0}, Lcom/google/android/apps/auto/sdk/CarActivity;->onBackPressed()V
-
-    return-void
-
-    .line 71
-    :cond_3
-    invoke-virtual {p2}, Lcom/otonoj1301/ytcar/account/AccountStore$Session;->email()Ljava/lang/String;
-
-    move-result-object p2
-
-    invoke-static {p0}, Lcom/otonoj1301/ytcar/account/DeviceIdentity;->get(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 72
-    invoke-virtual {p3}, Lcom/otonoj1301/ytcar/account/ActivationClient$Result;->remainingActivations()I
-
-    move-result p3
-
-    .line 71
-    invoke-virtual {p1, p2, v0, p3}, Lcom/otonoj1301/ytcar/account/AccountStore;->saveActivation(Ljava/lang/String;Ljava/lang/String;I)Z
-
-    .line 73
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/car/YTCarActivity;->startCarUi()V
-
-    return-void
-.end method
 
 .method private startCarUi()V
     .locals 3
@@ -306,10 +186,6 @@
     invoke-super {p0, p1}, Lcom/google/android/apps/auto/sdk/CarActivity;->onCreate(Landroid/os/Bundle;)V
 
     .line 45
-    new-instance p1, Lcom/otonoj1301/ytcar/account/AccountStore;
-
-    invoke-direct {p1, p0}, Lcom/otonoj1301/ytcar/account/AccountStore;-><init>(Landroid/content/Context;)V
-
     .line 46
     invoke-static {p0}, Lcom/otonoj1301/ytcar/core/TermsAcceptance;->accepted(Landroid/content/Context;)Z
 
@@ -343,21 +219,7 @@
 .method public onDestroy()V
     .locals 1
 
-    const/4 v0, 0x1
-
-    .line 100
-    iput-boolean v0, p0, Lcom/otonoj1301/ytcar/car/YTCarActivity;->destroyed:Z
-
-    .line 101
-    iget-object v0, p0, Lcom/otonoj1301/ytcar/car/YTCarActivity;->activations:Lcom/otonoj1301/ytcar/account/ActivationClient;
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {v0}, Lcom/otonoj1301/ytcar/account/ActivationClient;->close()V
-
-    .line 102
-    :cond_0
-    invoke-static {p0}, Lcom/otonoj1301/ytcar/car/CarViewRouter;->unregister(Lcom/otonoj1301/ytcar/car/YTCarActivity;)V
+    invoke-static {p0}, Lcom/otonoj1301/ytcar/car/CarViewRouter;->unregister    invoke-static {p0}, Lcom/otonoj1301/ytcar/car/CarViewRouter;->unregister(Lcom/otonoj1301/ytcar/car/YTCarActivity;)V
 
     .line 103
     iget-boolean v0, p0, Lcom/otonoj1301/ytcar/car/YTCarActivity;->receiverRegistered:Z
