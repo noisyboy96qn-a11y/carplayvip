@@ -2,8 +2,8 @@
 
 - Input: YoutubeCar-YouTube-No-Waze-fixed.apk
 - SHA-256: 677896a68de7a07f33c41ea928835456f514ed0390ba8818fecbf481979fde1a
-- Date (UTC): 2026-12-24T09:26:33Z
-- JADX exit code: 0
+- Date (UTC): 2026-12-24T09:29:43Z
+- JADX exit code: 3
 - APKTool exit code: 0
 
 ## Output
