@@ -74,7 +74,6 @@ import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
 import com.google.android.play.core.appupdate.AppUpdateOptions;
 import com.google.android.play.core.install.InstallState;
 import com.google.android.play.core.install.InstallStateUpdatedListener;
-import com.google.zxing.WriterException;
 import com.otonoj1301.ytcar.account.AccountStore;
 import com.otonoj1301.ytcar.account.ActivationClient;
 import com.otonoj1301.ytcar.account.DeviceIdentity;
@@ -83,8 +82,6 @@ import com.otonoj1301.ytcar.core.TermsAcceptance;
 import com.otonoj1301.ytcar.mod.MediaButtonHelper;
 import com.otonoj1301.ytcar.ui.BookmarkFaviconLoader;
 import com.otonoj1301.ytcar.ui.BookmarkStore;
-import com.otonoj1301.ytcar.ui.DonationImageStore;
-import com.otonoj1301.ytcar.ui.DonationQr;
 import com.otonoj1301.ytcar.ui.PhoneGreeting;
 import com.otonoj1301.ytcar.ui.PlaybackPreferences;
 import com.otonoj1301.ytcar.ui.PlayerScreen;
@@ -302,12 +299,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
                 this.f$0.lambda$onCreate$7(view);
             }
         });
-        findViewById(R.id.phone_logout).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda31
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$onCreate$8(view);
-            }
-        });
         setUpdateButtonLabel();
         findViewById(R.id.phone_tiktok_channel).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda32
             @Override // android.view.View.OnClickListener
@@ -319,12 +310,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 this.f$0.lambda$onCreate$10(view);
-            }
-        });
-        findViewById(R.id.phone_donate_coffee).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda10
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$onCreate$11(view);
             }
         });
         findViewById(R.id.phone_open_screen).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda12
@@ -408,7 +393,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
             showScreen();
         }
         updateGreeting();
-        setVersionInfo();
         handlePhoneLaunch(getIntent());
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) { // from class: com.otonoj1301.ytcar.MainActivity.4
             @Override // androidx.activity.OnBackPressedCallback
@@ -495,10 +479,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onCreate$8(View view) {
-        confirmLogout();
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$onCreate$9(View view) {
         openExternal(TIKTOK_CHANNEL);
@@ -510,10 +490,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onCreate$11(View view) {
-        showDonateQr();
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$onCreate$12(View view) {
         showScreen();
@@ -631,16 +607,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
         spannableStringBuilder.setSpan(new ImageSpan(drawable, 0), 0, 1, 33);
         button.setText(spannableStringBuilder);
         button.setContentDescription(getString(R.string.phone_update_check_status));
-    }
-
-    private void setVersionInfo() {
-        try {
-            PackageInfo packageInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
-            ((TextView) findViewById(R.id.phone_version)).setText(getString(R.string.phone_version_format, new Object[]{packageInfo.versionName}));
-            ((TextView) findViewById(R.id.phone_build_number)).setText(getString(R.string.phone_build_format, new Object[]{Long.valueOf(packageInfo.getLongVersionCode())}));
-        } catch (PackageManager.NameNotFoundException unused) {
-            ((TextView) findViewById(R.id.phone_version)).setText(R.string.app_name);
-        }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1004,318 +970,18 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
         }
     }
 
-    private void confirmLogout() {
-        new AlertDialog.Builder(this).setTitle(R.string.phone_logout_confirm_title).setMessage(R.string.phone_logout_confirm_message).setNegativeButton(R.string.phone_logout_cancel, (DialogInterface.OnClickListener) null).setPositiveButton(R.string.phone_logout, new DialogInterface.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda5
-            @Override // android.content.DialogInterface.OnClickListener
-            public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.lambda$confirmLogout$0(dialogInterface, i);
-            }
-        }).show();
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$confirmLogout$0(DialogInterface dialogInterface, int i) {
-        logout();
-    }
-
-    private void logout() {
-        new AccountStore(this).signOut();
-        showHome();
-    }
-
     private void openExternal(String str) {
         startActivity(new Intent("android.intent.action.VIEW", Uri.parse(str)));
     }
 
-    private void showDonateQr() {
-        this.pendingDonationImage = null;
-        final View viewInflate = LayoutInflater.from(new ContextThemeWrapper(this, R.style.Theme_YTCar_Donate)).inflate(R.layout.dialog_donation, (ViewGroup) null);
-        final ScrollView scrollView = (ScrollView) viewInflate.findViewById(R.id.donation_scroll);
-        final EditText editText = (EditText) viewInflate.findViewById(R.id.donation_amount);
-        editText.addTextChangedListener(new TextWatcher(this) { // from class: com.otonoj1301.ytcar.MainActivity.5
-            private boolean formatting;
-            private int removedSeparatorAt = -1;
-            final /* synthetic */ MainActivity this$0;
-
-            @Override // android.text.TextWatcher
-            public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-            }
-
-            {
-                this.this$0 = this;
-            }
-
-            @Override // android.text.TextWatcher
-            public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-                if (this.formatting) {
-                    return;
-                }
-                if (i2 != 1 || i3 != 0 || charSequence.charAt(i) != '.') {
-                    i = -1;
-                }
-                this.removedSeparatorAt = i;
-            }
-
-            @Override // android.text.TextWatcher
-            public void afterTextChanged(Editable editable) {
-                if (this.formatting) {
-                    return;
-                }
-                this.formatting = true;
-                try {
-                    int selectionStart = editText.getSelectionStart();
-                    if (selectionStart < 0) {
-                        selectionStart = editable.length();
-                    }
-                    int i = 0;
-                    while (selectionStart < editable.length()) {
-                        if (Character.isDigit(editable.charAt(selectionStart))) {
-                            i++;
-                        }
-                        selectionStart++;
-                    }
-                    int i2 = this.removedSeparatorAt;
-                    if (i2 > 0) {
-                        editable.delete(i2 - 1, i2);
-                    }
-                    String strReplaceAll = editable.toString().replace(".", "").replaceAll("(\\d)(?=(\\d{3})+$)", "$1.");
-                    if (!strReplaceAll.contentEquals(editable)) {
-                        editable.replace(0, editable.length(), strReplaceAll);
-                    }
-                    int length = editable.length();
-                    while (length > 0 && i > 0) {
-                        length--;
-                        if (Character.isDigit(editable.charAt(length))) {
-                            i--;
-                        }
-                    }
-                    if (length > 0 && editable.charAt(length - 1) == '.') {
-                        length--;
-                    }
-                    editText.setSelection(length);
-                } finally {
-                    this.formatting = false;
-                }
-            }
-        });
-        final EditText editText2 = (EditText) viewInflate.findViewById(R.id.donation_name);
-        final EditText editText3 = (EditText) viewInflate.findViewById(R.id.donation_message);
-        final View viewFindViewById = viewInflate.findViewById(R.id.donation_result);
-        final ImageView imageView = (ImageView) viewInflate.findViewById(R.id.donation_qr);
-        final TextView textView = (TextView) viewInflate.findViewById(R.id.donation_summary);
-        final TextView textView2 = (TextView) viewInflate.findViewById(R.id.donation_note_summary);
-        final Button button = (Button) viewInflate.findViewById(R.id.donation_20k);
-        final Button button2 = (Button) viewInflate.findViewById(R.id.donation_50k);
-        final Button button3 = (Button) viewInflate.findViewById(R.id.donation_100k);
-        button.setSelected(true);
-        viewInflate.findViewById(R.id.donation_copy_account).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda37
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$showDonateQr$0(view);
-            }
-        });
-        viewInflate.findViewById(R.id.donation_20k).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda38
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                editText.setText("20000");
-            }
-        });
-        viewInflate.findViewById(R.id.donation_50k).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda39
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                editText.setText("50000");
-            }
-        });
-        viewInflate.findViewById(R.id.donation_100k).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda40
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                editText.setText("100000");
-            }
-        });
-        viewInflate.findViewById(R.id.donation_save).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda41
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$showDonateQr$4(view);
-            }
-        });
-        TextWatcher textWatcher = new TextWatcher(this) { // from class: com.otonoj1301.ytcar.MainActivity.6
-            final /* synthetic */ MainActivity this$0;
-
-            @Override // android.text.TextWatcher
-            public void afterTextChanged(Editable editable) {
-            }
-
-            @Override // android.text.TextWatcher
-            public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-            }
-
-            {
-                this.this$0 = this;
-            }
-
-            @Override // android.text.TextWatcher
-            public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-                long amount;
-                viewFindViewById.setVisibility(8);
-                this.this$0.pendingDonationImage = null;
-                ((TextView) viewInflate.findViewById(R.id.donation_message_count)).setText(editText3.length() + "/45");
-                try {
-                    amount = DonationQr.parseAmount(editText.getText().toString());
-                } catch (IllegalArgumentException unused) {
-                    amount = -1;
-                }
-                button.setSelected(amount == 20000);
-                button2.setSelected(amount == 50000);
-                button3.setSelected(amount == 100000);
-            }
-        };
-        editText.addTextChangedListener(textWatcher);
-        editText2.addTextChangedListener(textWatcher);
-        editText3.addTextChangedListener(textWatcher);
-        viewInflate.findViewById(R.id.donation_generate).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda42
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$showDonateQr$6(editText, editText2, editText3, imageView, textView, textView2, viewFindViewById, viewInflate, scrollView, view);
-            }
-        });
-        final AlertDialog alertDialogCreate = new AlertDialog.Builder(this, R.style.Theme_YTCar_Donate).setView(viewInflate).create();
-        viewInflate.findViewById(R.id.donation_close).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda43
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                alertDialogCreate.dismiss();
-            }
-        });
-        alertDialogCreate.show();
-        alertDialogCreate.getWindow().setLayout(-1, -1);
-        WindowCompat.setDecorFitsSystemWindows(alertDialogCreate.getWindow(), false);
-        ViewCompat.setOnApplyWindowInsetsListener(viewInflate, new OnApplyWindowInsetsListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda45
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
-            public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
-                return MainActivity.lambda$showDonateQr$9(view, windowInsetsCompat);
-            }
-        });
-        ViewCompat.requestApplyInsets(viewInflate);
-        alertDialogCreate.getWindow().setSoftInputMode(19);
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showDonateQr$0(View view) {
-        copyDonationInfo("số tài khoản", DonationQr.ACCOUNT);
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showDonateQr$4(final View view) {
-        final Bitmap bitmap = this.pendingDonationImage;
-        if (bitmap == null || this.donationSaveInProgress) {
-            return;
-        }
-        if (Build.VERSION.SDK_INT < 29 && ContextCompat.checkSelfPermission(this, "android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
-            this.donationSaveAfterPermission = new Runnable() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda54
-                @Override // java.lang.Runnable
-                public final void run() {
-                    this.f$0.lambda$showDonateQr$5(bitmap, view);
-                }
-            };
-            this.donationStoragePermission.launch("android.permission.WRITE_EXTERNAL_STORAGE");
-        } else {
-            lambda$showDonateQr$5(bitmap, view);
-        }
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showDonateQr$6(EditText editText, EditText editText2, EditText editText3, ImageView imageView, TextView textView, TextView textView2, final View view, View view2, final ScrollView scrollView, View view3) {
-        try {
-            long amount = DonationQr.parseAmount(editText.getText().toString());
-            try {
-                String strTransferNote = DonationQr.transferNote(editText2.getText().toString(), editText3.getText().toString());
-                try {
-                    Bitmap bitmap = DonationQr.bitmap(DonationQr.payload(amount, strTransferNote), 720);
-                    imageView.setImageBitmap(bitmap);
-                    this.pendingDonationImage = DonationQr.imageForSaving(bitmap, amount, strTransferNote, BitmapFactory.decodeResource(getResources(), R.drawable.donation_logo_techcombank), BitmapFactory.decodeResource(getResources(), R.drawable.donation_logo_vietqr), BitmapFactory.decodeResource(getResources(), R.drawable.donation_logo_napas247));
-                    textView.setText(NumberFormat.getNumberInstance(new Locale("vi", "VN")).format(amount) + " đ");
-                    textView2.setText(strTransferNote);
-                    view.setVisibility(0);
-                    ((InputMethodManager) getSystemService("input_method")).hideSoftInputFromWindow(view2.getWindowToken(), 0);
-                    view2.clearFocus();
-                    view.post(new Runnable() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda58
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            scrollView.smoothScrollTo(0, view.getTop());
-                        }
-                    });
-                } catch (WriterException unused) {
-                    Toast.makeText(this, "Không tạo được mã QR. Hãy thử lại.", 1).show();
-                }
-            } catch (IllegalArgumentException unused2) {
-                editText3.setError("Tên và lời nhắn quá dài; rút ngắn còn tối đa 50 ký tự");
-                editText3.requestFocus();
-            }
-        } catch (IllegalArgumentException unused3) {
-            editText.setError("Nhập số tiền hợp lệ lớn hơn 0");
-            editText.requestFocus();
-        }
-    }
-
-    static /* synthetic */ WindowInsetsCompat lambda$showDonateQr$9(View view, WindowInsetsCompat windowInsetsCompat) {
-        Insets insets = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.systemBars());
-        view.setPadding(insets.left, insets.top, insets.right, Math.max(insets.bottom, windowInsetsCompat.getInsets(WindowInsetsCompat.Type.ime()).bottom));
-        return windowInsetsCompat;
-    }
-
-    private void copyDonationInfo(String str, String str2) {
-        ((ClipboardManager) getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText(str, str2));
-        Toast.makeText(this, "Đã sao chép " + str, 0).show();
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: renamed from: saveDonationToGallery, reason: merged with bridge method [inline-methods] */
-    public void lambda$showDonateQr$5(final Bitmap bitmap, final View view) {
-        if (this.donationSaveInProgress) {
-            return;
-        }
-        this.donationSaveInProgress = true;
-        view.setEnabled(false);
-        new Thread(new Runnable() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda6
-            @Override // java.lang.Runnable
-            public final void run() {
-                this.f$0.lambda$saveDonationToGallery$0(bitmap, view);
-            }
-        }, "donation-image-save").start();
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$saveDonationToGallery$0(Bitmap bitmap, final View view) {
-        final boolean z;
-        try {
-            DonationImageStore.save(getContentResolver(), bitmap);
-            z = true;
-        } catch (IOException | RuntimeException unused) {
-            z = false;
-        }
-        runOnUiThread(new Runnable() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda35
-            @Override // java.lang.Runnable
-            public final void run() {
-                this.f$0.lambda$saveDonationToGallery$1(view, z);
-            }
-        });
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$saveDonationToGallery$1(View view, boolean z) {
-        String str;
-        this.donationSaveInProgress = false;
-        if (isDestroyed()) {
-            return;
-        }
-        view.setEnabled(true);
-        if (z) {
-            str = "Đã lưu ảnh QR vào thư viện ảnh · YTCar";
-        } else {
-            str = "Không lưu được ảnh QR. Hãy kiểm tra dung lượng và thử lại.";
-        }
-        Toast.makeText(this, str, 1).show();
-    }
-
     private void checkForUpdate(final boolean z) {
         ((TextView) findViewById(R.id.phone_update_status)).setText(R.string.update_checking);
         if (z) {
