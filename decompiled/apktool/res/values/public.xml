@@ -978,7 +978,6 @@
     <public type="color" name="tooltip_background_dark" id="0x7f06026a" />
     <public type="color" name="tooltip_background_light" id="0x7f06026b" />
     <public type="color" name="warning" id="0x7f06026c" />
-    <public type="color" name="waze_display_option_text" id="0x7f06026d" />
     <public type="dimen" name="abc_action_bar_content_inset_material" id="0x7f070000" />
     <public type="dimen" name="abc_action_bar_content_inset_with_nav" id="0x7f070001" />
     <public type="dimen" name="abc_action_bar_default_height_material" id="0x7f070002" />
@@ -1338,22 +1337,6 @@
     <public type="drawable" name="car_rectangular_button_ripple" id="0x7f0800ab" />
     <public type="drawable" name="car_toggle_button_ripple" id="0x7f0800ac" />
     <public type="drawable" name="car_toggle_ring" id="0x7f0800ad" />
-    <public type="drawable" name="donation_account_row_background" id="0x7f0800ae" />
-    <public type="drawable" name="donation_banknote" id="0x7f0800af" />
-    <public type="drawable" name="donation_banner_background" id="0x7f0800b0" />
-    <public type="drawable" name="donation_coffee_badge_background" id="0x7f0800b1" />
-    <public type="drawable" name="donation_field_background" id="0x7f0800b2" />
-    <public type="drawable" name="donation_green_field" id="0x7f0800b3" />
-    <public type="drawable" name="donation_green_preset" id="0x7f0800b4" />
-    <public type="drawable" name="donation_header_art" id="0x7f0800b5" />
-    <public type="drawable" name="donation_info_card" id="0x7f0800b6" />
-    <public type="drawable" name="donation_logo_napas247" id="0x7f0800b7" />
-    <public type="drawable" name="donation_logo_techcombank" id="0x7f0800b8" />
-    <public type="drawable" name="donation_logo_techcombank_dark" id="0x7f0800b9" />
-    <public type="drawable" name="donation_logo_vietqr" id="0x7f0800ba" />
-    <public type="drawable" name="donation_primary_background" id="0x7f0800bb" />
-    <public type="drawable" name="donation_qr_card_background" id="0x7f0800bc" />
-    <public type="drawable" name="donation_screen_background" id="0x7f0800bd" />
     <public type="drawable" name="end_of_previous_prohibitions" id="0x7f0800be" />
     <public type="drawable" name="full_view_playback_background" id="0x7f0800bf" />
     <public type="drawable" name="ic_back" id="0x7f0800c0" />
@@ -1366,18 +1349,7 @@
     <public type="drawable" name="ic_call_decline" id="0x7f0800c7" />
     <public type="drawable" name="ic_call_decline_low" id="0x7f0800c8" />
     <public type="drawable" name="ic_delete" id="0x7f0800c9" />
-    <public type="drawable" name="ic_donation_back" id="0x7f0800ca" />
-    <public type="drawable" name="ic_donation_close" id="0x7f0800cb" />
-    <public type="drawable" name="ic_donation_coffee" id="0x7f0800cc" />
-    <public type="drawable" name="ic_donation_coffee_badge" id="0x7f0800cd" />
-    <public type="drawable" name="ic_donation_coins" id="0x7f0800ce" />
-    <public type="drawable" name="ic_donation_copy" id="0x7f0800cf" />
-    <public type="drawable" name="ic_donation_heart" id="0x7f0800d0" />
-    <public type="drawable" name="ic_donation_note" id="0x7f0800d1" />
-    <public type="drawable" name="ic_donation_pen" id="0x7f0800d2" />
-    <public type="drawable" name="ic_donation_person" id="0x7f0800d3" />
     <public type="drawable" name="ic_donation_qr" id="0x7f0800d4" />
-    <public type="drawable" name="ic_donation_send" id="0x7f0800d5" />
     <public type="drawable" name="ic_down" id="0x7f0800d6" />
     <public type="drawable" name="ic_error" id="0x7f0800d7" />
     <public type="drawable" name="ic_expand_more" id="0x7f0800d8" />
@@ -1430,7 +1402,6 @@
     <public type="drawable" name="phone_bookmark_icon_touch" id="0x7f080107" />
     <public type="drawable" name="phone_bottom_bar_background" id="0x7f080108" />
     <public type="drawable" name="phone_card_background" id="0x7f080109" />
-    <public type="drawable" name="phone_donate_coffee_qr" id="0x7f08010a" />
     <public type="drawable" name="phone_hero_background" id="0x7f08010b" />
     <public type="drawable" name="phone_ic_bell" id="0x7f08010c" />
     <public type="drawable" name="phone_ic_bookmark_globe" id="0x7f08010d" />
@@ -1445,7 +1416,6 @@
     <public type="drawable" name="phone_ic_tiktok" id="0x7f080116" />
     <public type="drawable" name="phone_ic_tv360" id="0x7f080117" />
     <public type="drawable" name="phone_input_background" id="0x7f080118" />
-    <public type="drawable" name="phone_logout_button" id="0x7f080119" />
     <public type="drawable" name="phone_monitor_frame" id="0x7f08011a" />
     <public type="drawable" name="phone_monitor_stand" id="0x7f08011b" />
     <public type="drawable" name="phone_nav_indicator" id="0x7f08011c" />
@@ -1482,9 +1452,6 @@
     <public type="drawable" name="voice_status_background" id="0x7f08013b" />
     <public type="drawable" name="voice_waveform" id="0x7f08013c" />
     <public type="drawable" name="vtvgo_favicon" id="0x7f08013d" />
-    <public type="drawable" name="waze_display_option_background" id="0x7f08013e" />
-    <public type="drawable" name="waze_preview_screen" id="0x7f08013f" />
-    <public type="drawable" name="waze_speed_limit_unknown" id="0x7f080140" />
     <public type="drawable" name="youtube_car_logo" id="0x7f080141" />
     <public type="drawable" name="author_donate_qr" id="0x7f080142" />
     <public type="drawable" name="ic_launcher_bg_red" id="0x7f080143" />
@@ -1599,23 +1566,6 @@
     <public type="id" name="default_activity_button" id="0x7f0a0067" />
     <public type="id" name="dialog_button" id="0x7f0a0068" />
     <public type="id" name="disableHome" id="0x7f0a0069" />
-    <public type="id" name="donation_100k" id="0x7f0a006a" />
-    <public type="id" name="donation_20k" id="0x7f0a006b" />
-    <public type="id" name="donation_50k" id="0x7f0a006c" />
-    <public type="id" name="donation_account_card" id="0x7f0a006d" />
-    <public type="id" name="donation_amount" id="0x7f0a006e" />
-    <public type="id" name="donation_close" id="0x7f0a006f" />
-    <public type="id" name="donation_copy_account" id="0x7f0a0070" />
-    <public type="id" name="donation_generate" id="0x7f0a0071" />
-    <public type="id" name="donation_message" id="0x7f0a0072" />
-    <public type="id" name="donation_message_count" id="0x7f0a0073" />
-    <public type="id" name="donation_name" id="0x7f0a0074" />
-    <public type="id" name="donation_note_summary" id="0x7f0a0075" />
-    <public type="id" name="donation_qr" id="0x7f0a0076" />
-    <public type="id" name="donation_result" id="0x7f0a0077" />
-    <public type="id" name="donation_save" id="0x7f0a0078" />
-    <public type="id" name="donation_scroll" id="0x7f0a0079" />
-    <public type="id" name="donation_summary" id="0x7f0a007a" />
     <public type="id" name="edit_query" id="0x7f0a007b" />
     <public type="id" name="edit_text_id" id="0x7f0a007c" />
     <public type="id" name="end" id="0x7f0a007d" />
@@ -1686,9 +1636,7 @@
     <public type="id" name="phone_bookmark_list" id="0x7f0a00be" />
     <public type="id" name="phone_bookmark_restore" id="0x7f0a00bf" />
     <public type="id" name="phone_bookmark_title" id="0x7f0a00c0" />
-    <public type="id" name="phone_build_number" id="0x7f0a00c1" />
     <public type="id" name="phone_check_update" id="0x7f0a00c2" />
-    <public type="id" name="phone_donate_coffee" id="0x7f0a00c3" />
     <public type="id" name="phone_follow_card" id="0x7f0a00c4" />
     <public type="id" name="phone_header_subtitle" id="0x7f0a00c5" />
     <public type="id" name="phone_home_panel" id="0x7f0a00c6" />
@@ -1697,7 +1645,6 @@
     <public type="id" name="phone_home_tab_label" id="0x7f0a00c9" />
     <public type="id" name="phone_internet_status" id="0x7f0a00ca" />
     <public type="id" name="phone_launch_player" id="0x7f0a00cb" />
-    <public type="id" name="phone_logout" id="0x7f0a00cc" />
     <public type="id" name="phone_media_status" id="0x7f0a00cd" />
     <public type="id" name="phone_messenger_support" id="0x7f0a00ce" />
     <public type="id" name="phone_microphone_status" id="0x7f0a00cf" />
@@ -1732,7 +1679,6 @@
     <public type="id" name="phone_tiktok_channel" id="0x7f0a00ec" />
     <public type="id" name="phone_top_bar" id="0x7f0a00ed" />
     <public type="id" name="phone_update_status" id="0x7f0a00ee" />
-    <public type="id" name="phone_version" id="0x7f0a00ef" />
     <public type="id" name="phone_wake_status" id="0x7f0a00f0" />
     <public type="id" name="playback_controls" id="0x7f0a00f1" />
     <public type="id" name="progress_circular" id="0x7f0a00f2" />
@@ -1826,16 +1772,6 @@
     <public type="id" name="voice_listening_label" id="0x7f0a014a" />
     <public type="id" name="voice_waveform" id="0x7f0a014b" />
     <public type="id" name="vtvgo" id="0x7f0a014c" />
-    <public type="id" name="waze_connect" id="0x7f0a014d" />
-    <public type="id" name="waze_connection_status" id="0x7f0a014e" />
-    <public type="id" name="waze_display_preview" id="0x7f0a014f" />
-    <public type="id" name="waze_display_type" id="0x7f0a0150" />
-    <public type="id" name="waze_display_type_1" id="0x7f0a0151" />
-    <public type="id" name="waze_display_type_2" id="0x7f0a0152" />
-    <public type="id" name="waze_display_type_3" id="0x7f0a0153" />
-    <public type="id" name="waze_display_type_4" id="0x7f0a0154" />
-    <public type="id" name="waze_size" id="0x7f0a0155" />
-    <public type="id" name="waze_size_label" id="0x7f0a0156" />
     <public type="id" name="web_input_container" id="0x7f0a0157" />
     <public type="id" name="web_input_row" id="0x7f0a0158" />
     <public type="id" name="withText" id="0x7f0a0159" />
@@ -1903,8 +1839,6 @@
     <public type="layout" name="car_paged_recycler_view" id="0x7f0d0025" />
     <public type="layout" name="car_paged_scrollbar_buttons" id="0x7f0d0026" />
     <public type="layout" name="custom_dialog" id="0x7f0d0027" />
-    <public type="layout" name="dialog_donation" id="0x7f0d0028" />
-    <public type="layout" name="dialog_donation_title" id="0x7f0d0029" />
     <public type="layout" name="dialog_terms" id="0x7f0d002a" />
     <public type="layout" name="gesture_settings" id="0x7f0d002b" />
     <public type="layout" name="ime_base_split_test_activity" id="0x7f0d002c" />
@@ -2092,7 +2026,6 @@
     <public type="string" name="phone_disclaimer" id="0x7f0f009b" />
     <public type="string" name="phone_disclaimer_title" id="0x7f0f009c" />
     <public type="string" name="phone_donate_close" id="0x7f0f009d" />
-    <public type="string" name="phone_donate_coffee" id="0x7f0f009e" />
     <public type="string" name="phone_donate_qr_description" id="0x7f0f009f" />
     <public type="string" name="phone_explore_label" id="0x7f0f00a0" />
     <public type="string" name="phone_feature_bookmark_body" id="0x7f0f00a1" />
@@ -2117,11 +2050,6 @@
     <public type="string" name="phone_home" id="0x7f0f00b4" />
     <public type="string" name="phone_home_description" id="0x7f0f00b5" />
     <public type="string" name="phone_launch_player" id="0x7f0f00b6" />
-    <public type="string" name="phone_logout" id="0x7f0f00b7" />
-    <public type="string" name="phone_logout_cancel" id="0x7f0f00b8" />
-    <public type="string" name="phone_logout_confirm_message" id="0x7f0f00b9" />
-    <public type="string" name="phone_logout_confirm_title" id="0x7f0f00ba" />
-    <public type="string" name="phone_logout_description" id="0x7f0f00bb" />
     <public type="string" name="phone_message_fanpage" id="0x7f0f00bc" />
     <public type="string" name="phone_open_screen" id="0x7f0f00bd" />
     <public type="string" name="phone_permissions_all_granted" id="0x7f0f00be" />
@@ -2153,7 +2081,6 @@
     <public type="string" name="phone_update_not_checked" id="0x7f0f00d8" />
     <public type="string" name="phone_update_ready" id="0x7f0f00d9" />
     <public type="string" name="phone_update_title" id="0x7f0f00da" />
-    <public type="string" name="phone_version_format" id="0x7f0f00db" />
     <public type="string" name="phone_voice_settings" id="0x7f0f00dc" />
     <public type="string" name="phone_welcome" id="0x7f0f00dd" />
     <public type="string" name="play" id="0x7f0f00de" />
@@ -2206,27 +2133,6 @@
     <public type="string" name="voice_tap_search" id="0x7f0f010d" />
     <public type="string" name="voice_tap_stop" id="0x7f0f010e" />
     <public type="string" name="vtvgo" id="0x7f0f010f" />
-    <public type="string" name="waze_access_denied" id="0x7f0f0110" />
-    <public type="string" name="waze_choose_host" id="0x7f0f0111" />
-    <public type="string" name="waze_connect" id="0x7f0f0112" />
-    <public type="string" name="waze_connected" id="0x7f0f0113" />
-    <public type="string" name="waze_disconnect" id="0x7f0f0114" />
-    <public type="string" name="waze_disconnected" id="0x7f0f0115" />
-    <public type="string" name="waze_display_preview" id="0x7f0f0116" />
-    <public type="string" name="waze_display_type" id="0x7f0f0117" />
-    <public type="string" name="waze_display_type_1" id="0x7f0f0118" />
-    <public type="string" name="waze_display_type_2" id="0x7f0f0119" />
-    <public type="string" name="waze_display_type_3" id="0x7f0f011a" />
-    <public type="string" name="waze_display_type_4" id="0x7f0f011b" />
-    <public type="string" name="waze_not_connected" id="0x7f0f011c" />
-    <public type="string" name="waze_not_installed" id="0x7f0f011d" />
-    <public type="string" name="waze_overlay_description" id="0x7f0f011e" />
-    <public type="string" name="waze_overlay_size" id="0x7f0f011f" />
-    <public type="string" name="waze_overlay_size_value" id="0x7f0f0120" />
-    <public type="string" name="waze_overlay_title" id="0x7f0f0121" />
-    <public type="string" name="waze_size_large" id="0x7f0f0122" />
-    <public type="string" name="waze_size_medium" id="0x7f0f0123" />
-    <public type="string" name="waze_size_small" id="0x7f0f0124" />
     <public type="string" name="youtube" id="0x7f0f0125" />
     <public type="string" name="media_button_settings_back" id="0x7f0f0126" />
     <public type="string" name="media_button_settings_description" id="0x7f0f0127" />
@@ -2417,11 +2323,6 @@
     <public type="style" name="CarToast" id="0x7f1000b5" />
     <public type="style" name="CardView" id="0x7f1000b6" />
     <public type="style" name="ControlButton" id="0x7f1000b7" />
-    <public type="style" name="DonationBanknote" id="0x7f1000b8" />
-    <public type="style" name="DonationGreenInput" id="0x7f1000b9" />
-    <public type="style" name="DonationGreenLabel" id="0x7f1000ba" />
-    <public type="style" name="DonationGreenPreset" id="0x7f1000bb" />
-    <public type="style" name="DonationPreset" id="0x7f1000bc" />
     <public type="style" name="PhoneActionButton" id="0x7f1000bd" />
     <public type="style" name="PhoneBodyCard" id="0x7f1000be" />
     <public type="style" name="PhoneEyebrow" id="0x7f1000bf" />
