@@ -17,10 +17,6 @@
                 <View android:id="@id/phone_messenger_support" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
                 <View android:id="@id/phone_open_screen" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
                 <View android:id="@id/phone_launch_player" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
-                <View android:id="@id/first_qr_image_choose" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
-                <View android:id="@id/first_qr_image_remove" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
-                <ImageView android:id="@id/first_qr_image_preview" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
-                <View android:id="@id/first_qr_image_placeholder" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
                 <TextView android:id="@id/phone_update_status" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
                 <View android:id="@id/phone_check_update" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
             </FrameLayout>
