@@ -144,7 +144,6 @@
     <string name="phone_bookmark_hint">Lưu các trang HTTPS yêu thích</string>
     <string name="phone_bookmark_settings">Cài đặt bookmark</string>
     <string name="phone_bookmarks_empty">Chưa có bookmark. Nhập địa chỉ HTTPS bên dưới để thêm.</string>
-    <string name="phone_build_format">Mã phiên bản: %1$d</string>
     <string name="phone_car_screen">Màn hình xe</string>
     <string name="phone_device_subtitle">Ảnh mẫu bố cục màn hình</string>
     <string name="phone_device_title">Màn hình của bạn</string>
@@ -210,7 +209,6 @@ Người dùng chịu trách nhiệm tuân thủ pháp luật và quy định an
     <string name="phone_system_description">Các quyền sau được ứng dụng khai báo với Android.</string>
     <string name="phone_update_available">Có phiên bản mới. Đang mở cập nhật qua Google Play.</string>
     <string name="phone_update_ready">Bản cập nhật đã tải xong, sẵn sàng khởi động lại.</string>
-    <string name="phone_version_format">Phiên bản: %1$s</string>
     <string name="phone_voice_settings">Tìm kiếm giọng nói</string>
     <string name="phone_welcome">Giải trí trên màn hình xe</string>
     <string name="play">Phát</string>
