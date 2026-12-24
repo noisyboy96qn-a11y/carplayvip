@@ -49,15 +49,6 @@
 
 .field private faviconLoader:Lcom/otonoj1301/ytcar/ui/BookmarkFaviconLoader;
 
-.field private final firstQrImagePicker:Landroidx/activity/result/ActivityResultLauncher;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Landroidx/activity/result/ActivityResultLauncher<",
-            "Landroidx/activity/result/PickVisualMediaRequest;",
-            ">;"
-        }
-    .end annotation
-.end field
 
 .field private permissionGranted:Ljava/lang/Runnable;
 
@@ -138,13 +129,6 @@
 .end method
 
 
-.method public static synthetic $r8$lambda$9jyQ-95yBm6CFGPkdatNi1bQl4U(Lcom/otonoj1301/ytcar/MainActivity;Landroid/net/Uri;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$new$3(Landroid/net/Uri;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$BUoQXnhwbCmjwAxIH4WA5xPPLfo(Lcom/otonoj1301/ytcar/MainActivity;)V
     .locals 0
@@ -252,13 +236,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$bdIvU8sSXxczz6gHuC6GKYj8I-o(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$onCreate$15(Landroid/view/View;)V
-
-    return-void
-.end method
 
 
 .method public static synthetic $r8$lambda$dBZbnaOf1WPUF0KZytHaKnwSAxk(Lcom/otonoj1301/ytcar/MainActivity;)V
@@ -345,13 +322,6 @@
     return-void
 .end method
 
-.method public static synthetic $r8$lambda$mVDAuYMgJvu0eN0jm90I3q2BD1c(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$onCreate$7(Landroid/view/View;)V
-
-    return-void
-.end method
 
 .method public static synthetic $r8$lambda$oNxpuqaIbMcQxgx5qgmZ2m36ofc(Lcom/otonoj1301/ytcar/MainActivity;ZLjava/lang/Exception;)V
     .locals 0
@@ -394,13 +364,6 @@
 .end method
 
 
-.method public static synthetic $r8$lambda$s_2y-kUOFO1zswYEClfZOfz2sLc(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
-    .locals 0
-
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->lambda$onCreate$16(Landroid/view/View;)V
-
-    return-void
-.end method
 
 
 .method public static synthetic $r8$lambda$vQjyNsykwn6fVUpgvmNTT97PMbM(Lcom/otonoj1301/ytcar/MainActivity;Landroid/view/View;)V
@@ -480,21 +443,7 @@
     iput v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->currentPage:I
 
     
-    .line 142
-    new-instance v0, Landroidx/activity/result/contract/ActivityResultContracts$PickVisualMedia;
-
-    invoke-direct {v0}, Landroidx/activity/result/contract/ActivityResultContracts$PickVisualMedia;-><init>()V
-
-    new-instance v1, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda69;
-
-    invoke-direct {v1, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda69;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p0, v0, v1}, Lcom/otonoj1301/ytcar/MainActivity;->registerForActivityResult(Landroidx/activity/result/contract/ActivityResultContract;Landroidx/activity/result/ActivityResultCallback;)Landroidx/activity/result/ActivityResultLauncher;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->firstQrImagePicker:Landroidx/activity/result/ActivityResultLauncher;
-
+    
     .line 154
     new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$1;
 
@@ -1274,46 +1223,6 @@
 .end method
 
 
-.method private synthetic lambda$new$3(Landroid/net/Uri;)V
-    .locals 2
-
-    if-nez p1, :cond_0
-
-    return-void
-
-    .line 146
-    :cond_0
-    :try_start_0
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object v0
-
-    const/4 v1, 0x1
-
-    invoke-virtual {v0, p1, v1}, Landroid/content/ContentResolver;->takePersistableUriPermission(Landroid/net/Uri;I)V
-    :try_end_0
-    .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 149
-    :catch_0
-    invoke-virtual {p1}, Landroid/net/Uri;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-static {p0, p1}, Lcom/otonoj1301/ytcar/ui/PlaybackPreferences;->setFirstQrImage(Landroid/content/Context;Ljava/lang/String;)V
-
-    .line 150
-    new-instance p1, Landroid/app/backup/BackupManager;
-
-    invoke-direct {p1, p0}, Landroid/app/backup/BackupManager;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {p1}, Landroid/app/backup/BackupManager;->dataChanged()V
-
-    .line 151
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->updateFirstQrImageSetting()V
-
-    return-void
-.end method
 
 .method private synthetic lambda$new$4(Landroidx/activity/result/ActivityResult;)V
     .locals 1
@@ -1503,42 +1412,7 @@
     return-void
 .end method
 
-.method private synthetic lambda$onCreate$15(Landroid/view/View;)V
-    .locals 1
 
-    .line 214
-    iget-object p0, p0, Lcom/otonoj1301/ytcar/MainActivity;->firstQrImagePicker:Landroidx/activity/result/ActivityResultLauncher;
-
-    new-instance p1, Landroidx/activity/result/PickVisualMediaRequest$Builder;
-
-    invoke-direct {p1}, Landroidx/activity/result/PickVisualMediaRequest$Builder;-><init>()V
-
-    sget-object v0, Landroidx/activity/result/contract/ActivityResultContracts$PickVisualMedia$ImageOnly;->INSTANCE:Landroidx/activity/result/contract/ActivityResultContracts$PickVisualMedia$ImageOnly;
-
-    .line 215
-    invoke-virtual {p1, v0}, Landroidx/activity/result/PickVisualMediaRequest$Builder;->setMediaType(Landroidx/activity/result/contract/ActivityResultContracts$PickVisualMedia$VisualMediaType;)Landroidx/activity/result/PickVisualMediaRequest$Builder;
-
-    move-result-object p1
-
-    .line 216
-    invoke-virtual {p1}, Landroidx/activity/result/PickVisualMediaRequest$Builder;->build()Landroidx/activity/result/PickVisualMediaRequest;
-
-    move-result-object p1
-
-    .line 214
-    invoke-virtual {p0, p1}, Landroidx/activity/result/ActivityResultLauncher;->launch(Ljava/lang/Object;)V
-
-    return-void
-.end method
-
-.method private synthetic lambda$onCreate$16(Landroid/view/View;)V
-    .locals 0
-
-    .line 217
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->removeFirstQrImage()V
-
-    return-void
-.end method
 
 .method private synthetic lambda$onCreate$17(Landroid/view/View;)V
     .locals 1
@@ -1657,16 +1531,6 @@
     return-void
 .end method
 
-.method private synthetic lambda$onCreate$7(Landroid/view/View;)V
-    .locals 0
-
-    const/4 p1, 0x1
-
-    .line 204
-    invoke-direct {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->checkForUpdate(Z)V
-
-    return-void
-.end method
 
 
 .method private synthetic lambda$onCreate$9(Landroid/view/View;)V
@@ -2835,52 +2699,6 @@
     return p0
 .end method
 
-.method private removeFirstQrImage()V
-    .locals 3
-
-    .line 414
-    invoke-static {p0}, Lcom/otonoj1301/ytcar/ui/PlaybackPreferences;->firstQrImage(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    .line 417
-    :try_start_0
-    invoke-virtual {p0}, Lcom/otonoj1301/ytcar/MainActivity;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object v1
-
-    invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object v0
-
-    const/4 v2, 0x1
-
-    invoke-virtual {v1, v0, v2}, Landroid/content/ContentResolver;->releasePersistableUriPermission(Landroid/net/Uri;I)V
-    :try_end_0
-    .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_0} :catch_0
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
-
-    :catch_0
-    :cond_0
-    const/4 v0, 0x0
-
-    .line 421
-    invoke-static {p0, v0}, Lcom/otonoj1301/ytcar/ui/PlaybackPreferences;->setFirstQrImage(Landroid/content/Context;Ljava/lang/String;)V
-
-    .line 422
-    new-instance v0, Landroid/app/backup/BackupManager;
-
-    invoke-direct {v0, p0}, Landroid/app/backup/BackupManager;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v0}, Landroid/app/backup/BackupManager;->dataChanged()V
-
-    .line 423
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->updateFirstQrImageSetting()V
-
-    return-void
-.end method
 
 .method private renderBookmarks()V
     .locals 16
@@ -3899,94 +3717,6 @@
     return-void
 .end method
 
-.method private setUpdateButtonLabel()V
-    .locals 6
-
-    .line 320
-    sget v0, Lcom/otonoj1301/ytcar/R$id;->phone_check_update:I
-
-    invoke-virtual {p0, v0}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/widget/Button;
-
-    .line 321
-    sget v1, Lcom/otonoj1301/ytcar/R$drawable;->phone_ic_refresh:I
-
-    invoke-static {p0, v1}, Landroidx/core/content/ContextCompat;->getDrawable(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v1
-
-    if-nez v1, :cond_0
-
-    return-void
-
-    :cond_0
-    const/16 v2, 0x12
-
-    .line 323
-    invoke-direct {p0, v2}, Lcom/otonoj1301/ytcar/MainActivity;->dp(I)I
-
-    move-result v3
-
-    invoke-direct {p0, v2}, Lcom/otonoj1301/ytcar/MainActivity;->dp(I)I
-
-    move-result v2
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v1, v4, v4, v3, v2}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
-
-    .line 324
-    new-instance v2, Landroid/text/SpannableStringBuilder;
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    const-string v5, "\ufffc  "
-
-    invoke-direct {v3, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    sget v5, Lcom/otonoj1301/ytcar/R$string;->phone_update_check_status:I
-
-    .line 325
-    invoke-virtual {p0, v5}, Lcom/otonoj1301/ytcar/MainActivity;->getString(I)Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-direct {v2, v3}, Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V
-
-    .line 326
-    new-instance v3, Landroid/text/style/ImageSpan;
-
-    invoke-direct {v3, v1, v4}, Landroid/text/style/ImageSpan;-><init>(Landroid/graphics/drawable/Drawable;I)V
-
-    const/4 v1, 0x1
-
-    const/16 v5, 0x21
-
-    invoke-virtual {v2, v3, v4, v1, v5}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
-
-    .line 328
-    invoke-virtual {v0, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
-
-    .line 329
-    sget v1, Lcom/otonoj1301/ytcar/R$string;->phone_update_check_status:I
-
-    invoke-virtual {p0, v1}, Lcom/otonoj1301/ytcar/MainActivity;->getString(I)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {v0, p0}, Landroid/widget/Button;->setContentDescription(Ljava/lang/CharSequence;)V
-
-    return-void
-.end method
 
 
 
@@ -4412,7 +4142,6 @@
 
     .line 527
     :cond_0
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->updateFirstQrImageSetting()V
 
     .line 528
     iget v0, p0, Lcom/otonoj1301/ytcar/MainActivity;->currentPage:I
@@ -4835,121 +4564,6 @@
     return-void
 .end method
 
-.method private updateFirstQrImageSetting()V
-    .locals 6
-
-    .line 391
-    invoke-static {p0}, Lcom/otonoj1301/ytcar/ui/PlaybackPreferences;->firstQrImage(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 392
-    sget v1, Lcom/otonoj1301/ytcar/R$id;->first_qr_image_preview:I
-
-    invoke-virtual {p0, v1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/widget/ImageView;
-
-    .line 393
-    sget v2, Lcom/otonoj1301/ytcar/R$id;->first_qr_image_placeholder:I
-
-    invoke-virtual {p0, v2}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v2
-
-    .line 394
-    sget v3, Lcom/otonoj1301/ytcar/R$id;->first_qr_image_remove:I
-
-    invoke-virtual {p0, v3}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p0
-
-    const/4 v3, 0x0
-
-    const/16 v4, 0x8
-
-    const/4 v5, 0x0
-
-    if-nez v0, :cond_0
-
-    .line 396
-    invoke-virtual {v1, v3}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 397
-    invoke-virtual {v1, v4}, Landroid/widget/ImageView;->setVisibility(I)V
-
-    .line 398
-    invoke-virtual {v2, v5}, Landroid/view/View;->setVisibility(I)V
-
-    .line 399
-    invoke-virtual {p0, v4}, Landroid/view/View;->setVisibility(I)V
-
-    return-void
-
-    .line 403
-    :cond_0
-    :try_start_0
-    invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object v0
-
-    invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setImageURI(Landroid/net/Uri;)V
-    :try_end_0
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
-
-    goto :goto_0
-
-    .line 405
-    :catch_0
-    invoke-virtual {v1, v3}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 407
-    :goto_0
-    invoke-virtual {v1}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_1
-
-    const/4 v0, 0x1
-
-    goto :goto_1
-
-    :cond_1
-    move v0, v5
-
-    :goto_1
-    if-eqz v0, :cond_2
-
-    move v3, v5
-
-    goto :goto_2
-
-    :cond_2
-    move v3, v4
-
-    .line 408
-    :goto_2
-    invoke-virtual {v1, v3}, Landroid/widget/ImageView;->setVisibility(I)V
-
-    if-eqz v0, :cond_3
-
-    goto :goto_3
-
-    :cond_3
-    move v4, v5
-
-    .line 409
-    :goto_3
-    invoke-virtual {v2, v4}, Landroid/view/View;->setVisibility(I)V
-
-    .line 410
-    invoke-virtual {p0, v5}, Landroid/view/View;->setVisibility(I)V
-
-    return-void
-.end method
 
 .method private updateGreeting()V
     .locals 2
@@ -5705,22 +5319,9 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 204
-    sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_check_update:I
-
-    invoke-virtual {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda30;
-
-    invoke-direct {v0, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda30;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
+    
     
     .line 206
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->setUpdateButtonLabel()V
 
     .line 207
     sget p1, Lcom/otonoj1301/ytcar/R$id;->phone_tiktok_channel:I
@@ -5788,32 +5389,8 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 213
-    sget p1, Lcom/otonoj1301/ytcar/R$id;->first_qr_image_choose:I
-
-    invoke-virtual {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda15;
-
-    invoke-direct {v0, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda15;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 217
-    sget p1, Lcom/otonoj1301/ytcar/R$id;->first_qr_image_remove:I
-
-    invoke-virtual {p0, p1}, Lcom/otonoj1301/ytcar/MainActivity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p1
-
-    new-instance v0, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda16;
-
-    invoke-direct {v0, p0}, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda16;-><init>(Lcom/otonoj1301/ytcar/MainActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
+    
+    
     .line 218
     sget p1, Lcom/otonoj1301/ytcar/R$id;->video_quality:I
 
@@ -5881,7 +5458,6 @@
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 268
-    invoke-direct {p0}, Lcom/otonoj1301/ytcar/MainActivity;->updateFirstQrImageSetting()V
 
     .line 269
     new-instance p1, Lcom/otonoj1301/ytcar/MainActivity$$ExternalSyntheticLambda24;
