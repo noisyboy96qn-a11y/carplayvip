@@ -92,7 +92,9 @@ jobs:
 
           echo "Running JADX..."
           set +e
-          "$JADX_BIN" --show-bad-code --export-gradle --export-gradle-type android-app -d decompiled/jadx "$APK_PATH" 2>&1 | tee decompiled/jadx.log
+          "$JADX_BIN" --log-level ERROR --show-bad-code --export-gradle --export-gradle-type android-app -d decompiled/jadx "$APK_PATH" 2>&1 | tee decompiled/jadx.log
+          # ERROR logging records the affected classes and stack traces.
+          grep -nE 'ERROR|JADX ERROR|Exception|error:' decompiled/jadx.log > decompiled/jadx-errors.log || true
           JADX_STATUS=${PIPESTATUS[0]}
 
           echo "Running APKTool..."
@@ -139,10 +141,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Bring in commits that landed after this job checked out the branch.
-          git fetch origin "$TARGET_BRANCH"
-          git rebase "origin/$TARGET_BRANCH"
-
+          # Commit generated files before rebasing; otherwise Git refuses to rebase
+          # while the tracked decompilation output has local modifications.
           git add decompiled/
           if git diff --cached --quiet; then
             echo "No decompilation changes to commit."
@@ -150,7 +150,7 @@ jobs:
           fi
           git commit -m "Add decompiled APK output"
 
-          # Retry if another commit updates the branch between fetch and push.
+          # Rebase the clean local commit on top of any newer branch updates.
           for attempt in 1 2 3 4 5; do
             git fetch origin "$TARGET_BRANCH"
             git rebase "origin/$TARGET_BRANCH"
