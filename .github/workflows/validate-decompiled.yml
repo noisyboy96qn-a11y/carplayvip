@@ -10,6 +10,13 @@ on:
       - "scripts/check_decompilation.py"
       - ".github/workflows/validate-decompiled.yml"
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - "Decompile APK"
+    types:
+      - completed
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -20,11 +27,14 @@ concurrency:
 
 jobs:
   validate:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Java
         uses: actions/setup-java@v4
