@@ -134,14 +134,33 @@ jobs:
       - name: Commit decompiled source to the selected branch
         env:
           TARGET_BRANCH: ${{ github.ref_name }}
+        shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Bring in commits that landed after this job checked out the branch.
+          git fetch origin "$TARGET_BRANCH"
+          git rebase "origin/$TARGET_BRANCH"
+
           git add decompiled/
           if git diff --cached --quiet; then
             echo "No decompilation changes to commit."
             exit 0
           fi
           git commit -m "Add decompiled APK output"
-          git push origin "HEAD:$TARGET_BRANCH"
+
+          # Retry if another commit updates the branch between fetch and push.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$TARGET_BRANCH"
+            git rebase "origin/$TARGET_BRANCH"
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying after refreshing the branch."
+            sleep 2
+          done
+
+          echo "Unable to push decompiled output after 5 attempts." >&2
+          exit 1
