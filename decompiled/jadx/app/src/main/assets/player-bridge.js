@@ -931,7 +931,6 @@
       st.id = styleId;
       st.textContent = [
         'ytm-app-banner, .open-app-button, a[href*="applink"], a[href*="play.google.com/store/apps/details?id=com.google.android.youtube"] { display: none !important; }',
-        'ytm-promoted-sparkles-web-renderer, ytm-ad-slot-renderer, ytd-ad-slot-renderer, ytm-banner-promo-renderer, .ytp-ad-overlay-container, .ytp-ad-message-container { display: none !important; }',
         'ytm-comments-entry-point-header-renderer, ytm-comments-entry-point-teaser-renderer, ytm-comment-teaser-renderer, ytm-comment-section-renderer, ytm-item-section-renderer[section-identifier="comment-item-section"], ytm-engagement-panel[data-target-id="engagement-panel-comments-section"], .comments-entry-point-teaser, .comment-teaser, [class*="comment-teaser"], [class*="comments-entry-point"], #comments, ytd-comments { display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }',
         '.ytp-caption-window-container, .caption-window, .ytp-caption-segment { display: none !important; }',
         'ytm-slim-owner-renderer, ytm-slim-video-action-bar-renderer, .slim-video-action-bar-actions, .slim-video-metadata-actions, .slim-owner-bylines-and-subscribe, ytm-subscribe-button-renderer { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
@@ -943,7 +942,6 @@
 
     var lastSearchUrl = '';
     var lastWatchFsUrl = '';
-    var wasAdMuted = false;
     window.__YTCarResetFs = function () { lastWatchFsUrl = ''; };
 
     function hideOpenAppButtons() {
@@ -1005,32 +1003,6 @@
       }
     }
 
-    function handleYoutubeAds() {
-      var player = document.getElementById('movie_player') || document.querySelector('.html5-video-player');
-      var isAd = !!(player && (player.classList.contains('ad-showing') || player.classList.contains('ad-interrupting')));
-      var v = document.querySelector('video');
-      if (isAd) {
-        var skipBtns = document.querySelectorAll('.ytp-ad-skip-button, .ytp-ad-skip-button-modern, .ytp-skip-ad-button, button[class*="skip"]');
-        for (var i = 0; i < skipBtns.length; i++) {
-          try { skipBtns[i].click(); } catch (e) {}
-        }
-        if (v) {
-          if (!v.muted) {
-            v.muted = true;
-            wasAdMuted = true;
-          }
-          if (Number.isFinite(v.duration) && v.duration > 0.5 && v.readyState >= 2 && v.currentTime < v.duration - 0.2) {
-            try { v.currentTime = v.duration - 0.1; } catch (e) {}
-          }
-        }
-      } else if (wasAdMuted && v) {
-        v.muted = false;
-        wasAdMuted = false;
-        if (v.paused && !background) {
-          try { v.play(); } catch (e) {}
-        }
-      }
-    }
 
     function handleVoiceSearchAutoPlay() {
       if (location.pathname !== '/results' || location.search.indexOf('ytcar_voice=1') < 0) return;
@@ -1081,11 +1053,9 @@
           allBtns[j].style.setProperty('display', 'none', 'important');
         }
       }
-      if (!wasAdMuted) {
-        var v = document.querySelector('video');
-        if (v && v.muted) {
-          try { v.muted = false; } catch (e) {}
-        }
+      var v = document.querySelector('video');
+      if (v && v.muted) {
+        try { v.muted = false; } catch (e) {}
       }
     }
 
@@ -1112,7 +1082,6 @@
 
     setInterval(function () {
       hideOpenAppButtons();
-      handleYoutubeAds();
       handleAutoUnmute();
       handleDisableCaptions();
       handleVoiceSearchAutoPlay();
