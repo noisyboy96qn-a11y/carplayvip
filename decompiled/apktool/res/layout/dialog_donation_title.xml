@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="8.0dp" android:paddingBottom="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20.0dp" android:paddingEnd="8.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/phone_text" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/phone_donate_coffee" android:layout_weight="1.0" />
-    <ImageButton android:id="@id/donation_close" android:background="?selectableItemBackgroundBorderless" android:padding="12.0dp" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_donation_close" android:contentDescription="@string/phone_donate_close" />
-</LinearLayout>
