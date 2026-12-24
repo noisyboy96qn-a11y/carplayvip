@@ -102,6 +102,19 @@ jobs:
           APKTOOL_STATUS=${PIPESTATUS[0]}
           set -e
 
+          # APKTool preserves compiled Android resources more faithfully than JADX,
+          # especially nine-patch PNGs. Use its decoded resources/manifest as the
+          # Gradle project's canonical starting point.
+          if [[ "$APKTOOL_STATUS" -eq 0 ]]; then
+            mkdir -p decompiled/jadx/app/src/main/res
+            cp -a decompiled/apktool/res/. decompiled/jadx/app/src/main/res/
+            cp -f decompiled/apktool/AndroidManifest.xml decompiled/jadx/app/src/main/AndroidManifest.xml
+            if [[ -d decompiled/apktool/assets ]]; then
+              mkdir -p decompiled/jadx/app/src/main/assets
+              cp -a decompiled/apktool/assets/. decompiled/jadx/app/src/main/assets/
+            fi
+          fi
+
           {
             printf '%s\n' "# APK decompilation report" ""
             printf '%s\n' "- Input: $APK_PATH"
