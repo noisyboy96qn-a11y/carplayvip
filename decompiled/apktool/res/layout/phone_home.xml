@@ -21,6 +21,8 @@
                 <View android:id="@id/first_qr_image_remove" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
                 <ImageView android:id="@id/first_qr_image_preview" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
                 <View android:id="@id/first_qr_image_placeholder" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
+                <TextView android:id="@id/phone_update_status" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
+                <View android:id="@id/phone_check_update" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" />
             </FrameLayout>
         </ScrollView>
 
@@ -134,12 +136,6 @@
                         <TextView android:layout_marginTop="4.0dp" android:text="@string/video_quality_description" style="@style/PhoneLead" />
                         <Spinner android:entries="@array/video_quality_labels" android:id="@id/video_quality" android:layout_width="match_parent" android:layout_height="52.0dp" android:layout_marginTop="10.0dp" android:contentDescription="@string/video_quality_title" android:spinnerMode="dropdown" />
                     </LinearLayout>
-                    <TextView android:visibility="gone" android:text="@string/phone_update_title" style="@style/PhoneSectionTitle" />
-                    <LinearLayout android:visibility="gone" style="@style/PhoneSettingsCard">
-                        <TextView android:id="@id/phone_update_status" android:text="@string/phone_update_not_checked" style="@style/PhonePermissionStatus" />
-                        <Button android:gravity="center" android:id="@id/phone_check_update" android:layout_width="match_parent" android:text="@string/phone_update_check_status" style="@style/PhoneActionButton" />
-                    </LinearLayout>
-                    
                 </LinearLayout>
             </ScrollView>
         </LinearLayout>
