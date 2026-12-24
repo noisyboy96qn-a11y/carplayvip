@@ -7,6 +7,7 @@ on:
     paths:
       - "YoutubeCar-YouTube-No-Waze-fixed.apk"
       - ".github/workflows/decompile-apk.yml"
+      - "scripts/check_decompilation.py"
   workflow_dispatch:
     inputs:
       apk_path:
@@ -93,9 +94,9 @@ jobs:
           echo "Running JADX..."
           set +e
           "$JADX_BIN" --log-level ERROR --show-bad-code --export-gradle --export-gradle-type android-app -d decompiled/jadx "$APK_PATH" 2>&1 | tee decompiled/jadx.log
-          # ERROR logging records the affected classes and stack traces.
-          grep -nE 'ERROR|JADX ERROR|Exception|error:' decompiled/jadx.log > decompiled/jadx-errors.log || true
           JADX_STATUS=${PIPESTATUS[0]}
+          # Normalize carriage-return progress output before extracting diagnostics.
+          tr '\r' '\n' < decompiled/jadx.log | grep -E 'ERROR[[:space:]]+-' > decompiled/jadx-errors.log || true
 
           echo "Running APKTool..."
           java -jar "$APKTOOL_JAR" d -f "$APK_PATH" -o decompiled/apktool 2>&1 | tee decompiled/apktool.log
@@ -118,6 +119,8 @@ jobs:
             printf '%s\n' "Some names, comments, build settings and source structure cannot be recovered from an APK."
             printf '%s\n' "JADX may report individual code reconstruction errors; inspect jadx.log and use the Smali output as a fallback."
           } > decompiled/REPORT.md
+
+          python3 scripts/check_decompilation.py --root decompiled
 
           if [[ "$JADX_STATUS" -ne 0 && "$APKTOOL_STATUS" -ne 0 ]]; then
             echo "Both decompilers failed. See their logs in this job." >&2
