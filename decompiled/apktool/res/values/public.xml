@@ -1349,7 +1349,6 @@
     <public type="drawable" name="ic_call_decline" id="0x7f0800c7" />
     <public type="drawable" name="ic_call_decline_low" id="0x7f0800c8" />
     <public type="drawable" name="ic_delete" id="0x7f0800c9" />
-    <public type="drawable" name="ic_donation_qr" id="0x7f0800d4" />
     <public type="drawable" name="ic_down" id="0x7f0800d6" />
     <public type="drawable" name="ic_error" id="0x7f0800d7" />
     <public type="drawable" name="ic_expand_more" id="0x7f0800d8" />
@@ -1575,11 +1574,9 @@
     <public type="id" name="expanded_menu" id="0x7f0a0081" />
     <public type="id" name="filler" id="0x7f0a0082" />
     <public type="id" name="first_qr_image" id="0x7f0a0083" />
-    <public type="id" name="first_qr_image_choose" id="0x7f0a0084" />
     <public type="id" name="first_qr_image_panel" id="0x7f0a0085" />
     <public type="id" name="first_qr_image_placeholder" id="0x7f0a0086" />
     <public type="id" name="first_qr_image_preview" id="0x7f0a0087" />
-    <public type="id" name="first_qr_image_remove" id="0x7f0a0088" />
     <public type="id" name="forever" id="0x7f0a0089" />
     <public type="id" name="fragment_container_view_tag" id="0x7f0a008a" />
     <public type="id" name="full_view" id="0x7f0a008b" />
@@ -1945,14 +1942,8 @@
     <public type="string" name="delete_bookmark" id="0x7f0f004a" />
     <public type="string" name="exit_fullscreen" id="0x7f0f004b" />
     <public type="string" name="fast_forward" id="0x7f0f004c" />
-    <public type="string" name="first_qr_image_add_symbol" id="0x7f0f004d" />
-    <public type="string" name="first_qr_image_choose" id="0x7f0f004e" />
-    <public type="string" name="first_qr_image_configured" id="0x7f0f004f" />
-    <public type="string" name="first_qr_image_description" id="0x7f0f0050" />
     <public type="string" name="first_qr_image_display" id="0x7f0f0051" />
     <public type="string" name="first_qr_image_empty" id="0x7f0f0052" />
-    <public type="string" name="first_qr_image_remove" id="0x7f0f0053" />
-    <public type="string" name="first_qr_image_title" id="0x7f0f0054" />
     <public type="string" name="full_view" id="0x7f0f0055" />
     <public type="string" name="gesture_action_back" id="0x7f0f0056" />
     <public type="string" name="gesture_action_bookmark_next" id="0x7f0f0057" />
@@ -2019,14 +2010,11 @@
     <public type="string" name="phone_bookmark_hint" id="0x7f0f0094" />
     <public type="string" name="phone_bookmark_settings" id="0x7f0f0095" />
     <public type="string" name="phone_bookmarks_empty" id="0x7f0f0096" />
-    <public type="string" name="phone_build_format" id="0x7f0f0097" />
     <public type="string" name="phone_car_screen" id="0x7f0f0098" />
     <public type="string" name="phone_device_subtitle" id="0x7f0f0099" />
     <public type="string" name="phone_device_title" id="0x7f0f009a" />
     <public type="string" name="phone_disclaimer" id="0x7f0f009b" />
     <public type="string" name="phone_disclaimer_title" id="0x7f0f009c" />
-    <public type="string" name="phone_donate_close" id="0x7f0f009d" />
-    <public type="string" name="phone_donate_qr_description" id="0x7f0f009f" />
     <public type="string" name="phone_explore_label" id="0x7f0f00a0" />
     <public type="string" name="phone_feature_bookmark_body" id="0x7f0f00a1" />
     <public type="string" name="phone_feature_bookmark_title" id="0x7f0f00a2" />
@@ -2076,11 +2064,7 @@
     <public type="string" name="phone_support_description" id="0x7f0f00d3" />
     <public type="string" name="phone_system_description" id="0x7f0f00d4" />
     <public type="string" name="phone_update_available" id="0x7f0f00d5" />
-    <public type="string" name="phone_update_check_status" id="0x7f0f00d6" />
-    <public type="string" name="phone_update_description" id="0x7f0f00d7" />
-    <public type="string" name="phone_update_not_checked" id="0x7f0f00d8" />
     <public type="string" name="phone_update_ready" id="0x7f0f00d9" />
-    <public type="string" name="phone_update_title" id="0x7f0f00da" />
     <public type="string" name="phone_voice_settings" id="0x7f0f00dc" />
     <public type="string" name="phone_welcome" id="0x7f0f00dd" />
     <public type="string" name="play" id="0x7f0f00de" />
