@@ -53,22 +53,9 @@
 .end method
 
 .method public static firstQrImage(Landroid/content/Context;)Ljava/lang/String;
-    .locals 2
-
-    .line 30
-    invoke-static {p0}, Lcom/otonoj1301/ytcar/ui/PlaybackPreferences;->store(Landroid/content/Context;)Landroid/content/SharedPreferences;
-
-    move-result-object p0
-
-    const-string v0, "first_qr_image"
-
-    const/4 v1, 0x0
-
-    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
+    .locals 1
+    const/4 v0, 0x0
+    return-object v0
 .end method
 
 .method private static normalize(Ljava/lang/String;)Ljava/lang/String;
@@ -111,44 +98,14 @@
 
 .method public static setFirstQrImage(Landroid/content/Context;Ljava/lang/String;)V
     .locals 2
-
-    .line 34
     invoke-static {p0}, Lcom/otonoj1301/ytcar/ui/PlaybackPreferences;->store(Landroid/content/Context;)Landroid/content/SharedPreferences;
-
-    move-result-object p0
-
-    invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object p0
-
-    .line 35
-    const-string v0, "first_qr_image"
-
-    if-eqz p1, :cond_1
-
-    invoke-static {p1}, Lcom/otonoj1301/ytcar/core/VoiceCommand$$ExternalSyntheticRecord0;->m(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    goto :goto_0
-
-    .line 36
-    :cond_0
-    invoke-interface {p0, v0, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
-
-    goto :goto_1
-
-    .line 35
-    :cond_1
-    :goto_0
-    invoke-interface {p0, v0}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
-
-    .line 37
-    :goto_1
-    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
-
+    move-result-object v0
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+    const-string v1, "first_qr_image"
+    invoke-interface {v0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
     return-void
 .end method
 
