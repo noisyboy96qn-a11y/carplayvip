@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-decompiled-\${{ github.ref }}
+  group: validate-decompiled-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -84,8 +84,8 @@ jobs:
       - name: Generate validation report
         if: always()
         env:
-          APKTOOL_BUILD_OUTCOME: \${{ steps.apktool_build.outcome }}
-          GRADLE_BUILD_OUTCOME: \${{ steps.gradle_build.outcome }}
+          APKTOOL_BUILD_OUTCOME: ${{ steps.apktool_build.outcome }}
+          GRADLE_BUILD_OUTCOME: ${{ steps.gradle_build.outcome }}
         shell: bash
         run: |
           python3 scripts/check_decompilation.py \
@@ -100,20 +100,20 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: decompiled-validation-\${{ github.run_number }}
+          name: decompiled-validation-${{ github.run_number }}
           path: |
-            \${{ runner.temp }}/QA-REPORT.md
-            \${{ runner.temp }}/jadx-errors.md
-            \${{ runner.temp }}/apktool-build.log
-            \${{ runner.temp }}/gradle-build.log
+            ${{ runner.temp }}/QA-REPORT.md
+            ${{ runner.temp }}/jadx-errors.md
+            ${{ runner.temp }}/apktool-build.log
+            ${{ runner.temp }}/gradle-build.log
           if-no-files-found: warn
           retention-days: 14
 
       - name: Fail validation if either build check failed
         if: always()
         env:
-          APKTOOL_BUILD_OUTCOME: \${{ steps.apktool_build.outcome }}
-          GRADLE_BUILD_OUTCOME: \${{ steps.gradle_build.outcome }}
+          APKTOOL_BUILD_OUTCOME: ${{ steps.apktool_build.outcome }}
+          GRADLE_BUILD_OUTCOME: ${{ steps.gradle_build.outcome }}
         shell: bash
         run: |
           if [[ "$APKTOOL_BUILD_OUTCOME" != "success" || "$GRADLE_BUILD_OUTCOME" != "success" ]]; then
