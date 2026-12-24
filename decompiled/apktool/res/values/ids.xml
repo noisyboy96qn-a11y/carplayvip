@@ -115,11 +115,7 @@
     <id name="expanded_menu" />
     <id name="filler" />
     <id name="first_qr_image" />
-    <id name="first_qr_image_choose" />
     <id name="first_qr_image_panel" />
-    <id name="first_qr_image_placeholder" />
-    <id name="first_qr_image_preview" />
-    <id name="first_qr_image_remove" />
     <id name="forever" />
     <id name="fragment_container_view_tag" />
     <id name="full_view" />
