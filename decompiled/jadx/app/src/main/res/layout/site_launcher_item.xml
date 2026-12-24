@@ -1,27 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:background="@drawable/car_bookmark_row"
-    android:padding="12dp"
-    android:layout_width="match_parent"
-    android:layout_height="148dp">
-    <ImageView
-        android:id="@+id/site_icon"
-        android:background="@drawable/car_bookmark_icon_background"
-        android:padding="10dp"
-        android:layout_width="72dp"
-        android:layout_height="72dp"
-        android:scaleType="fitCenter"
-        android:contentDescription="@null"/>
-    <TextView
-        android:textSize="16sp"
-        android:textColor="@color/text"
-        android:ellipsize="end"
-        android:gravity="center"
-        android:id="@+id/site_title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:maxLines="2"/>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/car_bookmark_row" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="148.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/site_icon" android:background="@drawable/car_bookmark_icon_background" android:padding="10.0dp" android:layout_width="72.0dp" android:layout_height="72.0dp" android:scaleType="fitCenter" android:contentDescription="@null" />
+    <TextView android:textSize="16.0sp" android:textColor="@color/text" android:ellipsize="end" android:gravity="center" android:id="@id/site_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:maxLines="2" />
 </LinearLayout>

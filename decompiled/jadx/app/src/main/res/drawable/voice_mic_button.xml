@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
         <shape android:shape="oval">
-            <solid android:color="#ff1557b0"/>
-            <stroke
-                android:width="4dp"
-                android:color="#66a8c7fa"/>
+            <solid android:color="#ff1557b0" />
+            <stroke android:width="4.0dp" android:color="#66a8c7fa" />
         </shape>
     </item>
     <item>
         <shape android:shape="oval">
-            <solid android:color="#ff1a73e8"/>
-            <stroke
-                android:width="4dp"
-                android:color="#40a8c7fa"/>
+            <solid android:color="#ff1a73e8" />
+            <stroke android:width="4.0dp" android:color="#40a8c7fa" />
         </shape>
     </item>
 </selector>

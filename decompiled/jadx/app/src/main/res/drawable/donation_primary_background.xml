@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
         <shape>
-            <solid android:color="#ff7b4ee5"/>
-            <corners android:radius="28dp"/>
+            <solid android:color="#ff7b4ee5" />
+            <corners android:radius="28.0dp" />
         </shape>
     </item>
     <item>
         <shape>
-            <gradient
-                android:startColor="#ffa27aff"
-                android:endColor="@color/phone_primary"
-                android:angle="0"/>
-            <corners android:radius="28dp"/>
+            <gradient android:startColor="#ffa27aff" android:endColor="@color/phone_primary" android:angle="0.0" />
+            <corners android:radius="28.0dp" />
         </shape>
     </item>
 </selector>

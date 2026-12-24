@@ -5,7 +5,7 @@
     <string name="abc_action_menu_overflow_description">Altre opzioni</string>
     <string name="abc_action_mode_done">Fine</string>
     <string name="abc_activity_chooser_view_see_all">Mostra tutto</string>
-    <string name="abc_activitychooserview_choose_application">Scelta di un\'app</string>
+    <string name="abc_activitychooserview_choose_application">"Scelta di un'app"</string>
     <string name="abc_capital_off">OFF</string>
     <string name="abc_capital_on">ON</string>
     <string name="abc_menu_alt_shortcut_label">ALT +</string>

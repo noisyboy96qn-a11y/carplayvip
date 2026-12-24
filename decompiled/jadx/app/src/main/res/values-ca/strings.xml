@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="abc_action_bar_home_description">Navega fins a la pàgina d\'inici</string>
+    <string name="abc_action_bar_home_description">"Navega fins a la pàgina d'inici"</string>
     <string name="abc_action_bar_up_description">Navega cap amunt</string>
     <string name="abc_action_menu_overflow_description">Més opcions</string>
     <string name="abc_action_mode_done">Fet</string>
@@ -33,7 +33,7 @@
     <string name="call_notification_hang_up_action">Penja</string>
     <string name="call_notification_incoming_text">Trucada entrant</string>
     <string name="call_notification_ongoing_text">Trucada en curs</string>
-    <string name="call_notification_screening_text">S\'està filtrant una trucada entrant</string>
+    <string name="call_notification_screening_text">"S'està filtrant una trucada entrant"</string>
     <string name="common_google_play_services_unknown_issue">%1$s té problemes amb Serveis de Google Play. Torna-ho a provar.</string>
     <string name="search_menu_title">Cerca</string>
     <string name="status_bar_notification_info_overflow">999+</string>

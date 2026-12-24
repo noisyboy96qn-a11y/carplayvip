@@ -5,7 +5,7 @@
     <string name="abc_action_menu_overflow_description">Nog opsies</string>
     <string name="abc_action_mode_done">Klaar</string>
     <string name="abc_activity_chooser_view_see_all">Sien alles</string>
-    <string name="abc_activitychooserview_choose_application">Kies \'n program</string>
+    <string name="abc_activitychooserview_choose_application">"Kies 'n program"</string>
     <string name="abc_capital_off">AF</string>
     <string name="abc_capital_on">AAN</string>
     <string name="abc_menu_alt_shortcut_label">Alt+</string>
@@ -33,7 +33,7 @@
     <string name="call_notification_hang_up_action">Lui af</string>
     <string name="call_notification_incoming_text">Inkomende oproep</string>
     <string name="call_notification_ongoing_text">Oproep aan die gang</string>
-    <string name="call_notification_screening_text">Keur tans \'n inkomende oproep</string>
+    <string name="call_notification_screening_text">"Keur tans 'n inkomende oproep"</string>
     <string name="common_google_play_services_unknown_issue">%1$s ondervind probleme met Google Play Dienste. Probeer asseblief weer.</string>
     <string name="search_menu_title">Soek</string>
     <string name="status_bar_notification_info_overflow">999+</string>

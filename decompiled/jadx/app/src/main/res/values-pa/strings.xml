@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="abc_action_bar_home_description">ਹੋਮ \'ਤੇ ਜਾਓ</string>
+    <string name="abc_action_bar_home_description">"ਹੋਮ 'ਤੇ ਜਾਓ"</string>
     <string name="abc_action_bar_up_description">ਉੱਪਰ ਜਾਓ</string>
     <string name="abc_action_menu_overflow_description">ਹੋਰ ਵਿਕਲਪ</string>
     <string name="abc_action_mode_done">ਹੋ ਗਿਆ</string>

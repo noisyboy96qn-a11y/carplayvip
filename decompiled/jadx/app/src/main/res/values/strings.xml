@@ -155,7 +155,13 @@
     <string name="phone_car_screen">Màn hình xe</string>
     <string name="phone_device_subtitle">Ảnh mẫu bố cục màn hình</string>
     <string name="phone_device_title">Màn hình của bạn</string>
-    <string name="phone_disclaimer">YTCar là ứng dụng độc lập; không phải sản phẩm của và không được YouTube, Google, VTV hay TV360 bảo trợ.\n\nNội dung, tài khoản và dịch vụ phát do các bên thứ ba quản lý. Việc truy cập phải tuân theo điều khoản của từng dịch vụ.\n\nKhông xem video hoặc thao tác màn hình khi đang lái xe. Chỉ sử dụng khi xe đã đỗ ở nơi an toàn.\n\nNgười dùng chịu trách nhiệm tuân thủ pháp luật và quy định an toàn giao thông tại nơi sử dụng.</string>
+    <string name="phone_disclaimer">"YTCar là ứng dụng độc lập; không phải sản phẩm của và không được YouTube, Google, VTV hay TV360 bảo trợ.
+
+Nội dung, tài khoản và dịch vụ phát do các bên thứ ba quản lý. Việc truy cập phải tuân theo điều khoản của từng dịch vụ.
+
+Không xem video hoặc thao tác màn hình khi đang lái xe. Chỉ sử dụng khi xe đã đỗ ở nơi an toàn.
+
+Người dùng chịu trách nhiệm tuân thủ pháp luật và quy định an toàn giao thông tại nơi sử dụng."</string>
     <string name="phone_disclaimer_title">Miễn trừ trách nhiệm</string>
     <string name="phone_donate_close">Đóng</string>
     <string name="phone_donate_coffee">Donate cốc Coffe</string>
@@ -167,7 +173,9 @@
     <string name="phone_feature_voice_title">Điều khiển thuận tiện</string>
     <string name="phone_feature_web_body">YouTube, VTVgo, TV360 và các trang HTTPS đã lưu.</string>
     <string name="phone_feature_web_title">Nội dung trong một nơi</string>
-    <string name="phone_features">• Xem và điều khiển nội dung web trong giao diện dành cho màn hình xe.\n• Hỗ trợ toàn màn hình, chuyển nội dung, điều khiển phát và tìm kiếm giọng nói.\n• Lưu địa chỉ trang thường dùng và mở nhanh VTV1 trên VTVgo hoặc TV360.</string>
+    <string name="phone_features">"• Xem và điều khiển nội dung web trong giao diện dành cho màn hình xe.
+• Hỗ trợ toàn màn hình, chuyển nội dung, điều khiển phát và tìm kiếm giọng nói.
+• Lưu địa chỉ trang thường dùng và mở nhanh VTV1 trên VTVgo hoặc TV360."</string>
     <string name="phone_features_title">Thông tin ứng dụng</string>
     <string name="phone_follow_description">Theo dõi YTCar trên TikTok để xem hướng dẫn và nhận thông tin cập nhật, hoặc nhắn tin khi cần hỗ trợ.</string>
     <string name="phone_follow_tiktok">Theo dõi TikTok @ytcar888</string>
@@ -177,7 +185,10 @@
     <string name="phone_greeting_morning">☀ Chào buổi sáng</string>
     <string name="phone_greeting_night">☾ Chào bạn, đêm đã khuya</string>
     <string name="phone_greeting_noon">☀ Chào buổi trưa</string>
-    <string name="phone_guide">1. Vào Cài đặt và cấp các quyền cần thiết.\n2. Kết nối điện thoại với Android Auto hoặc mở DHU khi xe đang đỗ.\n3. Chọn tab Màn hình để xem trước và thử giao diện xe.\n4. Dùng thanh bên trái để mở dịch vụ, bookmark, giọng nói và chế độ toàn màn hình.</string>
+    <string name="phone_guide">"1. Vào Cài đặt và cấp các quyền cần thiết.
+2. Kết nối điện thoại với Android Auto hoặc mở DHU khi xe đang đỗ.
+3. Chọn tab Màn hình để xem trước và thử giao diện xe.
+4. Dùng thanh bên trái để mở dịch vụ, bookmark, giọng nói và chế độ toàn màn hình."</string>
     <string name="phone_guide_title">Hướng dẫn sử dụng</string>
     <string name="phone_hero_eyebrow">YTCar • TRÊN ĐIỆN THOẠI</string>
     <string name="phone_home">Trang chủ</string>
