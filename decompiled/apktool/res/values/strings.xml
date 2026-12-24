@@ -144,7 +144,6 @@
     <string name="permission_open_system_settings">Mở cài đặt hệ thống</string>
     <string name="permission_system_title">Quyền hệ thống</string>
     <string name="permission_wake">Giữ thiết bị hoạt động</string>
-    <string name="phone_account_title">Tài khoản</string>
     <string name="phone_app_icon_description">Biểu tượng ứng dụng YTCar</string>
     <string name="phone_app_name">YouTube Car</string>
     <string name="phone_bookmark_description">Chỉ lưu trang HTTPS. Bookmark được dùng chung trên điện thoại và màn hình xe.</string>
@@ -163,9 +162,6 @@ Không xem video hoặc thao tác màn hình khi đang lái xe. Chỉ sử dụn
 
 Người dùng chịu trách nhiệm tuân thủ pháp luật và quy định an toàn giao thông tại nơi sử dụng."</string>
     <string name="phone_disclaimer_title">Miễn trừ trách nhiệm</string>
-    <string name="phone_donate_close">Đóng</string>
-    <string name="phone_donate_coffee">Donate cốc Coffe</string>
-    <string name="phone_donate_qr_description">Mã QR Techcombank nhận ủng hộ cốc Coffe</string>
     <string name="phone_explore_label">KHÁM PHÁ ỨNG DỤNG</string>
     <string name="phone_feature_bookmark_body">Lưu trang thường dùng để mở lại nhanh trên điện thoại và xe.</string>
     <string name="phone_feature_bookmark_title">Trang yêu thích</string>
@@ -194,11 +190,6 @@ Người dùng chịu trách nhiệm tuân thủ pháp luật và quy định an
     <string name="phone_home">Trang chủ</string>
     <string name="phone_home_description">YTCar đưa YouTube, VTVgo, TV360 và các trang đã lưu vào một giao diện tối ưu cho màn hình xe và DHU.</string>
     <string name="phone_launch_player">Mở giao diện xem thử</string>
-    <string name="phone_logout">Đăng xuất</string>
-    <string name="phone_logout_cancel">Hủy</string>
-    <string name="phone_logout_confirm_message">Bạn sẽ cần nhập lại Email và mã kích hoạt để tiếp tục sử dụng.</string>
-    <string name="phone_logout_confirm_title">Đăng xuất khỏi YTCar?</string>
-    <string name="phone_logout_description">Thoát khỏi tài khoản đang kích hoạt trên thiết bị này.</string>
     <string name="phone_message_fanpage">Nhắn tin fanpage để nhận hỗ trợ</string>
     <string name="phone_open_screen">Mở màn hình xem thử</string>
     <string name="phone_permissions_all_granted">Đủ quyền</string>
@@ -222,7 +213,6 @@ Người dùng chịu trách nhiệm tuân thủ pháp luật và quy định an
     <string name="phone_settings_intro">Quản lý chất lượng video, quyền truy cập, phiên bản và những trang bạn đã lưu.</string>
     <string name="phone_settings_support">Trợ giúp và thông tin</string>
     <string name="phone_split_preview_note">Ảnh mẫu do bạn cung cấp. Đây không phải nội dung hoặc bản đồ trực tiếp trong YTCar.</string>
-    <string name="phone_support_description">Nếu YTCar hữu ích, bạn có thể ủng hộ tôi một cốc Coffe. Chọn số tiền, viết lời nhắn và tạo mã QR chuyển khoản.</string>
     <string name="phone_system_description">Các quyền sau được ứng dụng khai báo với Android.</string>
     <string name="phone_update_available">Có phiên bản mới. Đang mở cập nhật qua Google Play.</string>
     <string name="phone_update_check_status">Kiểm tra trạng thái phiên bản</string>
