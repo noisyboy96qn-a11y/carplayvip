@@ -1,6 +1,12 @@
 name: Decompile APK
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "YoutubeCar-YouTube-No-Waze-fixed.apk"
+      - ".github/workflows/decompile-apk.yml"
   workflow_dispatch:
     inputs:
       apk_path:
