@@ -503,14 +503,7 @@ public final class MediaButtonHelper {
     }
 
     public static WebResourceResponse shouldInterceptAd(WebResourceRequest webResourceRequest) {
-        if (webResourceRequest == null || webResourceRequest.getUrl() == null) {
-            return null;
-        }
-        String lowerCase = webResourceRequest.getUrl().toString().toLowerCase();
-        if (!lowerCase.contains("doubleclick.net") && !lowerCase.contains("googlesyndication.com") && !lowerCase.contains("googleadservices.com") && !lowerCase.contains("adservice.google.")) {
-            return null;
-        }
-        return new WebResourceResponse(AssetHelper.DEFAULT_MIME_TYPE, "utf-8", new ByteArrayInputStream(new byte[0]));
+        return null;
     }
 
     public static void applyImmersive(Window window, boolean z) {
