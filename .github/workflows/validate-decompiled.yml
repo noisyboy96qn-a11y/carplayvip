@@ -1,0 +1,122 @@
+name: Validate Decompiled Android Project
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "decompiled/jadx/**"
+      - "decompiled/apktool/**"
+      - "scripts/check_decompilation.py"
+      - ".github/workflows/validate-decompiled.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-decompiled-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform
+        continue-on-error: true
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Download APKTool
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 5 --retry-all-errors --retry-delay 2 \
+            "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar" \
+            -o "$RUNNER_TEMP/apktool.jar"
+          echo "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423  $RUNNER_TEMP/apktool.jar" | sha256sum --check -
+
+      - name: Rebuild decoded Smali and resources with APKTool
+        id: apktool_build
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          java -jar "$RUNNER_TEMP/apktool.jar" b decompiled/apktool \
+            -o "$RUNNER_TEMP/rebuilt-unsigned.apk" \
+            > "$RUNNER_TEMP/apktool-build.log" 2>&1
+          status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+
+      - name: Build reconstructed Java project with Gradle
+        id: gradle_build
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          gradle --no-daemon --console=plain -p decompiled/jadx :app:assembleDebug \
+            > "$RUNNER_TEMP/gradle-build.log" 2>&1
+          status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+
+      - name: Generate validation report
+        if: always()
+        env:
+          APKTOOL_BUILD_OUTCOME: \${{ steps.apktool_build.outcome }}
+          GRADLE_BUILD_OUTCOME: \${{ steps.gradle_build.outcome }}
+        shell: bash
+        run: |
+          python3 scripts/check_decompilation.py \
+            --root decompiled \
+            --output "$RUNNER_TEMP/QA-REPORT.md" \
+            --errors-output "$RUNNER_TEMP/jadx-errors.md" \
+            --apktool-build-log "$RUNNER_TEMP/apktool-build.log" \
+            --gradle-build-log "$RUNNER_TEMP/gradle-build.log" \
+            | tee "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload validation logs and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: decompiled-validation-\${{ github.run_number }}
+          path: |
+            \${{ runner.temp }}/QA-REPORT.md
+            \${{ runner.temp }}/jadx-errors.md
+            \${{ runner.temp }}/apktool-build.log
+            \${{ runner.temp }}/gradle-build.log
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Fail validation if either build check failed
+        if: always()
+        env:
+          APKTOOL_BUILD_OUTCOME: \${{ steps.apktool_build.outcome }}
+          GRADLE_BUILD_OUTCOME: \${{ steps.gradle_build.outcome }}
+        shell: bash
+        run: |
+          if [[ "$APKTOOL_BUILD_OUTCOME" != "success" || "$GRADLE_BUILD_OUTCOME" != "success" ]]; then
+            echo "One or more build checks failed. Read the validation artifact and job summary."
+            exit 1
+          fi
