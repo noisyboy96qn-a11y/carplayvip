@@ -27,7 +27,6 @@ import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.AdapterView;
@@ -2107,12 +2106,6 @@ public final class PlayerScreen implements PlaybackService.Endpoint, MediaButton
 
     private final class BrowserClient extends WebViewClient {
         private final BrowserTab tab;
-
-        @Override // android.webkit.WebViewClient
-        public WebResourceResponse shouldInterceptRequest(WebView webView, WebResourceRequest webResourceRequest) {
-            WebResourceResponse webResourceResponseShouldInterceptAd = MediaButtonHelper.shouldInterceptAd(webResourceRequest);
-            return webResourceResponseShouldInterceptAd != null ? webResourceResponseShouldInterceptAd : super.shouldInterceptRequest(webView, webResourceRequest);
-        }
 
         BrowserClient(BrowserTab browserTab) {
             this.tab = browserTab;
