@@ -98,11 +98,8 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     public static final String ACTION_VOICE_PERMISSION_GRANTED = "com.ltdat.ytcar.VOICE_PERMISSION_GRANTED";
     public static final String EXTRA_REQUEST_VOICE_PERMISSION = "com.ltdat.ytcar.REQUEST_VOICE_PERMISSION";
     public static final String EXTRA_SHOW_PLAYER = "com.ltdat.ytcar.SHOW_PLAYER";
-    private static final String MESSENGER_SUPPORT = "https://m.me/1299837359887475";
-    private static final int PAGE_HOME = 0;
     private static final int PAGE_SCREEN = 1;
     private static final int PAGE_SETTINGS = 2;
-    private static final String TIKTOK_CHANNEL = "https://www.tiktok.com/@ytcar888";
     private static final int VOICE_PERMISSION_REQUEST = 21;
     private boolean activationCheckInProgress;
     private ActivationClient activationClient;
@@ -112,35 +109,13 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     private int bookmarkScrollBeforeKeyboard;
     private boolean bookmarkScrollCaptured;
     private BookmarkStore bookmarks;
-    private Runnable donationSaveAfterPermission;
-    private boolean donationSaveInProgress;
     private BookmarkFaviconLoader faviconLoader;
-    private Bitmap pendingDonationImage;
     private Runnable permissionGranted;
-    private boolean resumed;
     private PlayerScreen screen;
     private boolean tabIndicatorReady;
     private boolean updateFlowStarted;
     private boolean updateReadyDialogShown;
     private int currentPage = 0;
-    private final ActivityResultLauncher<String> donationStoragePermission = registerForActivityResult(new ActivityResultContracts.RequestPermission(), new ActivityResultCallback() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda68
-        @Override // androidx.activity.result.ActivityResultCallback
-        public final void onActivityResult(Object obj) {
-            this.f$0.lambda$new$2((Boolean) obj);
-        }
-    });
-    private final ActivityResultLauncher<PickVisualMediaRequest> firstQrImagePicker = registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), new ActivityResultCallback() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda69
-        @Override // androidx.activity.result.ActivityResultCallback
-        public final void onActivityResult(Object obj) {
-            this.f$0.lambda$new$3((Uri) obj);
-        }
-    });
-    private final BroadcastReceiver clockReceiver = new BroadcastReceiver() { // from class: com.otonoj1301.ytcar.MainActivity.1
-        @Override // android.content.BroadcastReceiver
-        public void onReceive(Context context, Intent intent) {
-            MainActivity.this.updateGreeting();
-        }
-    };
     private final ActivityResultLauncher<IntentSenderRequest> updateLauncher = registerForActivityResult(new ActivityResultContracts.StartIntentSenderForResult(), new ActivityResultCallback() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda1
         @Override // androidx.activity.result.ActivityResultCallback
         public final void onActivityResult(Object obj) {
@@ -197,33 +172,7 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$2(Boolean bool) {
-        Runnable runnable = this.donationSaveAfterPermission;
-        this.donationSaveAfterPermission = null;
-        if (bool.booleanValue() && runnable != null) {
-            runnable.run();
-        } else {
-            if (bool.booleanValue()) {
-                return;
-            }
-            Toast.makeText(this, "Cần quyền lưu trữ để lưu ảnh vào thư viện trên Android 9.", 1).show();
-        }
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$new$3(Uri uri) {
-        if (uri == null) {
-            return;
-        }
-        try {
-            getContentResolver().takePersistableUriPermission(uri, 1);
-        } catch (SecurityException unused) {
-        }
-        PlaybackPreferences.setFirstQrImage(this, uri.toString());
-        new BackupManager(this).dataChanged();
-        updateFirstQrImageSetting();
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$new$4(ActivityResult activityResult) {
         this.updateFlowStarted = false;
@@ -257,12 +206,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
                 return this.f$0.lambda$onCreate$0(view, windowInsetsCompat);
             }
         });
-        findViewById(R.id.phone_home_tab).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda20
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$onCreate$1(view);
-            }
-        });
         findViewById(R.id.phone_screen_tab).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda25
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
@@ -291,55 +234,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 this.f$0.lambda$onCreate$6(view);
-            }
-        });
-        findViewById(R.id.phone_check_update).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda30
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$onCreate$7(view);
-            }
-        });
-        setUpdateButtonLabel();
-        findViewById(R.id.phone_tiktok_channel).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda32
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$onCreate$9(view);
-            }
-        });
-        findViewById(R.id.phone_messenger_support).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$onCreate$10(view);
-            }
-        });
-        findViewById(R.id.phone_open_screen).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda12
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$onCreate$12(view);
-            }
-        });
-        findViewById(R.id.phone_notifications_shortcut).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda13
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$onCreate$13(view);
-            }
-        });
-        findViewById(R.id.phone_launch_player).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda14
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$onCreate$14(view);
-            }
-        });
-        findViewById(R.id.first_qr_image_choose).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda15
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$onCreate$15(view);
-            }
-        });
-        findViewById(R.id.first_qr_image_remove).setOnClickListener(new View.OnClickListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda16
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                this.f$0.lambda$onCreate$16(view);
             }
         });
         Spinner spinner = (Spinner) findViewById(R.id.video_quality);
@@ -378,7 +272,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
                 this.f$0.lambda$onCreate$19(view);
             }
         });
-        updateFirstQrImageSetting();
         View.OnFocusChangeListener onFocusChangeListener = new View.OnFocusChangeListener() { // from class: com.otonoj1301.ytcar.MainActivity$$ExternalSyntheticLambda24
             @Override // android.view.View.OnFocusChangeListener
             public final void onFocusChange(View view, boolean z) {
@@ -392,7 +285,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
         } else {
             showScreen();
         }
-        updateGreeting();
         handlePhoneLaunch(getIntent());
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) { // from class: com.otonoj1301.ytcar.MainActivity.4
             @Override // androidx.activity.OnBackPressedCallback
@@ -440,10 +332,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onCreate$1(View view) {
-        showHome();
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$onCreate$2(View view) {
         showScreen();
@@ -480,41 +368,13 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onCreate$9(View view) {
-        openExternal(TIKTOK_CHANNEL);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onCreate$10(View view) {
-        openExternal(MESSENGER_SUPPORT);
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onCreate$12(View view) {
-        showScreen();
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onCreate$13(View view) {
-        showSettings();
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onCreate$14(View view) {
-        openLiveScreen();
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onCreate$15(View view) {
-        this.firstQrImagePicker.launch(new PickVisualMediaRequest.Builder().setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build());
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onCreate$16(View view) {
-        removeFirstQrImage();
-    }
-
+    /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$onCreate$17(View view) {
         startActivity(new Intent(this, (Class<?>) GestureSettingsActivity.class));
@@ -596,24 +456,7 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
         finishAndRemoveTask();
     }
 
-    private void setUpdateButtonLabel() {
-        Button button = (Button) findViewById(R.id.phone_check_update);
-        Drawable drawable = ContextCompat.getDrawable(this, R.drawable.phone_ic_refresh);
-        if (drawable == null) {
-            return;
-        }
-        drawable.setBounds(0, 0, dp(18), dp(18));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("￼  " + getString(R.string.phone_update_check_status));
-        spannableStringBuilder.setSpan(new ImageSpan(drawable, 0), 0, 1, 33);
-        button.setText(spannableStringBuilder);
-        button.setContentDescription(getString(R.string.phone_update_check_status));
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
-    public void updateGreeting() {
-        ((TextView) findViewById(R.id.phone_header_subtitle)).setText(PhoneGreeting.forHour(Calendar.getInstance().get(11)));
-    }
-
     private void handlePhoneLaunch(Intent intent) {
         if (intent == null) {
             return;
@@ -644,13 +487,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
         showScreenPreview();
     }
 
-    private void showHome() {
-        leaveScreen();
-        this.currentPage = 0;
-        showOnly(R.id.phone_home_panel);
-        updateTabs();
-    }
-
     private void showSettings() {
         leaveScreen();
         this.currentPage = 2;
@@ -660,49 +496,12 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
         ((Spinner) findViewById(R.id.video_quality)).setSelection(PlaybackPreferences.videoQualityIndex(this), false);
     }
 
-    private void updateFirstQrImageSetting() {
-        String strFirstQrImage = PlaybackPreferences.firstQrImage(this);
-        ImageView imageView = (ImageView) findViewById(R.id.first_qr_image_preview);
-        View viewFindViewById = findViewById(R.id.first_qr_image_placeholder);
-        View viewFindViewById2 = findViewById(R.id.first_qr_image_remove);
-        if (strFirstQrImage == null) {
-            imageView.setImageDrawable(null);
-            imageView.setVisibility(8);
-            viewFindViewById.setVisibility(0);
-            viewFindViewById2.setVisibility(8);
-            return;
-        }
-        try {
-            imageView.setImageURI(Uri.parse(strFirstQrImage));
-        } catch (RuntimeException unused) {
-            imageView.setImageDrawable(null);
-        }
-        boolean z = imageView.getDrawable() != null;
-        imageView.setVisibility(z ? 0 : 8);
-        viewFindViewById.setVisibility(z ? 8 : 0);
-        viewFindViewById2.setVisibility(0);
-    }
-
-    private void removeFirstQrImage() {
-        String strFirstQrImage = PlaybackPreferences.firstQrImage(this);
-        if (strFirstQrImage != null) {
-            try {
-                getContentResolver().releasePersistableUriPermission(Uri.parse(strFirstQrImage), 1);
-            } catch (IllegalArgumentException | SecurityException unused) {
-            }
-        }
-        PlaybackPreferences.setFirstQrImage(this, null);
-        new BackupManager(this).dataChanged();
-        updateFirstQrImageSetting();
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
     public void showScreen() {
         if (this.screen == null) {
             this.screen = new PlayerScreen(this);
             ((FrameLayout) findViewById(R.id.phone_player_container)).addView(this.screen.view(), new FrameLayout.LayoutParams(-1, -1));
         }
-        updateFirstQrImageSetting();
         if (this.currentPage == 1) {
             return;
         }
@@ -744,10 +543,10 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     }
 
     private void showOnly(int i) {
-        View[] viewArr = {findViewById(R.id.phone_home_panel), findViewById(R.id.phone_screen_panel), findViewById(R.id.phone_settings_panel)};
+        View[] viewArr = {findViewById(R.id.phone_screen_panel), findViewById(R.id.phone_settings_panel)};
         int i2 = -1;
         int i3 = -1;
-        for (int i4 = 0; i4 < 3; i4++) {
+        for (int i4 = 0; i4 < 2; i4++) {
             if (viewArr[i4].getVisibility() == 0) {
                 i3 = i4;
             }
@@ -758,7 +557,7 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
         if (i2 < 0) {
             return;
         }
-        for (int i5 = 0; i5 < 3; i5++) {
+        for (int i5 = 0; i5 < 2; i5++) {
             View view = viewArr[i5];
             view.animate().cancel();
             view.setAlpha(1.0f);
@@ -776,22 +575,17 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
 
     private void updateTabs() {
         int i;
-        selectTab(R.id.phone_home_tab, R.id.phone_home_tab_icon, R.id.phone_home_tab_label, this.currentPage == 0);
         selectTab(R.id.phone_screen_tab, R.id.phone_screen_tab_icon, R.id.phone_screen_tab_label, this.currentPage == 1);
         selectTab(R.id.phone_settings_tab, R.id.phone_settings_tab_icon, R.id.phone_settings_tab_label, this.currentPage == 2);
         updateTabIndicator();
         TextView textView = (TextView) findViewById(R.id.phone_page_title);
         int i2 = this.currentPage;
-        if (i2 == 1) {
-            i = R.string.phone_screen;
-        } else if (i2 == 2) {
+        if (i2 == 2) {
             i = R.string.phone_settings;
         } else {
-            i = R.string.phone_home;
+            i = R.string.phone_screen;
         }
         textView.setText(i);
-        findViewById(R.id.phone_header_subtitle).setVisibility(this.currentPage == 0 ? 0 : 8);
-        findViewById(R.id.phone_notifications_shortcut).setVisibility(this.currentPage != 0 ? 8 : 0);
     }
 
     private void selectTab(int i, int i2, int i3, boolean z) {
@@ -826,10 +620,8 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
         int i2 = this.currentPage;
         if (i2 == 1) {
             i = R.id.phone_screen_tab;
-        } else if (i2 == 2) {
-            i = R.id.phone_settings_tab;
         } else {
-            i = R.id.phone_home_tab;
+            i = R.id.phone_settings_tab;
         }
         View viewFindViewById = findViewById(i);
         if (viewFindViewById.getWidth() == 0) {
@@ -971,10 +763,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    private void openExternal(String str) {
-        startActivity(new Intent("android.intent.action.VIEW", Uri.parse(str)));
-    }
-
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: Access modifiers changed from: private */
@@ -1423,11 +1211,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
             return;
         }
         this.resumed = true;
-        updateGreeting();
-        IntentFilter intentFilter = new IntentFilter("android.intent.action.TIME_TICK");
-        intentFilter.addAction("android.intent.action.TIME_SET");
-        intentFilter.addAction("android.intent.action.TIMEZONE_CHANGED");
-        registerReceiver(this.clockReceiver, intentFilter);
         if (!this.automaticUpdateChecked) {
             this.automaticUpdateChecked = true;
             checkForUpdate(false);
@@ -1514,10 +1297,6 @@ public final class MainActivity extends AppCompatActivity implements UiHost {
     @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
     protected void onPause() {
         PlayerScreen playerScreen;
-        if (this.resumed) {
-            unregisterReceiver(this.clockReceiver);
-        }
-        this.resumed = false;
         if (this.currentPage == 1 && (playerScreen = this.screen) != null) {
             playerScreen.pause();
         }
