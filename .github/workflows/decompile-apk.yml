@@ -77,7 +77,7 @@ jobs:
 
       - name: Decompile APK
         env:
-          APK_PATH: ${{ inputs.apk_path }}
+          APK_PATH: ${{ inputs.apk_path || 'YoutubeCar-YouTube-No-Waze-fixed.apk' }}
         shell: bash
         run: |
           set -euo pipefail
