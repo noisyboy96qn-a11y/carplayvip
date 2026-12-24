@@ -1,32 +1,37 @@
-# Decompile APK with GitHub Actions
+# APK decompilation with GitHub Actions
 
-This repository includes a manual GitHub Actions workflow that decompiles the APK with JADX and APKTool.
+The workflow runs automatically when the APK or its workflow definition changes on `main`. It can also be started manually from **Actions → Decompile APK → Run workflow**.
 
-## Run it
+## Input
 
-1. Open the repository's **Actions** tab.
-2. Select **Decompile APK**.
-3. Select **Run workflow**.
-4. Keep the APK path as `YoutubeCar-YouTube-No-Waze-fixed.apk`, unless the APK has been moved.
-5. Start the workflow and open the run to monitor its logs.
+Default APK: `YoutubeCar-YouTube-No-Waze-fixed.apk`.
+
+When starting the workflow manually, the `apk_path` input can point to another APK stored in this repository.
 
 ## Output
 
-The workflow writes the results to `decompiled/` on the selected branch:
+The workflow writes to `decompiled/`:
 
-- `decompiled/jadx/`: best-effort Java source and resources reconstructed by JADX.
-- `decompiled/apktool/`: decoded manifest, resources and Smali output from APKTool.
-- `decompiled/REPORT.md`: input APK SHA-256 and tool exit codes.
-- `decompiled/*.log`: decompiler logs.
+- `decompiled/jadx/`: JADX's reconstructed Java source, decoded resources, and an Android Gradle project export.
+- `decompiled/apktool/`: decoded `AndroidManifest.xml`, resources, and Smali output.
+- `decompiled/REPORT.md`: APK SHA-256, run date, and decompiler exit codes.
+- `decompiled/*.log`: tool logs.
 
-It also uploads the whole `decompiled/` directory as a downloadable Actions artifact (retained for 14 days).
+The same output is uploaded as a GitHub Actions artifact for 14 days and committed to the selected branch.
 
-## Permissions
+## Toolchain and integrity
 
-The workflow requests `contents: write` so it can commit the generated output to the selected branch. In **Settings → Actions → General → Workflow permissions**, allow read and write permissions for the repository's `GITHUB_TOKEN`. Branch protection rules may also prevent direct pushes.
+- JADX 1.5.7
+- APKTool 3.0.3
+- Downloads are verified against pinned SHA-256 checksums before execution.
+- Java 17 is used on the GitHub-hosted runner.
 
-## Important limitations
+## Repository permissions
 
-Decompilation is not restoration of the original project. An APK does not contain the original comments, all source-level names, Gradle configuration, or complete project history. JADX may reconstruct Java-like code from DEX; APKTool provides Smali and decoded Android resources. The resulting output may need substantial manual work before it can be built as an Android Studio project.
+The workflow requests `contents: write` to commit its output. Check **Settings → Actions → General → Workflow permissions** and allow read/write repository permissions if the commit step is denied. Branch protection may also block direct pushes.
 
-Only decompile APKs that you own or are authorized to analyze. This workflow downloads the latest published JADX and APKTool release assets at run time.
+## Limitations
+
+The Gradle project is generated from the APK's DEX and resources; it is not the original Android Studio project. Original comments, source formatting, original variable names (especially after obfuscation), project history, and some build configuration cannot be recovered from an APK. The exported project may need manual fixes before it builds successfully. JADX itself notes that it cannot decompile every APK instruction perfectly.
+
+Only use this workflow for APKs you own or are authorized to analyze.
