@@ -3,7 +3,8 @@
 ## Decompilation integrity
 
 - JADX final error count: **101**
-- Methods listed by JADX: **73** (see jadx-errors.md)
+- Error records by type: **JadxOverflowException=49, JadxRuntimeException=19, Method code generation error=3, NullPointerException=30**
+- Methods listed in JADX's final summary: **73** (see jadx-errors.md)
 - Decompiled Java files: **3195**
 - Decoded Smali files: **6284**
 - APKTool decoded output: **PASS**

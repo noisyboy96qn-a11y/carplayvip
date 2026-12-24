@@ -42,7 +42,7 @@ public abstract class ChannelFlowOperator<S, T> extends ChannelFlow<T> {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final Object collectWithContextUndispatched(FlowCollector<? super T> flowCollector, CoroutineContext coroutineContext, Continuation<? super Unit> continuation) {
-        Object objWithContextUndispatched$default = ChannelFlowKt.withContextUndispatched$default(coroutineContext, ChannelFlowKt.withUndispatchedContextCollector(flowCollector, continuation.get$context()), null, new AnonymousClass2(this, null), continuation, 4, null);
+        Object objWithContextUndispatched$default = ChannelFlowKt.withContextUndispatched$default(coroutineContext, ChannelFlowKt.withUndispatchedContextCollector(flowCollector, continuation.getContext()), null, new AnonymousClass2(this, null), continuation, 4, null);
         return objWithContextUndispatched$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objWithContextUndispatched$default : Unit.INSTANCE;
     }
 
@@ -101,7 +101,7 @@ public abstract class ChannelFlowOperator<S, T> extends ChannelFlow<T> {
 
     static /* synthetic */ Object collect$suspendImpl(ChannelFlowOperator channelFlowOperator, FlowCollector flowCollector, Continuation continuation) {
         if (channelFlowOperator.capacity == -3) {
-            CoroutineContext context = continuation.get$context();
+            CoroutineContext context = continuation.getContext();
             CoroutineContext coroutineContextPlus = context.plus(channelFlowOperator.context);
             if (Intrinsics.areEqual(coroutineContextPlus, context)) {
                 Object objFlowCollect = channelFlowOperator.flowCollect(flowCollector, continuation);

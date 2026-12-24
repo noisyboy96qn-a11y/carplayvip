@@ -1,9 +1,17 @@
-# JADX methods with reconstruction errors
+# JADX reconstruction diagnostics
 
-- Methods listed by JADX: **73**
 - JADX final error count: **101**
+- Methods listed in JADX's final summary: **73**
+- Detailed method error records: **73 unique entries**
 
-These are methods JADX could not fully reconstruct as Java. The decoded Smali tree is retained for manual recovery.
+## Error records by type
+
+- JadxOverflowException: **49**
+- JadxRuntimeException: **19**
+- Method code generation error: **3**
+- NullPointerException: **30**
+
+## Methods from JADX's final summary
 
 1. 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21.setCaptioningEnabled(boolean):void'
 2. 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21.setPlaybackState(android.support.v4.media.session.PlaybackStateCompat):void'
@@ -78,3 +86,79 @@ These are methods JADX could not fully reconstruct as Java. The decoded Smali tr
 71. 'kotlinx.coroutines.selects.UnbiasedSelectBuilderImpl.invoke.2.invoke():void'
 72. 'kotlinx.coroutines.selects.UnbiasedSelectBuilderImpl.invoke.3.invoke():void'
 73. 'kotlinx.coroutines.selects.WhileSelectKt.whileSelect(kotlin.jvm.functions.Function1<? super kotlinx.coroutines.selects.SelectBuilder<? super java.lang.Boolean>, kotlin.Unit>, kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+
+## Methods with detailed pass errors
+
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21.setCaptioningEnabled(boolean):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21.setPlaybackState(android.support.v4.media.session.PlaybackStateCompat):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21.setRepeatMode(int):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21.setShuffleMode(int):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendCaptioningEnabled(boolean):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendEvent(java.lang.String, android.os.Bundle):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendExtras(android.os.Bundle):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendMetadata(android.support.v4.media.MediaMetadataCompat):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendQueue(java.util.List<android.support.v4.media.session.MediaSessionCompat$QueueItem>):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendQueueTitle(java.lang.CharSequence):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendRepeatMode(int):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendSessionDestroyed():void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendShuffleMode(int):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendState(android.support.v4.media.session.PlaybackStateCompat):void'
+- **NullPointerException** — 'android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendVolumeInfoChanged(android.support.v4.media.session.ParcelableVolumeInfo):void'
+- **JadxOverflowException** — 'com.google.zxing.oned.Code128Reader.decodeRow(int, com.google.zxing.common.BitArray, java.util.Map<com.google.zxing.DecodeHintType, ?>):com.google.zxing.Result'
+- **Method code generation error** — 'com.google.zxing.oned.Code128Writer.check(java.lang.String, java.util.Map<com.google.zxing.EncodeHintType, ?>):int'
+- **JadxOverflowException** — 'kotlinx.coroutines.flow.FlowKt__DelayKt.fixedPeriodTicker.3.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxRuntimeException** — 'kotlinx.coroutines.flow.FlowKt__MergeKt.flatMapLatest.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxRuntimeException** — 'kotlinx.coroutines.flow.FlowKt__MergeKt.flatMapLatest.1.invokeSuspend$$forInline(java.lang.Object):java.lang.Object'
+- **JadxRuntimeException** — 'kotlinx.coroutines.flow.FlowKt__MergeKt.mapLatest.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlin.io.path.PathTreeWalk.bfsIterator.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlin.io.path.PathTreeWalk.dfsIterator.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.debug.internal.DebugCoroutineInfoImpl.yieldFrames(kotlin.sequences.SequenceScope<? super java.lang.StackTraceElement>, kotlin.coroutines.jvm.internal.CoroutineStackFrame, kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+- **JadxRuntimeException** — 'kotlinx.coroutines.flow.FlowKt__ZipKt$combine$1$1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxRuntimeException** — 'kotlinx.coroutines.channels.ReceiveChannel$onReceiveOrNull$1$registerSelectClause1$1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.flow.FlowKt__BuildersKt$asFlow$$inlined$unsafeFlow$6.collect(kotlinx.coroutines.flow.FlowCollector<? super T>, kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.flow.FlowKt__BuildersKt$flowOf$$inlined$unsafeFlow$1.collect(kotlinx.coroutines.flow.FlowCollector<? super T>, kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.flow.FlowKt__ErrorsKt$retryWhen$$inlined$unsafeFlow$1.collect(kotlinx.coroutines.flow.FlowCollector<? super T>, kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+- **Method code generation error** — 'kotlinx.coroutines.flow.FlowKt__ErrorsKt.catchImpl.2.emit(T, kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+- **JadxRuntimeException** — 'kotlinx.coroutines.selects.UnbiasedSelectBuilderImpl.invoke.2.invoke():void'
+- **JadxRuntimeException** — 'kotlinx.coroutines.selects.UnbiasedSelectBuilderImpl.invoke.3.invoke():void'
+- **JadxOverflowException** — 'kotlin.collections.SlidingWindowKt.windowedIterator.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.flow.FlowKt__BuildersKt$asFlow$$inlined$unsafeFlow$7.collect(kotlinx.coroutines.flow.FlowCollector<? super java.lang.Integer>, kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.flow.FlowKt__BuildersKt$asFlow$$inlined$unsafeFlow$8.collect(kotlinx.coroutines.flow.FlowCollector<? super java.lang.Long>, kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+- **JadxRuntimeException** — 'kotlinx.coroutines.flow.FlowKt__DelayKt$debounceInternal$1$3$2.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.flow.internal.CombineKt.combineInternal.2.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxRuntimeException** — 'kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createCoroutineFromSuspendFunction$1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxRuntimeException** — 'kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createCoroutineFromSuspendFunction$2.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.flow.StateFlowImpl.collect(kotlinx.coroutines.flow.FlowCollector<? super T>, kotlin.coroutines.Continuation<?>):java.lang.Object'
+- **JadxRuntimeException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.distinctBy.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxRuntimeException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.filterNot.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxRuntimeException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.flatMap.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxRuntimeException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.mapIndexed.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.dropWhile.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.filter.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.filterIndexed.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.map.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.takeWhile.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.withIndex.1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.zip.2.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.count(kotlinx.coroutines.channels.ReceiveChannel, kotlin.coroutines.Continuation):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.elementAt(kotlinx.coroutines.channels.ReceiveChannel, int, kotlin.coroutines.Continuation):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.elementAtOrNull(kotlinx.coroutines.channels.ReceiveChannel, int, kotlin.coroutines.Continuation):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.filterNotNullTo(kotlinx.coroutines.channels.ReceiveChannel, java.util.Collection, kotlin.coroutines.Continuation):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.filterNotNullTo(kotlinx.coroutines.channels.ReceiveChannel, kotlinx.coroutines.channels.SendChannel, kotlin.coroutines.Continuation):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.indexOf(kotlinx.coroutines.channels.ReceiveChannel, java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.last(kotlinx.coroutines.channels.ReceiveChannel, kotlin.coroutines.Continuation):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.lastIndexOf(kotlinx.coroutines.channels.ReceiveChannel, java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.lastOrNull(kotlinx.coroutines.channels.ReceiveChannel, kotlin.coroutines.Continuation):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.maxWith(kotlinx.coroutines.channels.ReceiveChannel, java.util.Comparator, kotlin.coroutines.Continuation):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.minWith(kotlinx.coroutines.channels.ReceiveChannel, java.util.Comparator, kotlin.coroutines.Continuation):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.toCollection(kotlinx.coroutines.channels.ReceiveChannel<? extends E>, C extends java.util.Collection<? super E>, kotlin.coroutines.Continuation<? super C extends java.util.Collection<? super E>>):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__DeprecatedKt.toMap(kotlinx.coroutines.channels.ReceiveChannel<? extends kotlin.Pair<? extends K, ? extends V>>, M extends java.util.Map<? super K, ? super V>, kotlin.coroutines.Continuation<? super M extends java.util.Map<? super K, ? super V>>):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.AwaitKt.joinAll(kotlinx.coroutines.Job[], kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.JobSupport$children$1.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.selects.WhileSelectKt.whileSelect(kotlin.jvm.functions.Function1<? super kotlinx.coroutines.selects.SelectBuilder<? super java.lang.Boolean>, kotlin.Unit>, kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__Channels_commonKt.consumeEach(kotlinx.coroutines.channels.BroadcastChannel<E>, kotlin.jvm.functions.Function1<? super E, kotlin.Unit>, kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__Channels_commonKt.consumeEach(kotlinx.coroutines.channels.ReceiveChannel<? extends E>, kotlin.jvm.functions.Function1<? super E, kotlin.Unit>, kotlin.coroutines.Continuation<? super kotlin.Unit>):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.channels.ChannelsKt__Channels_commonKt.toList(kotlinx.coroutines.channels.ReceiveChannel<? extends E>, kotlin.coroutines.Continuation<? super java.util.List<? extends E>>):java.lang.Object'
+- **Method code generation error** — 'androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4.1.invoke():void'
+- **JadxRuntimeException** — 'kotlinx.coroutines.flow.FlowKt__ShareKt$launchSharing$1.2.invokeSuspend(java.lang.Object):java.lang.Object'
+- **JadxOverflowException** — 'kotlinx.coroutines.flow.FlowKt__DelayKt$debounceInternal$1.invokeSuspend(java.lang.Object):java.lang.Object'
