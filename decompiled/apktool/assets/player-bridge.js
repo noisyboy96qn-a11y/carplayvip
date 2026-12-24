@@ -920,7 +920,7 @@
     if (background && /^(VIDEO|AUDIO)$/.test(event.target.tagName)) event.target.pause();
   }, true);
 
-  // --- YTCar Mod: YouTube AdBlock, Hide "Mở ứng dụng", Auto-Fullscreen, Voice Auto-Play ---
+  // --- YTCar Mod: YouTube layout tweaks, Hide "Mở ứng dụng", Auto-Fullscreen, Voice Auto-Play ---
   (function initYTCarModEnhancements() {
     var host = (location.hostname || '').toLowerCase();
     if (host.indexOf('youtube.com') < 0) return;
