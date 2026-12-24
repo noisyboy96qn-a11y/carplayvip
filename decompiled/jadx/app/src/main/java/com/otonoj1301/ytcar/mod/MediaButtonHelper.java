@@ -20,8 +20,6 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
 import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
@@ -31,7 +29,6 @@ import com.google.zxing.pdf417.PDF417Common;
 import com.otonoj1301.ytcar.MediaButtonSettingsActivity;
 import com.otonoj1301.ytcar.media.PlaybackService;
 import com.otonoj1301.ytcar.ui.GesturePreferences;
-import java.io.ByteArrayInputStream;
 import java.lang.ref.WeakReference;
 import java.util.Iterator;
 import kotlinx.coroutines.DebugKt;
@@ -500,10 +497,6 @@ public final class MediaButtonHelper {
             MAIN_HANDLER.removeCallbacks(singleClickRunnable);
             singleClickRunnable = null;
         }
-    }
-
-    public static WebResourceResponse shouldInterceptAd(WebResourceRequest webResourceRequest) {
-        return null;
     }
 
     public static void applyImmersive(Window window, boolean z) {
