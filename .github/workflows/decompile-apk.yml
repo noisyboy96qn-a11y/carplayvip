@@ -7,7 +7,6 @@ on:
     paths:
       - "YoutubeCar-YouTube-No-Waze-fixed.apk"
       - ".github/workflows/decompile-apk.yml"
-      - "scripts/check_decompilation.py"
   workflow_dispatch:
     inputs:
       apk_path:
